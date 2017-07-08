@@ -9,19 +9,26 @@
 import Cocoa
 
 
+/**
+ The controller of the view options window,not used currently.
+ */
 class ViewOptionsWindowController: NSWindowController {
     
     override func windowDidLoad() {
+        // set here a name for saving the window frame.
         windowFrameAutosaveName = "ViewOptionsWindow"
     }
     
 }
 
-
+/**
+ The controller of our main window.
+ */
 class WindowController: NSWindowController, NSWindowDelegate {
-//    @IBOutlet var hideFoldersController: TableAndCollectionArrayController!
-//    var closing = false
     
+    /**
+     Namespace for toolbar items identifiers.
+     */
     struct ToolbarIdentifier {
         static let actionMenu = "com.altomac.actionToolbarMenu"
         static let viewSegmentedControl = "com.altomac.viewToolbarSegmentedControl"
@@ -31,15 +38,23 @@ class WindowController: NSWindowController, NSWindowDelegate {
         static let passwordCheckButton = "com.altomac.passwordToolbarCheckButton"
     }
     
+    /**
+     Namespace for segue identifiers.
+     */
     struct SegueIdentifier {
         static let viewOptionsPopoverSegue = "ViewOptionsPopoverSegue"
     }
     
-    
+    /**
+     Keep the app delegate handy.
+     */
     var appDelegate: AppDelegate {
         return NSApp.delegate as! AppDelegate
     }
     
+    /**
+     Our model manager.
+     */
     var coreDataManager: CoreDataManager! {
         didSet {
             // propagate the core data manager
@@ -47,16 +62,22 @@ class WindowController: NSWindowController, NSWindowDelegate {
         }
     }
     
-//    let managedObjectContext = (NSApp.delegate as! AppDelegate).managedObjectContext
-    
+    /**
+     A proxy observer object to keep an eye on the view options popover.
+     */
     private var viewOptionsPopoverObserver: AnyObject?
+    /**
+     Keep track of opened status of the view options popover.
+     */
     private var viewOptionsPopoverOpened = false
     
     override func windowDidLoad() {
+        // set up the window
         window!.title = appName
         window!.isMovableByWindowBackground = true
         window!.titleVisibility = .hidden
         
+        // set up the view options popover observer.
         viewOptionsPopoverObserver = NotificationCenter.default.addObserver(forName: .NSPopoverDidClose, object: nil, queue: nil) { notification in
             if let _ = (notification.object as? NSPopover)?.contentViewController as? ViewOptionsController {
                 self.viewOptionsPopoverOpened = false
@@ -65,6 +86,7 @@ class WindowController: NSWindowController, NSWindowDelegate {
     }
     
     deinit {
+        // remove the view options popover observation.
         guard let observer = viewOptionsPopoverObserver else { return }
         NotificationCenter.default.removeObserver(observer)
     }
@@ -74,25 +96,30 @@ class WindowController: NSWindowController, NSWindowDelegate {
         
         switch identifier {
         case SegueIdentifier.viewOptionsPopoverSegue:
+            // set the popover opened flag
             viewOptionsPopoverOpened = true
-            if let optionsTabViewController = segue.destinationController as? NSTabViewController,
-            let viewController = contentViewController as? ViewController {
-                optionsTabViewController.selectedTabViewItemIndex = viewController.selectedTabViewItemIndex
-                optionsTabViewController.representedObject = viewController
-            }
-//        case viewOptionsSegue:
-//            viewOptionsWindowController = segue.destinationController as? NSWindowController
+            
+            // make sure to get appropriate casts
+            guard let optionsTabViewController = segue.destinationController as? NSTabViewController,
+                let viewController = contentViewController as? ViewController else { return }
+            
+            // set up the popover
+            optionsTabViewController.selectedTabViewItemIndex = viewController.selectedTabViewItemIndex
+            optionsTabViewController.representedObject = viewController
+            
         default:
-            print("unknown segue \(identifier)")
+            break
+//            print("unknown segue \(identifier)")
         }
     }
     
     override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
         switch identifier {
         case SegueIdentifier.viewOptionsPopoverSegue:
+            // only one instance of the popover should be open
             return !viewOptionsPopoverOpened
         default:
-            print("unknown segue \(identifier)")
+//            print("unknown segue \(identifier)")
             return false
         }
     }
@@ -123,27 +150,9 @@ class WindowController: NSWindowController, NSWindowDelegate {
         }
         return false
     }
-
-    func windowWillClose(_ notification: Notification) {
-        print("will close")
-    }
     
     func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
         return coreDataManager.managedObjectContext.undoManager
     }
-    
-//    func windowWillMove(_ notification: Notification) {
-//        print("moving \(notification)")
-//    }
-//    
-//    func windowDidMove(_ notification: Notification) {
-//        print("moved \(notification)")
-//
-//    }
-//    
-//    func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
-//        print("resize to \(frameSize)")
-//        return frameSize
-//    }
     
 }
