@@ -1,0 +1,911 @@
+//
+//  AppDelegate.swift
+//  Hide Folders
+//
+//  Created by Erne on 20-02-17.
+//  Copyright © 2017 Altomac. All rights reserved.
+//
+
+import Cocoa
+
+/**
+ Namespace for storyboard identifiers constants.
+ */
+struct StoryboardId {
+    static let mainStoryboard = "Main"
+    static let mainWindowController = "Main"
+    static let sharewareReminderController = "SharewareReminderController"
+    static let preferencesController = "PreferencesController"
+    static let passwordViewController = "PasswordViewController"
+    static let infoWindowController = "InfoWindowController"
+    static let viewOptionsWindowController = "ViewOptionsWindowController"
+    static let viewOptionsPopoverSegue = "ViewOptionsPopoverSegue"
+}
+
+/**
+ The root class managing basic app functionalities.
+ */
+@NSApplicationMain
+class AppDelegate: NSObject, NSApplicationDelegate {
+    
+    /**
+     Nested type for security handling.
+     */
+    struct Security {
+        /**
+         The encryption key.
+         */
+        static let key: String = {
+            var key = ""
+            key += "H"
+            key += "F"
+            key += "#"
+            key += "b"
+            key += "y"
+            key += "E"
+            key += "r"
+            key += "n"
+            key += "e"
+            return key
+        }()
+        
+        /**
+         Returns the passed data decrypted with RC4 algorythm using the passed key.
+         - parameter data
+         The data to be decrypted.
+         - parameter key
+         The key to be used for decryption.
+         - returns
+         The decrypted data.
+         */
+        static func decrypt(data: Data, key: String) -> Data {
+            return Data(bytes: Rc4.decrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
+        }
+        
+        /**
+         Returns the passed data encrypted with RC4 algorythm using the passed key.
+         - parameter data
+         The data to be encrypt.
+         - parameter key
+         The key to be used for encryption.
+         - returns
+         The encrypted data.
+         */
+        static func encrypt(data: Data, key: String) -> Data {
+            return Data(bytes: Rc4.encrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
+        }
+        
+        /**
+         Returns the passed data decripted with RC4 algorythm using the passed key as a string.
+         - parameter data
+         The data to be decrypted.
+         - parameter key
+         The key to be used for decryption.
+         - returns
+         The decrypted string.
+         */
+        static func decryptString(data: Data, key: String = key) -> String? {
+            return String(data: decrypt(data: data, key: key), encoding: .utf8)
+        }
+        
+        /**
+         Returns the passed string encrypted with RC4 algorythm using the passed key as data.
+         - parameter string
+         The string to be encrypt.
+         - parameter key
+         The key to be used for encryption.
+         - returns
+         The encrypted data.
+         */
+        static func encryptString(string: String?, key: String = key) -> Data? {
+            if let data = string?.data(using: .utf8) {
+                return encrypt(data: data, key: key)
+            }
+            return nil
+        }
+
+    }
+    
+    /**
+     Namespace for security preference type.
+     */
+    struct PreferenceType {
+        static let security = "Security"
+    }
+    
+    /**
+     Namespace for security preference properties names.
+     */
+    struct PreferenceName {
+        static let requirePassword = "RequirePassword"
+        static let password = "Password"
+    }
+    
+    /**
+     Context to observe changes to the automatic version check setting.
+     */
+    private var kAutoCheckForUpdatesContext = 0
+    
+    /**
+     Getter for the main window controller, will live for all the app lifetime.
+     */
+    private lazy var controller: WindowController = {
+        let storyboard = NSStoryboard(name: StoryboardId.mainStoryboard, bundle: nil)
+        let controller = storyboard.instantiateController(withIdentifier: StoryboardId.mainWindowController) as! WindowController
+        // inject the core data manager
+        controller.coreDataManager = self.coreDataManager
+        return controller
+    }()
+    
+    /**
+     Getter for the preferences controller, will live for all the app lifetime.
+     */
+    lazy var preferencesWindowController: NSWindowController = {
+        let storyboard = NSStoryboard(name: StoryboardId.mainStoryboard, bundle: nil)
+        let preferencesController = storyboard.instantiateController(withIdentifier: "PreferencesController") as! PreferencesController
+        return NSWindowController(window: NSWindow(contentViewController: preferencesController))
+    }()
+    
+    /**
+     Getter for the sharewareReminder controller, will die as soon as dismissed.
+     */
+    var sharewareReminderController: SharewareReminderController {
+        let storyboard = NSStoryboard(name: StoryboardId.mainStoryboard, bundle: nil)
+        let controller = storyboard.instantiateController(withIdentifier: StoryboardId.sharewareReminderController) as! SharewareReminderController
+        return controller
+    }
+
+    /**
+     Getter for the password controller, will die as soon as dismissed.
+     */
+    var passwordController: PasswordViewController {
+        let storyboard = NSStoryboard(name: StoryboardId.mainStoryboard, bundle: nil)
+        let controller = storyboard.instantiateController(withIdentifier: StoryboardId.passwordViewController) as! PasswordViewController
+        return controller
+    }
+    
+    /**
+     Are we cool?
+     */
+    dynamic var isCool = false
+    
+    /**
+     The application name.
+     */
+    var appName: String {
+        // get it from the global constants
+        return Hide_Folders.appName
+    }
+    
+    /**
+     Who is our user?
+     */
+    var userName = ""
+    
+    /**
+     The hidden file holding registration info.
+     */
+    private var coolFileUrl: URL {
+        return applicationDocumentsDirectory.appendingPathComponent(Registration.coolFileName)
+    }
+    
+    /**
+     A global version check object
+     */
+    static let versionCheck = HFVersionCheck()
+    
+    /**
+     A timer for checking version automatically.
+     */
+    fileprivate var versionCheckTimer: Timer?
+
+    // MARK: - Life cycle
+    
+    override init() {
+        super.init()
+        
+        // register defaults
+        let defaults = [Preferences.Key.checkedForLegacyData: false,
+                        Preferences.Key.autoCheckForUpdates: false,
+                        Preferences.Key.makeItemsVisibleAtLaunch: false,
+                        Preferences.Key.makeItemsInvisibleAtQuit: false,
+                        Preferences.Key.makeItemsVisibleAtDoubleClick: false] as [String : Any]
+        
+        UserDefaults.standard.register(defaults: defaults)
+        
+        // register value transformers
+        ValueTransformer.setValueTransformer(SizeToDoubleTransformer(), forName: NSValueTransformerName("SizeToDoubleTransformer"))
+        ValueTransformer.setValueTransformer(PointToStringValueTransformer(), forName: NSValueTransformerName("PointToStringValueTransformer"))
+        ValueTransformer.setValueTransformer(BoolToVisibleStringValueTransformer(), forName: NSValueTransformerName("BoolToVisibleStringValueTransformer"))
+        
+        // fancy class instantiation seems to be a swift 3.1 thing
+//        [SizeToDoubleTransformer.self,
+//        PointToStringValueTransformer.self,
+//        BoolToVisibleStringValueTransformer.self].forEach {
+//            if let className = $0.className().components(separatedBy: ".").last {
+//                ValueTransformer.setValueTransformer($0.init(), forName: NSValueTransformerName(className))
+//            }
+//        }
+        
+    }
+    
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        let defaults = UserDefaults.standard
+        
+        // first of all are we cool?
+        isCool = checkPreferences(at: coolFileUrl)
+        
+        // then check for legacy data, this could overwrite the isCool var
+//        defaults.set(false, forKey: Preferences.Key.checkedForLegacyData) // TEST!
+        if !defaults.bool(forKey: Preferences.Key.checkedForLegacyData) {
+            // this is a one time check so set the flag
+            defaults.set(true, forKey: Preferences.Key.checkedForLegacyData)
+            // do the check, this could register the app with legacy user registration data
+            checkForLegacyData()
+        }
+        
+        if !isCool {
+            // not cool, make sure to disable pro feature
+            defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+            // shareware
+            showSharewareReminder()
+        }
+
+        // version check prefs
+        
+        if defaults.bool(forKey: Preferences.Key.autoCheckForUpdates) {
+            // set check timer
+            setCheckTimer(true)
+        }
+        
+        defaults.addObserver(self, forKeyPath: Preferences.Key.autoCheckForUpdates, options: .new, context: &kAutoCheckForUpdatesContext)
+        
+        // security prefs
+        
+        setupAndCheckPassword()
+        
+    }
+
+    func applicationDidFinishLaunching(_ aNotification: Notification) {
+        // Time to show our main window
+        controller.showWindow(nil)
+    }
+    
+    
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplicationTerminateReply {
+        
+        // Try to commit any change
+        
+        if !coreDataManager.commit() {
+            // commit failed
+            AlertManager.showAlert(for: .commitError)
+            // cancel quit
+            return .terminateCancel
+        }
+        
+        // handle hide on quit preference
+        if UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsInvisibleAtQuit) {
+            // user wants to hide all items on quit
+            if let controller = self.controller.contentViewController as? ViewController {
+                // extract only visible items
+                let objects = controller.objects.flatMap { return $0.hidden ? nil : $0 }
+                if !objects.isEmpty {
+                    // some work to do
+                    DispatchQueue.main.async {
+                        // hide all items in the main thread
+                        controller.setHidden(true, hideFolders: objects)
+                        // give it 1 second to update the UI, then save a & quit
+                        let delay = 1.0
+                        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                            self.saveAndQuit(sender)
+                        }
+                    }
+                    // return here
+                    return .terminateLater
+                }
+             }
+        }
+        
+        // no delay needed, save & quit right away
+        DispatchQueue.main.async {
+            self.saveAndQuit(sender)
+        }
+        
+        // give the app time to process the core data asynchronous save
+        return .terminateLater
+        
+    }
+
+    // MARK: - Observation
+    
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        if context == &kAutoCheckForUpdatesContext,
+            let activate = change?[.newKey] as? Bool {
+            // update the auto check settings
+            setCheckTimer(activate)
+        }
+    }
+    
+    // MARK: - Actions
+    
+    @IBAction func showPreferences(_ sender: Any) {
+        preferencesWindowController.showWindow(sender)
+        if let tag = (sender as AnyObject).tag,
+            let paneTag = PreferencesController.PaneTag(rawValue: tag),
+            let controller = self.preferencesWindowController.contentViewController as? PreferencesController {
+            controller.selectTab(forTag: paneTag)
+        }
+    }
+    
+    @IBAction func openUrl(_ sender: Any) {
+        // the sender tag will determine which URL
+        Link.openUrl(forTag: (sender as AnyObject).tag)        
+    }
+    
+    /**
+     Remove the registration info.
+     */
+    @IBAction func unCool(_ sender: Any) {
+        unCool()
+    }
+    
+    /**
+     Check for updates.
+     */
+    @IBAction func checkVersion(_ sender: Any) {
+        // time to go checking for a new version
+        if let _ = sender as? NSMenuItem {
+            // if called from the menu item, set ourself as the check delegate
+            AppDelegate.versionCheck.delegate = self
+        }
+        // invoke the version check
+        AppDelegate.versionCheck.checkVersion()
+    }
+    
+    // MARK: - Security
+    
+    /**
+     This is a computed var, will get and set its value using the Core Data DocumentPreference.
+     
+     When set it will also update the value of the passwordRequired stored var.
+     
+     It is managed by the updatePassword method and can't be set directly by others.
+     */
+    public private(set) var requirePassword: Bool {
+        get {
+            return DocumentPreference.bool(forType: PreferenceType.security,
+                                           withName: PreferenceName.requirePassword,
+                                           defaultValue: false,
+                                           inManagedObjectContext: coreDataManager.preferencesContext)
+        }
+        set {
+            DocumentPreference.setBool(newValue,
+                                       forType: PreferenceType.security,
+                                       withName: PreferenceName.requirePassword,
+                                       inManagedObjectContext: coreDataManager.preferencesContext)
+            // cache the value for faster access
+            passwordRequired = newValue
+            // save now
+            coreDataManager.savePreferences()
+        }
+    }
+    
+    /**
+     Do we require a password to access the app?
+     
+     This stored var will be used for bindings and cannot be set by others, it is mantained by the requirePassword var.
+     */
+    public dynamic var passwordRequired = false
+    
+    /**
+     The password protecting the document.
+     */
+    var password: String? {
+        get {
+            if let passwordData = DocumentPreference.data(forType: PreferenceType.security,
+                                                          withName: PreferenceName.password,
+                                                          defaultValue: nil,
+                                                          inManagedObjectContext: coreDataManager.preferencesContext) {
+                return Security.decryptString(data: passwordData)
+            }
+            return nil
+        }
+        set {
+            DocumentPreference.setData(Security.encryptString(string: newValue),
+                                       forType: PreferenceType.security,
+                                       withName: PreferenceName.password,
+                                       inManagedObjectContext: coreDataManager.preferencesContext)
+            // save now
+            coreDataManager.savePreferences()
+        }
+    }
+    
+    /**
+     Use this var to store the eventually retrieved legacy password.
+     */
+    var legacyPassword: String?
+    
+    /**
+     Use this to update the password settings.
+     - parameter newPassword
+     The new password string, disable the password check if the passed string is nil.
+     */
+    public func updatePassword(newPassword: String?) {
+        // require password when not nil
+        let value = (newPassword != nil)
+        
+        if value && !isCool {
+            // must be registered to set the password
+            requirePassword = false
+            password = nil
+        } else {
+            password = newPassword
+            requirePassword = value
+        }
+    }
+
+    /**
+     Set up password and request it if required.
+     */
+    private func setupAndCheckPassword() {
+        passwordRequired = requirePassword
+
+        if !passwordRequired && legacyPassword != nil {
+            // if password required for legacy data set it here
+            updatePassword(newPassword: legacyPassword)
+            passwordRequired = true
+        }
+        
+        if passwordRequired {
+            if !isCool {
+                // app not registered, disable password feature
+                requirePassword = false
+                password = nil
+            } else if let password = password {
+                // ask for the password
+                let result = passwordController.askPassword(password)
+                
+                if result != NSModalResponseOK {
+                    
+                    if result == NSModalResponseStop {
+                        // the user entered an incorrect password, notify him
+                        AlertManager.showAlert(for: .incorrectPassword)
+                    }
+                    
+                    // close the app
+                    NSApp.terminate(nil)
+                }
+            }
+        }
+
+    }
+
+    // MARK: - Core Data stack
+    
+    /**
+     The class responsible to handle our core data stack.
+     */
+    lazy var coreDataManager: CoreDataManager = {
+        return CoreDataManager()
+    }()
+    
+    lazy var managedObjectContext: NSManagedObjectContext = {
+        return self.coreDataManager.managedObjectContext
+    }()
+
+    func windowWillReturnUndoManager(window: NSWindow) -> UndoManager? {
+        // Returns the NSUndoManager for the application. In this case, the manager returned is that of the managed object context for the application.
+        return managedObjectContext.undoManager
+    }
+
+    /**
+     This private function will handle saving and quitting the app.
+     */
+    private func saveAndQuit(_ sender: NSApplication) {
+        
+        // start the save & terminate dance to allow for asynchronous core data saving
+        coreDataManager.save { (error) in
+            
+            if let error = error {
+                // don't use error info for now, just print in the console for reference
+                print(error)
+                
+                DispatchQueue.main.async {
+                    // run the alert on the main thread
+                    let answer = AlertManager.runModalAlert(for: .saveError)
+                    // tell the app how to behave
+                    sender.reply(toApplicationShouldTerminate: (answer == NSAlertFirstButtonReturn))
+                }
+                
+            } else {
+                // all OK, let's quit
+                sender.reply(toApplicationShouldTerminate: true)
+                
+            }
+            
+            
+        }
+
+    }
+
+    // MARK: Registration
+    
+    private func unCool() {
+        // remove registration info
+        // update our properties
+        isCool = false
+        userName = ""
+        // disable lock features
+        requirePassword = false
+        // disable make items visible at launch feature
+        UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+        // remove the registration file
+        removePrefsInfo()
+
+    }
+
+    /**
+     Remove the registration file.
+     */
+    func removePrefsInfo() {
+        // ignore error, if any
+        try? FileManager().removeItem(at: coolFileUrl)
+    }
+
+    /**
+     Attempt to register the app with the data in the passed dictionary.
+     - parameter dictionary
+     A [String: String] dictionary containing the registration info.
+     - returns
+     true on success.
+     */
+    func cool(with dictionary: [String: String]) -> Bool {
+        if CheckPreferences.save(prefDictionary: dictionary, to: coolFileUrl) {
+            isCool = true
+            userName = dictionary[Registration.userName] ?? ""
+            return true
+        }
+        return false
+    }
+    
+    /**
+     verigy validity of the registration file at the passed location.
+     - parameter url
+     The URL where the registration file is located.
+     - returns
+     true on success.
+     */
+    private func checkPreferences(at url: URL) -> Bool {
+        
+        if let name = CheckPreferences.check(at: url) {
+            userName = name
+            return true
+        } else {
+            userName = ""
+            return false
+        }
+
+    }
+
+}
+
+// MARK: - Version Check
+
+extension AppDelegate: VersionCheckDelegate {
+    
+    /**
+     Activate or deactivate the automatic version check.
+     - parameter activate
+     true to activate, false to deactivate.
+     */
+    fileprivate func setCheckTimer(_ activate: Bool) {
+        
+        if activate {
+            // set up a timer firing every minute
+            versionCheckTimer = Timer.scheduledTimer(timeInterval: TimeInterval(60.0),
+                                                     target: self,
+                                                     selector: #selector(checkTimerAction),
+                                                     userInfo: nil,
+                                                     repeats: true)
+            // optimize timer performance
+            versionCheckTimer?.tolerance = 6
+        } else {
+            // stop the timer
+            versionCheckTimer?.invalidate()
+            versionCheckTimer = nil
+        }
+        
+    }
+    
+    @objc private func checkTimerAction() {
+        // check every week
+        let checkInterval = TimeInterval(7*60*60*24)
+        
+        // init interval with checkInterval negative
+        var interval = -checkInterval
+        
+        // get the last check date from user defaults
+        if let lastCheck = UserDefaults.standard.value(forKey: Preferences.Key.lastUpdatesCheck) as? Date {
+            // get the time interval elapsed, this will be negative
+            interval = lastCheck.timeIntervalSinceNow
+        }
+        
+        // algebric sum of intervals, will be 0 or negative when time is due
+        interval += checkInterval
+        if (interval <= 0) {
+            // time is due
+            checkVersion(self)
+            // reset interval
+            interval = checkInterval;
+        }
+        
+        // set timer next fire date
+        versionCheckTimer?.fireDate = Date(timeIntervalSinceNow: interval)
+        
+    }
+    
+    // MARK: - Version Check delegate
+
+    func versionCheckCompleteNotification(_ notification: Notification) {
+        // get the version dictionary
+        guard let versionDictionary = notification.userInfo as? [String: Any] else { return }
+     
+        // look for an error object in it
+        if let error = versionDictionary[VersionCheck.Key.error] as? VersionCheckError {
+            // error found, display it in an alert
+            AlertManager.showAlert(for: .error(error))
+        }
+        
+        // job done, make sure to remove us as delegate of the kCheckVersion shared instance
+        AppDelegate.versionCheck.delegate = nil
+    }
+}
+
+// MARK: - Shareware
+
+extension AppDelegate {
+    func showSharewareReminder() {
+        let result = sharewareReminderController.showWindow()
+        
+        switch result {
+        case NSAlertFirstButtonReturn:
+            // buy
+            Link.openUrl(forTag: .secureOrderForm) //(forTag: Link.Tag.secureOrderForm.rawValue)
+        case NSAlertThirdButtonReturn:
+            // register
+            DispatchQueue.main.async {
+                self.showPreferences(self)
+                if let controller = self.preferencesWindowController.contentViewController as? PreferencesController {
+                    controller.selectTab(forIdentifier: PreferencesController.PaneIdentifier.registrationPane)
+                }
+            }
+        default:
+            // do nothing
+            break
+        }
+        
+    }
+}
+
+// MARK: - Legacy
+
+extension AppDelegate {
+    
+    func checkForLegacyData() {
+        // get user name
+        if !isCool,
+            let legacyUserName = LegacySupport.legacyUserName() {
+            // legacy registration detected, let's register the user with a default serial
+            isCool = cool(with: [Registration.userName: legacyUserName,
+                                 Registration.pref: "010-018-012-1178"])
+        }
+        
+        // get legacy data
+        guard let legacyData = LegacySupport.legacyData() else { return }
+        
+        // first check if old HF was protected by a password
+        if let password = legacyData[kPassword] as? String,
+            !password.isEmpty {
+            // Legacy HF was password protected, use it for updated app.
+//            print("Legacy password detected")
+            //            requirePassword = true
+            legacyPassword = password
+        }
+        
+        // dig the data
+        guard let windowSet = legacyData[kWindowSet] as? DataDictionary,
+            let objectsContainer = windowSet[kObjectsContainer] as? DataDictionary,
+            let objects = objectsContainer[kObjects] as? [DataDictionary] else { return }
+        
+        // create and store an HF object for each one found in legacy data
+        for object in objects {
+            guard let reference = object[kReference] as? DataDictionary,
+                let dragObject = reference[kDragObject] as? DataDictionary,
+                let folderStatus = dragObject[kFolderStatus] as? DataDictionary,
+                let aliasRecordData = folderStatus[kFolderAliasRecord] as? Data,
+                let bookmarkRef = CFURLCreateBookmarkDataFromAliasRecord(kCFAllocatorDefault, aliasRecordData as CFData!)
+                else { return }
+            
+            // get the bookmark as a Data object
+            let bookmark = Data(referencing: bookmarkRef.takeRetainedValue())
+            var stale = false
+            
+            // try to get an URL from that
+            var url: URL?
+            do {
+                url = try URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &stale)
+            } catch {
+                // bookmark couldn't be resolved
+                print("bookmark couldn't be resolved: \(error)")
+                // try to build the url from path info
+                if var path = folderStatus[kFolderPath] as? String,
+                    let fileName = folderStatus[kFolderTitle] as? String,
+                    let isDirectory = folderStatus[kFolderDirectory] as? Bool {
+                    path = LegacySupport.convertLegacyPath("\(path):\(fileName)")
+                    url = URL(fileURLWithPath: path, isDirectory: isDirectory)
+                }
+            }
+            
+            if let url = url {
+                // got an URL
+                do {
+                    // try to create an HF object
+                    let hideFolder = try HideFolder(with: url,
+                                                    insertInto: coreDataManager.managedObjectContext,
+                                                    validate: true,
+                                                    preventDuplicates: true)  //(in: coreDataManager.managedObjectContext, with: url)
+                    // try to restore its position
+                    if let position = object[kPosition] as? DataDictionary,
+                        let x = position[kLeft] as? Int,
+                        let y = position[kTop] as? Int {
+                        hideFolder.origin = NSMakePoint(CGFloat(x), CGFloat(y))
+                    }
+                    //                                return hideFolder
+                } catch {
+                    print("Failed to create Hide Folder object: \(error)")
+                }
+            }
+            
+        }
+        
+    }
+
+}
+
+struct LegacySupport {
+    
+    
+    // MARK: Static functions
+    
+    static let shared = LegacySupport()
+    
+    /**
+     Returns the name of the registered user, if any.
+     */
+    static func legacyUserName() -> String? {
+        return shared.legacyUserName()
+    }
+    
+    /**
+     Returns a dictionary holding the data of the old HF application, if any.
+     */
+    static func legacyData() -> DataDictionary? {
+        return shared.legacyData()
+    }
+    
+    /**
+     Returns a posix path from old Mac path with colons.
+     */
+    static func convertLegacyPath(_ path: String) -> String {
+        var path = path
+        if let index = path.range(of: "Users:")?.lowerBound {
+            path = ":\(path.substring(from: index))"
+        }
+        return path.swapping(string: ":", with: "/")
+    }
+    
+    // MARK: functions
+    
+    /**
+     Returns the file URL of the old HF application.
+     */
+    private var legacyAppFolder: URL {
+        return applicationSupportUrl.appendingPathComponent("Altomac").appendingPathComponent("Hide Folders")
+    }
+    
+    /**
+     Returns the file URL of the old HF application.
+     */
+    private var legacyCoolFile: URL {
+        return legacyAppFolder.appendingPathComponent("Reg.bin")
+    }
+    
+    /**
+     Returns the file URL of the old HF application.
+     */
+    private var legacyDataFile: URL {
+        return legacyAppFolder.appendingPathComponent("Application Settings")
+    }
+    
+    /**
+     Returns the passed data decripted with RC4 algorythm using the passed key.
+     */
+    private func decrypt(data: Data, key: String) -> Data {
+        return Data(bytes: Rc4.decrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
+    }
+    
+    /**
+     Returns the passed data representing a RealBasic dictionary tweaked to be handled as a Cocoa pList.
+     - parameter data
+     The legacy xml data object.
+     - returns
+     Data converted in a format suitable to be handled by property list serialization or nil on failure.
+     */
+    private func data(fromLegacy data: Data) -> Data? {
+        guard var xmlString = String(data: data, encoding: .utf8) else { return nil }
+        
+        // try to make the legacy xml compatible with property list serialization
+        xmlString = xmlString.replacingOccurrences(of: "<xmldict version=\"1.1\">", with: "<plist version=\"1.0\">\n<dict>")
+            .replacingOccurrences(of: "</xmldict>", with: "</dict>\n</plist>")
+            .replacingOccurrences(of: "<color>", with: "<string>")
+            .replacingOccurrences(of: "</color>", with: "</string>")
+            .replacingOccurrences(of: "<date>", with: "<string>")
+            .replacingOccurrences(of: "</date>", with: "</string>")
+            .replacingOccurrences(of: "<file>", with: "<data>")
+            .replacingOccurrences(of: "</file>", with: "</data>")
+            .replacingOccurrences(of: "<real>", with: "<string>")
+            .replacingOccurrences(of: "</real>", with: "</string>").replacingOccurrences(of: "<null/>", with: "<false/>")
+
+        return xmlString.data(using: .utf8)
+    }
+    
+    /**
+     Returns a Swift dictionary from the passed data representing a RealBasic dictionary.
+     - parameter data
+     The legacy xml data object.
+     - returns
+     A DataDictionary object or nil on failure.
+     */
+    private func dictionary(fromLegacy data: Data) -> DataDictionary? {
+        guard let xmlData = self.data(fromLegacy: data) else { return nil }
+        
+        do {
+            return try PropertyListSerialization.propertyList(from: xmlData, options: .mutableContainers, format: nil) as? DataDictionary
+        } catch {
+            print("can't get dictionary from legacy data: \(error)")
+            return nil
+        }
+    }
+    
+    /**
+     Returns the name of the registered user, if any.
+     */
+    func legacyUserName() -> String? {
+        do {
+            // the registration file uses standard xml format, just read into it
+            let data = try Data(contentsOf: legacyCoolFile)
+            if let coolDictionary = try PropertyListSerialization.propertyList(from: data, options: .mutableContainers, format: nil) as? DataDictionary {
+                return coolDictionary["Name"] as? String ?? ""
+            }
+            return nil
+        } catch {
+            print("can't get user name from legacy data: \(error)")
+            return nil
+        }
+    }
+    
+    /**
+     Returns a dictionary holding the data of the old HF application, if any.
+     */
+    func legacyData() -> DataDictionary? {
+        do {
+            // legacy data is encrypted, frist decrypt them
+            let data = decrypt(data: try Data(contentsOf: legacyDataFile), key: "HideFolder")
+            // the convert them to a proper swift dictionary
+            return dictionary(fromLegacy: data)
+        } catch {
+            print("can't get legacy data: \(error)")
+            return nil
+        }
+    }
+}

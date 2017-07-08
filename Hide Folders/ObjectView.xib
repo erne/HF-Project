@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="11762" systemVersion="15G1510" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="11762"/>
+        <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner"/>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <collectionViewItem id="Beg-ut-OWR" customClass="ObjectItem" customModule="Hide_Folders" customModuleProvider="target">
+            <connections>
+                <outlet property="imageView" destination="ZDH-AP-DBr" id="mfj-g8-W7h"/>
+                <outlet property="imageWidthConstraint" destination="G8B-7p-WIn" id="axL-cW-94J"/>
+                <outlet property="textField" destination="NtJ-ZX-ly8" id="QrN-Cm-QRk"/>
+                <outlet property="view" destination="c22-O7-iKe" id="SG2-CP-RhQ"/>
+            </connections>
+        </collectionViewItem>
+        <customView id="c22-O7-iKe" customClass="ObjectItemView" customModule="Hide_Folders" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="167" height="172"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ZDH-AP-DBr" customClass="ObjectItemImageView" customModule="Hide_Folders" customModuleProvider="target">
+                    <rect key="frame" x="24" y="46" width="120" height="120"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="120" id="G8B-7p-WIn"/>
+                        <constraint firstAttribute="width" secondItem="ZDH-AP-DBr" secondAttribute="height" multiplier="1:1" id="zIw-BD-jPT"/>
+                    </constraints>
+                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="NSFolderSmart" id="1fM-r6-qjm"/>
+                    <connections>
+                        <binding destination="Beg-ut-OWR" name="value" keyPath="representedObject.listIcon" id="geR-cU-o6d"/>
+                    </connections>
+                </imageView>
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="740" allowsExpansionToolTips="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NtJ-ZX-ly8" customClass="ObjectItemTextField" customModule="Hide_Folders" customModuleProvider="target">
+                    <rect key="frame" x="63" y="19" width="41" height="17"/>
+                    <textFieldCell key="cell" truncatesLastVisibleLine="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Label" allowsEditingTextAttributes="YES" id="wwR-yU-Jaa">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <binding destination="Beg-ut-OWR" name="value" keyPath="attributedString" id="Gw0-RR-XkO"/>
+                    </connections>
+                </textField>
+            </subviews>
+            <constraints>
+                <constraint firstItem="ZDH-AP-DBr" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" constant="6" id="W0k-jU-2D0"/>
+                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="NtJ-ZX-ly8" secondAttribute="bottom" constant="5" id="aTZ-ep-YXv"/>
+                <constraint firstItem="NtJ-ZX-ly8" firstAttribute="centerX" secondItem="c22-O7-iKe" secondAttribute="centerX" id="cdx-vi-bf0"/>
+                <constraint firstItem="NtJ-ZX-ly8" firstAttribute="top" secondItem="ZDH-AP-DBr" secondAttribute="bottom" priority="750" constant="10" id="gXY-l8-7zU"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="NtJ-ZX-ly8" secondAttribute="trailing" priority="750" constant="5" id="o17-tA-eDP"/>
+                <constraint firstItem="NtJ-ZX-ly8" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="c22-O7-iKe" secondAttribute="leading" priority="750" constant="5" id="qwC-Fi-Pje"/>
+                <constraint firstItem="ZDH-AP-DBr" firstAttribute="centerX" secondItem="c22-O7-iKe" secondAttribute="centerX" id="ucb-bp-TpK"/>
+            </constraints>
+            <connections>
+                <outlet property="menu" destination="2Xc-4K-Ogx" id="Huh-3X-zeo"/>
+            </connections>
+        </customView>
+        <userDefaultsController representsSharedInstance="YES" id="UsP-Q3-FUf"/>
+        <menu id="2Xc-4K-Ogx">
+            <items>
+                <menuItem title="Hide Selected Item" tag="-5" id="JUP-Dk-a0I">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="hideSelection:" target="-1" id="K7r-1J-8ai"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Show Selected Item" tag="-5" id="dDj-xO-jU7">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="showSelection:" target="-1" id="fwd-vn-OVt"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="Tuz-JD-P1Z"/>
+                <menuItem title="Open Selected Item" tag="-5" id="RRV-vn-qCb">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="openSelection:" target="-1" id="IfS-tL-24F"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Reveal Selected Item" tag="-5" id="gR3-BF-hJe">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="revealSelection:" target="-1" id="Y5w-Nr-fdK"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="lLY-kD-YXg"/>
+                <menuItem title="Clean Up Selected Item" tag="-5" id="TOc-AG-6HL">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="cleanUp:" target="-1" id="130-SB-dcx"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="ClS-1B-LlP"/>
+                <menuItem title="Remove Selected Item" tag="-5" id="F3k-bn-bOE">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="deleteSelection:" target="-1" id="mLl-jV-Pqr"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="138" y="425"/>
+        </menu>
+    </objects>
+    <resources>
+        <image name="NSFolderSmart" width="32" height="32"/>
+    </resources>
+</document>

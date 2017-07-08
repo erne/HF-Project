@@ -1,0 +1,101 @@
+import Foundation
+
+struct Rc4 {
+    
+    // MARK: Static functions
+    
+    static var sharedInstance = Rc4()
+    
+    static func encrypt(_ data: [UInt8], key: [UInt8]) -> [UInt8] {
+        return sharedInstance.encrypt(data, key: key)
+    }
+    
+    static func decrypt(_ data: [UInt8], key: [UInt8]) -> [UInt8] {
+        return sharedInstance.encrypt(data, key: key)
+    }
+    
+    static func byteArr(_ str: String) -> [UInt8] {
+        return sharedInstance.byteArr(str)
+    }
+    
+    static func byteArr(_ data: Data) -> [UInt8] {
+        return sharedInstance.byteArr(data)
+    }
+    
+    // MARK: Instance functions
+    
+    func byteArr(_ str: String) -> [UInt8] {
+        var result = [UInt8]()
+        for strByte in str.utf8 {
+            result.append(strByte)
+        }
+        
+        return result
+    }
+    
+    func byteArr(_ data: Data) -> [UInt8] {
+        return data.map { $0 }
+    }
+    
+    // decrypt really just calls encrypt. Amazing right?
+    func decrypt(_ data: [UInt8], key: [UInt8]) -> [UInt8] {
+        return encrypt(data, key: key)
+    }
+    
+    func encrypt(_ data: [UInt8], key: [UInt8]) -> [UInt8] {
+        let swappedArray = keyScheduler(key)
+        return cipherArray(data, swappedArr: swappedArray)
+    }
+    
+    func keyScheduler(_ key: [UInt8]) -> [UInt8] {
+        let keySwap = initialKeyArrays(key)
+        var iS = keySwap.iS
+        var iK = keySwap.iK
+        var j = 0
+        for i in 0..<256 {
+            let swapValue: UInt8 = iS[i]
+            j = (j + Int(iS[i]) + Int(iK[i])) % 256
+            iS[i] = iS[j]
+            iS[j] = swapValue
+        }
+        
+        return iS
+    }
+    
+    func initialKeyArrays(_ keyArr: [UInt8]) -> (iS: [UInt8], iK: [UInt8]) {
+        var iS = [UInt8]()
+        var iK = [UInt8]()
+        let keyLength = keyArr.count
+        for i in 0..<256 {
+            iS.append(UInt8(i))
+            iK.append(keyArr[i % keyLength])
+        }
+        
+        return (iS, iK)
+    }
+    
+    func cipherArray(_ dataArr: [UInt8], swappedArr: [UInt8]) -> [UInt8] {
+        var iPos = 0
+        var jPos = 0
+        var swappedArr = swappedArr
+        var cipher = dataArr
+        for cipherPos in 0..<dataArr.count {
+            iPos = (iPos + 1) % 256
+            let is_i = Int(swappedArr[iPos])
+            
+            jPos = (jPos + is_i) % 256
+            let is_j = Int(swappedArr[jPos])
+            
+            let swapValue = swappedArr[iPos]
+            swappedArr[iPos] = swappedArr[jPos]
+            swappedArr[jPos] = swapValue
+            
+            let swap = swappedArr[(is_i + is_j) % 256]
+            
+            let ch = dataArr[cipherPos]
+            cipher[cipherPos] = ch ^ swap
+        }
+        
+        return cipher
+    }
+}
