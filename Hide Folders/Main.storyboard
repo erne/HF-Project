@@ -29,7 +29,7 @@
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="VOq-y0-SEH"/>
-                                        <menuItem title="Preferences…" keyEquivalent="," id="BOF-NM-1cW">
+                                        <menuItem title="Preferences…" tag="-1" keyEquivalent="," id="BOF-NM-1cW">
                                             <connections>
                                                 <action selector="showPreferences:" target="Ady-hI-5gd" id="hBX-gX-IXe"/>
                                             </connections>
@@ -818,15 +818,8 @@ IA
                         <rect key="frame" x="0.0" y="0.0" width="540" height="260"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <progressIndicator wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" displayedWhenStopped="NO" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="N0v-VL-KXv">
-                                <rect key="frame" x="437" y="122" width="16" height="16"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="16" id="EME-IF-hkN"/>
-                                    <constraint firstAttribute="height" constant="16" id="aLb-fb-zsJ"/>
-                                </constraints>
-                            </progressIndicator>
                             <imageView translatesAutoresizingMaskIntoConstraints="NO" id="YwW-14-ZPT">
-                                <rect key="frame" x="34" y="83" width="143" height="124"/>
+                                <rect key="frame" x="34" y="92" width="143" height="124"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="143" id="Jhv-yU-T0s"/>
                                     <constraint firstAttribute="width" constant="143" id="bOy-5y-9EW"/>
@@ -835,11 +828,11 @@ IA
                                 </constraints>
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="BigUpdatesIcon" id="bZR-3b-pr4"/>
                             </imageView>
-                            <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="80" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rMY-i4-cc6">
-                                <rect key="frame" x="209" y="77" width="213" height="130"/>
+                            <stackView distribution="fillEqually" orientation="vertical" alignment="centerX" spacing="25" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rMY-i4-cc6">
+                                <rect key="frame" x="209" y="68" width="224" height="148"/>
                                 <subviews>
                                     <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Jpx-ZR-GGn">
-                                        <rect key="frame" x="0.0" y="94" width="213" height="36"/>
+                                        <rect key="frame" x="0.0" y="112" width="224" height="36"/>
                                         <subviews>
                                             <button translatesAutoresizingMaskIntoConstraints="NO" id="7Cb-rG-JKE">
                                                 <rect key="frame" x="-2" y="20" width="217" height="18"/>
@@ -875,8 +868,49 @@ IA
                                             <real value="3.4028234663852886e+38"/>
                                         </customSpacing>
                                     </stackView>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="centerY" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VFq-vy-H9S">
+                                        <rect key="frame" x="1" y="53" width="222" height="34"/>
+                                        <subviews>
+                                            <button toolTip="Check now for new versions of Secret Folder" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="M8W-UG-7Vo">
+                                                <rect key="frame" x="18" y="-1" width="180" height="36"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="34" id="BXv-lM-7yJ"/>
+                                                    <constraint firstAttribute="width" constant="180" id="kEZ-g3-Jo4"/>
+                                                </constraints>
+                                                <buttonCell key="cell" type="smallSquare" title="Check Now" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="KfM-tC-7tP">
+                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                    <font key="font" metaFont="system"/>
+                                                </buttonCell>
+                                                <connections>
+                                                    <action selector="checkVersion:" target="Pcc-UZ-bAm" id="dCz-kd-N04"/>
+                                                </connections>
+                                            </button>
+                                            <progressIndicator wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" displayedWhenStopped="NO" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="N0v-VL-KXv">
+                                                <rect key="frame" x="206" y="9" width="16" height="16"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="EME-IF-hkN"/>
+                                                    <constraint firstAttribute="height" constant="16" id="aLb-fb-zsJ"/>
+                                                </constraints>
+                                                <connections>
+                                                    <binding destination="Pcc-UZ-bAm" name="animate" keyPath="checking" id="Bj6-8K-0db"/>
+                                                </connections>
+                                            </progressIndicator>
+                                        </subviews>
+                                        <edgeInsets key="edgeInsets" left="18" right="0.0" top="0.0" bottom="0.0"/>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
                                     <textField verticalHuggingPriority="750" setsMaxLayoutWidthAtFirstLayout="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="W5i-2u-KDq">
-                                        <rect key="frame" x="15" y="0.0" width="200" height="14"/>
+                                        <rect key="frame" x="15" y="0.0" width="211" height="28"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="28" id="ebs-nC-lK8"/>
+                                        </constraints>
                                         <textFieldCell key="cell" controlSize="small" sendsActionOnEndEditing="YES" alignment="left" title="Update details:" id="6cw-IP-LAr">
                                             <font key="font" metaFont="smallSystem"/>
                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -889,44 +923,28 @@ IA
                                 </subviews>
                                 <constraints>
                                     <constraint firstAttribute="trailing" relation="lessThanOrEqual" secondItem="W5i-2u-KDq" secondAttribute="trailing" id="8Ng-dS-fPR"/>
+                                    <constraint firstAttribute="trailing" secondItem="Jpx-ZR-GGn" secondAttribute="trailing" id="VjJ-Oz-0ri"/>
                                     <constraint firstItem="W5i-2u-KDq" firstAttribute="leading" secondItem="rMY-i4-cc6" secondAttribute="leading" constant="17" id="s2T-Vy-BGj"/>
+                                    <constraint firstItem="Jpx-ZR-GGn" firstAttribute="leading" secondItem="rMY-i4-cc6" secondAttribute="leading" id="xX5-QV-Gri"/>
                                 </constraints>
                                 <visibilityPriorities>
+                                    <integer value="1000"/>
                                     <integer value="1000"/>
                                     <integer value="1000"/>
                                 </visibilityPriorities>
                                 <customSpacing>
                                     <real value="3.4028234663852886e+38"/>
                                     <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
                                 </customSpacing>
                             </stackView>
-                            <button toolTip="Check now for new versions of Secret Folder" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="M8W-UG-7Vo">
-                                <rect key="frame" x="225" y="112" width="180" height="36"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="34" id="AWx-L6-bnA"/>
-                                    <constraint firstAttribute="height" constant="34" id="BXv-lM-7yJ"/>
-                                    <constraint firstAttribute="width" constant="180" id="ha6-QV-J56"/>
-                                    <constraint firstAttribute="width" constant="180" id="kEZ-g3-Jo4"/>
-                                </constraints>
-                                <buttonCell key="cell" type="smallSquare" title="Check Now" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="KfM-tC-7tP">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="checkVersion:" target="fIl-kz-HcR" id="5Ym-GY-hfl"/>
-                                </connections>
-                            </button>
                         </subviews>
                         <constraints>
                             <constraint firstItem="rMY-i4-cc6" firstAttribute="centerY" secondItem="Rku-os-sjv" secondAttribute="centerY" constant="-12" id="4Uw-WL-4on"/>
                             <constraint firstItem="rMY-i4-cc6" firstAttribute="top" secondItem="YwW-14-ZPT" secondAttribute="top" id="7od-yL-EBF"/>
-                            <constraint firstItem="M8W-UG-7Vo" firstAttribute="centerX" secondItem="rMY-i4-cc6" secondAttribute="centerX" id="DjG-UX-NBa"/>
                             <constraint firstItem="YwW-14-ZPT" firstAttribute="leading" secondItem="Rku-os-sjv" secondAttribute="leading" constant="34" id="EEc-GO-VtZ"/>
-                            <constraint firstItem="N0v-VL-KXv" firstAttribute="centerY" secondItem="Rku-os-sjv" secondAttribute="centerY" id="cA3-Cq-0ZU"/>
-                            <constraint firstItem="rMY-i4-cc6" firstAttribute="centerX" secondItem="Rku-os-sjv" secondAttribute="centerX" constant="45" id="gBM-IK-Eif"/>
+                            <constraint firstItem="rMY-i4-cc6" firstAttribute="centerX" secondItem="Rku-os-sjv" secondAttribute="centerX" constant="50.5" id="gBM-IK-Eif"/>
                             <constraint firstItem="rMY-i4-cc6" firstAttribute="leading" secondItem="YwW-14-ZPT" secondAttribute="trailing" constant="32" id="wrj-fx-GEC"/>
-                            <constraint firstItem="M8W-UG-7Vo" firstAttribute="centerY" secondItem="Rku-os-sjv" secondAttribute="centerY" id="zCk-ET-LXe"/>
-                            <constraint firstItem="N0v-VL-KXv" firstAttribute="leading" secondItem="rMY-i4-cc6" secondAttribute="trailing" constant="15" id="zRu-t1-Hqy"/>
                         </constraints>
                     </view>
                 </viewController>

@@ -211,6 +211,14 @@ enum Action: LocalizedStringConvertible, CountedLocalizedStringConvertible {
 enum Localizable: LocalizedStringConvertible {
     case of
     case selection
+    // MARK: - Version Check
+    case lastChecked
+    case newVersionAvailable (version: String)
+    // MARK: - Registration
+    case register
+    case registerTip
+    case unregister
+    case unregisterTip
     
     func localizedString(lowercased: Bool = false) -> String {
         let string: String = {
@@ -219,6 +227,20 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Of", comment: "Of")
             case .selection:
                 return NSLocalizedString("Selection", comment: "Selection")
+            // MARK: - Version Check
+            case .lastChecked:
+                return NSLocalizedString("Last checked", comment: "Last checked")
+            case let .newVersionAvailable(version):
+                return String.localizedStringWithFormat(NSLocalizedString("New version %@ available.", tableName: "Registration", comment: "New version available"), version)
+                // MARK: - Registration
+            case .register:
+                return NSLocalizedString("Register", tableName: "Registration", comment: "Register")
+            case .registerTip:
+                return NSLocalizedString("Remove the registration license", tableName: "Registration", comment: "Remove the registration license")
+            case .unregister:
+                return NSLocalizedString("Unregister This Copy", tableName: "Registration", comment: "Unregister This Copy")
+            case .unregisterTip:
+                return NSLocalizedString("Remove the registration license", tableName: "Registration", comment: "Remove the registration license")
             }
         }()
         return lowercased ? string.lowercased() : string

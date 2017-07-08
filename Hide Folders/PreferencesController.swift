@@ -123,6 +123,7 @@ class PreferencesController: NSTabViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        // get saved selected tab setting
         guard let identifier = UserDefaults.standard.string(forKey: Preferences.Key.selectedPane) else { return }
         // start with last selected pane
         selectTab(forIdentifier: identifier)
@@ -132,6 +133,7 @@ class PreferencesController: NSTabViewController {
     override func viewWillAppear() {
         // configure window
         if let window = view.window {
+            // prevent window resizing
             window.styleMask = window.styleMask.subtracting(.resizable)
         }
     }
@@ -149,14 +151,31 @@ class PreferencesController: NSTabViewController {
         tabViewItem.viewController?.representedObject = self
     }
     
+    /**
+     Get the index of the tab from the passed tag enum.
+     - parameter tag
+     The enum identifying the wanted tab.
+     - returns
+     The index of the wanted tab.
+     */
     func tabItemIndex(forTag tag: PaneTag) -> Int {
         return tabItemIndex(for: tag.paneIdentifier)
     }
     
+    /**
+     Select the tab from the passed tag enum.
+     - parameter tag
+     The enum identifying the wanted tab.
+     */
     func selectTab(forTag tag: PaneTag) {
         selectedTabViewItemIndex = tabItemIndex(forTag: tag)
     }
     
+    /**
+     Select the tab from the passed identifier.
+     - parameter identifier
+     The identifier of the wanted tab.
+     */
     func selectTab(forIdentifier identifier: String) {
         selectedTabViewItemIndex = tabItemIndex(for: identifier)
     }
@@ -170,10 +189,16 @@ class PreferencesController: NSTabViewController {
  Common superclass for preferences tab view items.
  */
 class PreferencesTabViewItemViewController: NSViewController {
+    /**
+     Our parent tab view controller.
+     */
     var preferencesController: PreferencesController {
         guard let controller = representedObject as? PreferencesController else { fatalError("No valid Preferences Controller") }
         return controller
     }
+    /**
+     Keep the App delegate handy.
+     */
     var appDelegate: AppDelegate {
         return preferencesController.appDelegate
     }
@@ -185,6 +210,9 @@ class PreferencesTabViewItemViewController: NSViewController {
  General Tab.
  */
 class GeneralViewController: PreferencesTabViewItemViewController {
+    /**
+     If the app is not registered display a message inviting the user to register and then disable the option.
+     */
     @IBAction func makeVisibleAtLaunchAction(_ sender: NSButton) {
         if !appDelegate.isCool,
             sender.state == NSOnState {
@@ -202,13 +230,21 @@ class GeneralViewController: PreferencesTabViewItemViewController {
  Version check tab.
  */
 class VersionCheckViewController: PreferencesTabViewItemViewController {
-    
+    /** 
+     Trigger progress indicator update.
+     */
+    dynamic var checking = false
+    /**
+     Display check results.
+     */
     dynamic var updateDetails = ""
+    /**
+     Computed var returning the last check date stored in the user dafaults, properly formatted.
+     */
     dynamic var updateStatus: String {
         if let date = UserDefaults.standard.value(forKey: VersionCheck.Key.lastUpdatesCheck) as? Date {
             let dateString = DateFormatter.localizedString(from: date, dateStyle: .full, timeStyle: .short)
-            let labelString = NSLocalizedString("Last checked", comment: "Last checked")
-            return "\(labelString): \(dateString)"
+            return "\(Localizable.lastChecked.localizedString()): \(dateString)"
         }
         return ""
     }
@@ -224,36 +260,47 @@ class VersionCheckViewController: PreferencesTabViewItemViewController {
     }
     
     func versionCheckDidRun(_ notification: Notification) {
-        // trigger status update
-        willChangeValue(forKey: #keyPath(updateStatus))
-        didChangeValue(forKey: #keyPath(updateStatus))
         
         // get the version dictionary
         guard let versionDictionary = notification.userInfo as? [String: Any] else { return }
         
-        var details = ""
-        
-        // look for an error object in it
-        if let error = versionDictionary[VersionCheck.Key.error] as? NSError,
-            let description = error.userInfo[NSLocalizedDescriptionKey] as? String {
-            details = "\(description) \(error.localizedRecoverySuggestion ?? "")"
-        } else {
-            // no error, a new version has been found
-            // get its version number
-            if let versionString = versionDictionary[VersionCheck.Key.latestVersion] as? String {
-                details = String.localizedStringWithFormat(NSLocalizedString("New version %@ available.", tableName: "Registration", comment: "New version available"), versionString)
+        let details: String = {
+            // look for an error object in it
+            if let error = versionDictionary[VersionCheck.Key.error] as? NSError,
+                let description = error.userInfo[NSLocalizedDescriptionKey] as? String {
+                return "\(description) \(error.localizedRecoverySuggestion ?? "")"
+            } else if let versionString = versionDictionary[VersionCheck.Key.latestVersion] as? String {
+                // no error, a new version has been found
+                return Localizable.newVersionAvailable(version: versionString).localizedString()
+                
             }
-        }
-        
+            // defaults to empty string
+            return ""
+        }()
+
+        // interface binded, perform on main queue
         DispatchQueue.main.async {
-            // interface binded, perform on main queue
+            // trigger status update
+            self.willChangeValue(forKey: #keyPath(updateStatus))
+            // trigger progress indicator update
+            self.checking = false
             self.updateDetails = details
+            self.didChangeValue(forKey: #keyPath(updateStatus))
         }
     }
     
     deinit {
         // remove observation of the version check notification
         NotificationCenter.default.removeObserver(self, name: VersionCheck.notification, object: nil)
+    }
+    
+    // MARK: - actions
+    
+    @IBAction func checkVersion(_ sender: Any) {
+        // trigger progress indicator update
+        checking = true
+        // call the app delegate to do the job
+        appDelegate.checkVersion(sender)
     }
     
 }
@@ -269,30 +316,6 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
      Use this context to get informed whenever the app registration status changes.
      */
     var KVO_CONTEXT_IS_COOL_CHANGED = 0
-    
-    /**
-     Useful enum to deliver appropriate localized strings.
-     */
-    enum LocalizedString {
-        case register
-        case registerTip
-        case unregister
-        case unregisterTip
-        
-        var string: String {
-            switch self {
-            case .register:
-                return NSLocalizedString("Register", tableName: "Registration", comment: "Register")
-            case .registerTip:
-                return NSLocalizedString("Remove the registration license", tableName: "Registration", comment: "Remove the registration license")
-            case .unregister:
-                return NSLocalizedString("Unregister This Copy", tableName: "Registration", comment: "Unregister This Copy")
-            case .unregisterTip:
-                return NSLocalizedString("Remove the registration license", tableName: "Registration", comment: "Remove the registration license")
-            }
-        }
-        
-    }
 
     @IBOutlet weak var nameTextField: NSTextField!
     @IBOutlet weak var codeTextField: NSTextField!
@@ -314,11 +337,15 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
         return set
     }
     
+    /**
+     Control the registration phase via this var.
+     */
     dynamic var registrationTabIndex = 0
     
+    /**
+     Control the enable state of Register button via this var, this value observation will be affected by the registration tab index changes.
+     */
     var registrationButtonEnabled: Bool {
-        // this value observation will be affected by the registration tab index changes
-        
         // unregister always enabled
         if registrationTabIndex == 1 {
             return true
@@ -334,18 +361,20 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
         return false
     }
     
+    /**
+     Control the title of Register button via this var, this value observation will be affected by the registration tab index changes.
+     */
     var registrationButtonTitle: String {
-        // this value observation will be affected by the registration tab index changes
-
         //  the title of the button depends on the registration tab index value
-        return registrationTabIndex > 0 ? LocalizedString.unregister.string : LocalizedString.register.string
+        return registrationTabIndex > 0 ? Localizable.unregister.localizedString() : Localizable.register.localizedString()
     }
 
+    /**
+     Control the tip of Register button via this var, this value observation will be affected by the registration tab index changes.
+     */
     var registrationButtonTip: String {
-        // this value observation will be affected by the registration tab index changes
-        
         //  the tip of the button depends on the registration tab index value
-        return registrationTabIndex > 0 ? LocalizedString.unregisterTip.string : LocalizedString.registerTip.string
+        return registrationTabIndex > 0 ? Localizable.unregisterTip.localizedString() : Localizable.registerTip.localizedString()
     }
     
     override func controlTextDidChange(_ obj: Notification) {
@@ -373,15 +402,22 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
         
         if context == &KVO_CONTEXT_IS_COOL_CHANGED,
             let newValue = change?[.newKey] as? Bool {
+            // show appropriate registration phase
             registrationTabIndex = newValue ? 1 : 0
         }
         
     }
     
+    /**
+     Open the Altomac store page.
+     */
     @IBAction func buy(_ sender: NSButton) {
-        appDelegate.openUrl(sender)
+        Link.openUrl(forTag: .secureOrderForm)
     }
     
+    /**
+     If the app is registered, then unregister it, otherwise attempt to register it with the data entered by the user.
+     */
     @IBAction func toggleCool(_ sender: NSButton) {
         if appDelegate.isCool {
             appDelegate.unCool(sender)
