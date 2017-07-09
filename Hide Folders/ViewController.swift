@@ -1782,7 +1782,7 @@ extension CollectionViewController: NSCollectionViewDataSource {
         if let objectItem = item as? ObjectItem,
             let layout = collectionView.collectionViewLayout as? ItemsHolder {
             // utilize the layout to set up the item
-            objectItem.updateSize(layout.iconSize)
+            objectItem.updateIconSize(layout.iconSize)
             objectItem.updateTextSize(layout.textSize)
         }
 

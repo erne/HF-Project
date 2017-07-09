@@ -214,6 +214,11 @@ enum Localizable: LocalizedStringConvertible {
     // MARK: - Version Check
     case lastChecked
     case newVersionAvailable (version: String)
+    case enableCheck
+    case enableCheckTip
+    case disableCheck
+    case disableCheckTip
+    case newVersionDescription (newVersion: String, currentVersion: String)
     // MARK: - Registration
     case register
     case registerTip
@@ -223,8 +228,9 @@ enum Localizable: LocalizedStringConvertible {
     case enterPassword
     case setPassword
     case passwordWindowTitle
-    // MARK: - License Agreement
+    // MARK: - License agreement
     case licenseAgreementWindowTitle
+    
     
     /**
      The localized string for the enum
@@ -243,6 +249,16 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Last checked", comment: "Last checked")
             case let .newVersionAvailable(version):
                 return String.localizedStringWithFormat(NSLocalizedString("New version %@ available.", tableName: "Registration", comment: "New version available"), version)
+            case .enableCheck:
+                return NSLocalizedString("Enable Checking", tableName: "Registration", comment: "Enable Version Checking")
+            case .enableCheckTip:
+                return NSLocalizedString("Enable automatic check for updates", tableName: "Registration", comment: "Enable automatic check tooltip")
+            case .disableCheck:
+                return NSLocalizedString("Disable Checking", tableName: "Registration", comment: "Disable Version Checking")
+            case .disableCheckTip:
+                return NSLocalizedString("Disable automatic check for updates", tableName: "Registration", comment: "Disable automatic check tooltip")
+            case let .newVersionDescription(newVersion, currentVersion):
+                return String.localizedStringWithFormat(NSLocalizedString("New version is %@, you have %@.", tableName: "Registration", comment: "New version description"), newVersion, currentVersion)
                 // MARK: - Registration
             case .register:
                 return NSLocalizedString("Register", tableName: "Registration", comment: "Register")

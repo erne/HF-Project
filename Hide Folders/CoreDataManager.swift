@@ -19,20 +19,20 @@ final class CoreDataManager {
         
         // observe the undo manager notifications to register automatic undo actions.
         NotificationCenter.default.addObserver(forName: .NSUndoManagerWillUndoChange, object: managedObjectContext.undoManager, queue: nil, using: { (notification) in
-            print("undo manager will undo \(notification)")
+//            print("undo manager will undo \(notification)")
             self.enableUndoRegistration()
         })
         NotificationCenter.default.addObserver(forName: .NSUndoManagerDidUndoChange, object: managedObjectContext.undoManager, queue: nil, using: { (notification) in
-            print("undo manager did undo \(notification)")
+//            print("undo manager did undo \(notification)")
             self.disableUndoRegistration()
        })
         
         NotificationCenter.default.addObserver(forName: .NSUndoManagerWillRedoChange, object: managedObjectContext.undoManager, queue: nil, using: { (notification) in
-            print("undo manager will redo \(notification)")
+//            print("undo manager will redo \(notification)")
             self.enableUndoRegistration()
         })
         NotificationCenter.default.addObserver(forName: .NSUndoManagerDidRedoChange, object: managedObjectContext.undoManager, queue: nil, using: { (notification) in
-            print("undo manager did redo \(notification)")
+//            print("undo manager did redo \(notification)")
             self.disableUndoRegistration()
         })
 

@@ -30,15 +30,36 @@ protocol VersionCheckWindowControllerDelegate: AnyObject {
 
 }
 
+/**
+ Display version check results in a window.
+ */
 class VersionCheckWindowController: NSWindowController {
 
+    /**
+     Hook to the title label.
+     */
     @IBOutlet weak var titleLabel: NSTextField!
+    /**
+     Hook to the details label.
+     */
     @IBOutlet weak var detailsLabel: NSTextField!
+    /**
+     Hook to the message field.
+     */
     @IBOutlet weak var messageTextField: NSTextField!
+    /**
+     Hook to the set auto check button.
+     */
     @IBOutlet weak var checkButton: NSButton!
 
+    /**
+     The delegate that is in charge to provide data and execute appropriate action.
+     */
     weak var delegate: VersionCheckWindowControllerDelegate?
 
+    /**
+     Context to observe auto check settings.
+     */
     private var kAutoCheckForUpdatesContext = 0
     
     override var windowNibName: String? {
@@ -51,11 +72,7 @@ class VersionCheckWindowController: NSWindowController {
         // get the automatic version check preference
         let defaults = UserDefaults.standard
         let autoCheckEnabled = defaults.bool(forKey: Preferences.Key.autoCheckForUpdates)
-        if !autoCheckEnabled {
-            // set the appropriate title and tip for the check button
-            checkButton.title = NSLocalizedString("Enable Checking", tableName: "Registration", comment: "Enable Version Checking")
-            checkButton.toolTip = NSLocalizedString("Enable automatic check for updates", tableName: "Registration", comment: "Enable automatic check tooltip")
-        }
+        setupCheckButton(autoCheckEnabled)
         
         // observe the automatic version check preference
         defaults.addObserver(self,
@@ -66,12 +83,12 @@ class VersionCheckWindowController: NSWindowController {
         // setup the interface
         titleLabel.stringValue = delegate?.versionDictionary[VersionCheck.Key.titleText] as? String ?? ""
         
-        guard let lastAppVersionString = delegate?.versionDictionary[VersionCheck.Key.latestVersion] as? String,
-            let appVersionString = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
+        guard let newVersion = delegate?.versionDictionary[VersionCheck.Key.latestVersion] as? String,
+            let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
                 return
         }
         
-        detailsLabel.stringValue = String.localizedStringWithFormat(NSLocalizedString("New version is %@, you have %@.", tableName: "Registration", comment: "New version description"), lastAppVersionString, appVersionString)
+        detailsLabel.stringValue = Localizable.newVersionDescription(newVersion: newVersion, currentVersion: currentVersion).localizedString()
 
         messageTextField.stringValue = delegate?.versionDictionary[VersionCheck.Key.infoText] as? String ?? ""
         
@@ -88,15 +105,27 @@ class VersionCheckWindowController: NSWindowController {
             // automatic version check preference changed, set the check button title and tip as appropriate
             guard let autoCheckEnabled = change?[.newKey] as? Bool else { return }
             
-            if autoCheckEnabled {
-                checkButton.title = NSLocalizedString("Disable Checking", tableName: "Registration", comment: "Disable Version Checking")
-                checkButton.toolTip = NSLocalizedString("Disable automatic check for updates", tableName: "Registration", comment: "Disable automatic check tooltip")
-            } else {
-                checkButton.title = NSLocalizedString("Enable Checking", tableName: "Registration", comment: "Enable Version Checking")
-                checkButton.toolTip = NSLocalizedString("Enable automatic check for updates", tableName: "Registration", comment: "Enable automatic check tooltip")
-            }
+            setupCheckButton(autoCheckEnabled)
+
         }
     }
+    
+    /**
+     Set the appropriate title for the check button.
+     - parameter autoCheckEnabled
+     The current auto check setting.
+     */
+    private func setupCheckButton(_ autoCheckEnabled: Bool) {
+        if autoCheckEnabled {
+            checkButton.title = Localizable.disableCheck.localizedString()
+            checkButton.toolTip = Localizable.disableCheckTip.localizedString()
+        } else {
+            checkButton.title = Localizable.enableCheck.localizedString()
+            checkButton.toolTip = Localizable.enableCheckTip.localizedString()
+        }
+    }
+    
+    // MARK: - actions
     
     @IBAction func toggleVersionCheck(_ sender: NSButton) {
         let defaults = UserDefaults.standard
@@ -115,8 +144,14 @@ class VersionCheckWindowController: NSWindowController {
     
 }
 
+/**
+ Our custom version check.
+ */
 class HFVersionCheck: VersionCheck {
     
+    /**
+     The controller of the window to display version check results.
+     */
     lazy var versionCheckWindowController: VersionCheckWindowController = {
         let windowController = VersionCheckWindowController()
         windowController.delegate = self
@@ -125,6 +160,7 @@ class HFVersionCheck: VersionCheck {
     
     override func updateAvailable() {
         DispatchQueue.main.async {
+            // display check results
             self.versionCheckWindowController.showWindow(self)
         }
     }
@@ -132,10 +168,6 @@ class HFVersionCheck: VersionCheck {
 }
 
 extension HFVersionCheck: VersionCheckWindowControllerDelegate {
-
-//    func windowControllerWillCloseWindow(_ windowController: NSWindowController) {
-//        versionCheckWindowController = nil
-//    }
     
     func downloadUpdate() {
         guard let urlString = versionDictionary[Key.downloadUrl] as? String,
@@ -144,8 +176,4 @@ extension HFVersionCheck: VersionCheckWindowControllerDelegate {
         NSWorkspace.shared().open(url)
     }
     
-//    func disableVersionCheck() {
-//        
-//    }
-
 }

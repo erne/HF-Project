@@ -142,13 +142,6 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
      A var holding a view subclass that draws a focus ring, handling deferred to the background view.
      */
     var focusRing: FocusRing? {
-//        willSet {
-//            if let focusRing = newValue {
-//                enclosingScrollView?.addSubview(focusRing)
-//            } else {
-//                focusRing?.removeFromSuperview()
-//            }
-//        }
         get {
             return collectionBackgroundView?.focusRing
         }
@@ -156,16 +149,19 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
             collectionBackgroundView?.focusRing = focusRing
         }
     }
+    
     /**
-     Track if the view is being dropped on
+     Track if the view is being dropped on.
      */
     var hasDropFocus = false {
         didSet {
-//            needsDisplay = true
             collectionBackgroundView?.hasDropFocus = hasDropFocus
         }
     }
     
+    /**
+     The background color.
+     */
     var backgroundColor: NSColor = .white {
         didSet {
             if backgroundStyle == .color,
@@ -176,6 +172,9 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
         }
     }
     
+    /**
+     The background image.
+     */
     var backgroundImage: NSImage? = nil {
         didSet {
             if backgroundStyle == .image ,
@@ -185,6 +184,9 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
         }
     }
     
+    /**
+     The background style.
+     */
     var backgroundStyle = BackgroundStyle.white {
         didSet {
             guard let collectionBackgroundView = collectionBackgroundView else { return }
@@ -216,11 +218,10 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
             needsDisplay = true
         }
     }
-
-//    override var wantsUpdateLayer: Bool {
-//        return true
-//    }
     
+    /**
+     The layout style.
+     */
     var layoutStyle = LayoutStyle.ordered("name") {
         willSet {
             (delegate as? CollectionViewDelegate)?.collectionView(self, willChangeStyle: newValue)
@@ -234,20 +235,18 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
             
             // switch layouts
             if let layout = layouts[layoutStyle]?() {
-                
-//                if (layoutStyle == .ordered(nil) && oldValue == .ordered(nil)) {
-//                    return
-//                }
 
                 if let currentLayout = collectionViewLayout as? ItemsHolder,
                     let newLayout = layout as? ItemsHolder {
+                    // update new layout settings with current ones
                     newLayout.iconSize = currentLayout.iconSize
                     newLayout.textSize = currentLayout.textSize
                     newLayout.minimumInteritemSpacing = currentLayout.minimumInteritemSpacing
                     newLayout.minimumLineSpacing = currentLayout.minimumLineSpacing
                 }
-//                layout.invalidateLayout()
+
                 DispatchQueue.main.async {
+                    // animate layout switch
                     self.animator().collectionViewLayout = layout
                 }
             }
@@ -264,49 +263,30 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
         
         // set our custom background view
         let collectionBackgroundView = CollectionBackgroundView(frame: frame)
-//        collectionBackgroundView.wantsLayer = true
         collectionBackgroundView.color = .white
         backgroundView = collectionBackgroundView
         
-        //        layouts[.free] = collectionViewLayout as! CollectionViewLayout
-        //        layouts[.ordered] = CollectionViewFlowLayout()
-        
     }
-    
-//    override func awakeFromNib() {
-//        // just make sure background color is transparent when using a background view (should be ignored but it is not!)
-//        var colors = backgroundColors
-//        colors?.insert(.clear, at: 0)
-//        backgroundColors = colors
-//        // set our custom background view
-//        let collectionBackgroundView = CollectionBackgroundView(frame: frame)
-//        collectionBackgroundView.color = .white
-//        backgroundView = collectionBackgroundView
-//    }
-
-//    override func mouseMoved(with event: NSEvent) {
-//        if let delegate = delegate as? CollectionViewDelegate {
-//            if delegate.collectionView(self, mouseMovedAt: convert(event.locationInWindow, from: nil), with: event) {
-//                return
-//            }
-//        }
-//        super.mouseMoved(with: event)
-//    }
     
     override func mouseDown(with event: NSEvent) {
         if let backgroundMessage = (backgroundView as? CollectionBackgroundView)?.messageText,
             !backgroundMessage.isHidden,
             backgroundMessage.interceptMouseDown(with: event) {
+            // background message intercepted the mouse down
             return
         }
+        // call default super implementation
         super.mouseDown(with: event)
     }
-    
+
     override func mouseUp(with event: NSEvent) {
-        if let backgroundMessage = collectionBackgroundView?.messageText,
-            !backgroundMessage.isHidden {
-            backgroundMessage.mouseUp(with: event)
+        if let backgroundMessage = (backgroundView as? CollectionBackgroundView)?.messageText,
+            !backgroundMessage.isHidden,
+            backgroundMessage.interceptMouseUp(with: event) {
+            // background message intercepted the mouse up
+            return
         }
+        // call default super implementation
         super.mouseUp(with: event)
     }
     
@@ -314,25 +294,18 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
         
         switch layoutStyle {
         case .free, .grid:
+            // free and grid styles allow width larger than container scroll view width
             let size = collectionViewLayout?.collectionViewContentSize ?? newSize
             super.setFrameSize(size)
             if let scrollView = enclosingScrollView {
+                // free and grid styles allow horizontal scrolling
                 scrollView.hasHorizontalScroller = size.width > scrollView.frame.width
             }
 
         default:
+            // just call super default implementation
             super.setFrameSize(newSize)
         }
-        
-//        if layoutStyle == .ordered(nil) {
-//            super.setFrameSize(newSize)
-//        } else {
-//            let size = collectionViewLayout?.collectionViewContentSize ?? newSize
-//            super.setFrameSize(size)
-//            if let scrollView = enclosingScrollView {
-//                scrollView.hasHorizontalScroller = size.width > scrollView.frame.width
-//            }
-//        }
         
     }
     
@@ -348,68 +321,38 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
         let operation = super.draggingEntered(sender)
         if operation.contains(.copy) {
+            // dragging is from Finder, draw a focus ring
             hasDropFocus = true
         }
         return operation
     }
     
-    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
-        return super.performDragOperation(sender)
-    }
-    
     override func draggingExited(_ sender: NSDraggingInfo?) {
+        // clear focus ring, if any
         hasDropFocus = false
         return super.draggingExited(sender)
     }
  
     override func draggingEnded(_ sender: NSDraggingInfo?) {
+        // reset focus props
         focusRing = nil
         hasDropFocus = false
     }
-
-//    override func draw(_ dirtyRect: NSRect) {
-//        super.draw(dirtyRect)
-//        updateFocus()
-//    }
-    
-//    override func updateLayer() {
-//        updateFocus()
-//    }
     
     func doubleClicked(_ item: NSCollectionViewItem, with event: NSEvent) {
         if let indexPath = indexPath(for: item) {
+            // defer double click handling to the delegate
             (delegate as? CollectionViewDelegate)?.collectionView(self, doubleClickedItemAt: indexPath, with: event)
         }
     }
     
-//    func updateFocus() {
-//        if hasDropFocus {
-//            // draw blue focus ring
-//            let focusRing = self.focusRing ?? {
-//                // create the focus ring view if needed
-//                var frame = visibleRect
-//                frame.origin.x = 0.0 //+= 2.0
-//                frame.origin.y = 0.0
-//                frame.size.width += 1.0
-//                frame.size.height += 1.0
-//                let focusRing = FocusRing(frame: frame)
-//                self.focusRing = focusRing
-//                return focusRing
-//                }()
-//            
-//            focusRing.borderColor = NSColor.keyboardFocusIndicatorColor.withAlphaComponent(0.50) //alternateSelectedControlColor
-//            //blue.blended(withFraction: 0.35, of: .green)
-//            
-//        } else {
-//            focusRing?.borderColor = nil
-//        }
-//    }
-    
     // MARK: Keydown delete handler protocol
     
     #if TARGET_INTERFACE_BUILDER
+    // workaround to allow the setting of this prop from interface builder, which requires less strict typing
     @IBOutlet open weak var deleteDelegate: AnyObject?
     #else
+    // make sure the prop gets properly typed
     open weak var deleteDelegate: DeleteDelegate?
     #endif
  
@@ -422,6 +365,9 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
     
 }
 
+/**
+ A specialized view to draw a focus ring.
+ */
 class FocusRing: NSView {
     
     var focusWidth = CGFloat(2.0)
@@ -473,9 +419,10 @@ protocol CollectionViewLayoutDelegate {
 
 // MARK: - Layout
 
+/**
+ Defining requirements for an items container.
+ */
 protocol ItemsHolder: class {
-//    var contentSize: NSSize { get set }
-//    var layoutAttributes: [NSCollectionViewLayoutAttributes] { get set }
     var iconSize: NSSize { get set }
     var itemSize: NSSize { get set }
     var textSize: CGFloat { get set }
@@ -483,6 +430,9 @@ protocol ItemsHolder: class {
     var minimumInteritemSpacing: CGFloat { get set }
 }
 
+/**
+ Constants for layout geometry.
+ */
 struct LayoutGeo {
     static let minimumIconSize = 16
     static let maximumIconSize = 512
@@ -494,95 +444,116 @@ struct LayoutGeo {
 
 extension ItemsHolder where Self: NSCollectionViewLayout {
     
+    /**
+     Handle item icon resizing.
+     - parameter iconSize
+     The new icon size.
+     */
     func willSetIconSize(_ iconSize: NSSize) {
         collectionView?.visibleItems().forEach {
             guard let objectItem = $0 as? ObjectItem else { return }
-            objectItem.updateSize(iconSize)
+            // update the icon size for every item
+            objectItem.updateIconSize(iconSize)
         }
     }
     
+    /**
+     Handle item icon resizing.
+     - parameter iconSize
+     The new icon size.
+     */
     func didSetIconSize(_ size: NSSize) {
-        
-//        let w = floor(size.width + (objectIconInset * 2))
-//        let h = floor(size.height + objectIconOffset)
-////        let w = (size.width + (objectIconInset * 2))
-////        let h = (size.height + objectIconOffset)
-//       let newSize = NSSize(width: max(w, minimumObjectWidth), height: max(h, minimumObjectHeight))
-//        
-////        itemSize = NSSize(width: 250, height: 450)
-//        
-//        itemSize = newSize
-        
+        // compute the new item size for layout
         itemSize = NSMakeSize(max(floor(iconSize.width + (LayoutGeo.objectIconInset * 2)), LayoutGeo.minimumObjectWidth), max(floor(iconSize.height + LayoutGeo.objectIconOffset), LayoutGeo.minimumObjectHeight))
     }
  
+    /**
+     Handle item resizing.
+     - parameter itemSize
+     The new item size.
+     */
     func willSetItemSize(_ itemSize: NSSize) {
+        // notify the layput delegate
         if let collectionView = collectionView as? CollectionView,
             let delegate = collectionView.delegate as? CollectionViewLayoutDelegate {
             delegate.collectionViewItemWillChangeSize(collectionView, layout: self, newValue: itemSize)
         }
     }
     
+    /**
+     Handle item resizing.
+     - parameter itemSize
+     The new item size.
+     */
     func didSetItemSize(_ itemSize: NSSize) {
+        // refresh layout
         invalidateLayout()
     }
     
+    /**
+     Handle item text resizing.
+     - parameter textSize
+     The new text size.
+     */
     func willSetTextSize(_ textSize: CGFloat) {
         collectionView?.visibleItems().forEach {
             guard let objectItem = $0 as? ObjectItem else { return }
+            // update the text size for every item
             objectItem.updateTextSize(textSize)
         }
     }
     
+    /**
+     Handle item text resizing.
+     - parameter textSize
+     The new text size.
+     */
     func didSetTextSize(_ textSize: CGFloat) {
+        // refresh layout
         invalidateLayout()
     }
-//
-//    func getContentSize() -> NSSize {
-//        if let size = collectionView?.enclosingScrollView?.bounds.size {
-//            return NSMakeSize(max(size.width, contentSize.width), max(size.height, contentSize.height))
-//        }
-//        return contentSize
-//    }
 
 }
 
+/**
+ Custom flow layout.
+ */
 class CollectionViewFlowLayout: NSCollectionViewFlowLayout, ItemsHolder {
     
+    /**
+     Cache the content size, init with the default value, will be set by prepare func.
+     */
     internal var contentSize = NSZeroSize
-//    internal var layoutAttributes = [NSCollectionViewLayoutAttributes]()
     
+    /**
+     The size for items icon.
+     */
     dynamic var iconSize: NSSize = NSMakeSize(64, 64) {
         willSet {
             willSetIconSize(newValue)
         }
         didSet {
-//            itemSize = NSSize(width: 250, height: 450)
             didSetIconSize(iconSize)
         }
     }
     
-//    override var itemSize: NSSize {
-//        willSet {
-//            willSetItemSize(newValue)
-//        }
-//        didSet {
-//            didSetItemSize(itemSize)
-//        }
-//    }
-    
     override var minimumInteritemSpacing: CGFloat {
         didSet {
+            // update insets
             sectionInset = EdgeInsets(top: minimumLineSpacing, left: minimumInteritemSpacing, bottom: minimumLineSpacing, right: minimumInteritemSpacing)
         }
     }
     
     override var minimumLineSpacing: CGFloat {
         didSet {
+            // update inset
             sectionInset = EdgeInsets(top: minimumLineSpacing, left: minimumInteritemSpacing, bottom: minimumLineSpacing, right: minimumInteritemSpacing)
         }
     }
     
+    /**
+     The size for items label text.
+     */
     var textSize: CGFloat = NSFont.systemFontSize() {
         willSet {
             willSetTextSize(newValue)
@@ -593,104 +564,88 @@ class CollectionViewFlowLayout: NSCollectionViewFlowLayout, ItemsHolder {
     }
     
     override var collectionViewContentSize: NSSize {
+        // return the cached size
         return contentSize
-//        let size = super.collectionViewContentSize
-//        print("view size \(size)")
-//        return size
     }
-
-    //        get {
-//            return getContentSize()
-////            if let size = collectionView?.enclosingScrollView?.bounds.size {
-////                return NSMakeSize(max(size.width, contentSize.width), max(size.height, contentSize.height))
-////            }
-////            return contentSize
-//        }
-//    }
     
     override func prepare() {
+        // cache the computed content size
         contentSize = super.collectionViewContentSize
     }
 
 }
 
+/**
+ Our custom free layout.
+ */
 class CollectionViewLayout: NSCollectionViewLayout, ItemsHolder {
+
+    /**
+     Cache the content size, init with the default value, will be set by prepare func.
+     */
+    internal var contentSize = NSZeroSize
     
+    /**
+     Cache the layout attributes, init with the default value, will be set by prepare func.
+     */
+    internal var layoutAttributes = [NSCollectionViewLayoutAttributes]()
+    
+    /**
+     The size for items icon.
+     */
     dynamic var iconSize: NSSize = NSMakeSize(64, 64) {
         willSet {
             willSetIconSize(newValue)
-//            collectionView?.visibleItems().forEach {
-//                guard let objectItem = $0 as? ObjectItem else { return }
-//                objectItem.updateSize(newValue)
-//            }
         }
         didSet {
             didSetIconSize(iconSize)
-//            itemSize = NSMakeSize(max(iconSize.width + (objectIconInset * 2), minimumObjectWidth), max(iconSize.height + objectIconOffset, minimumObjectHeight))
         }
     }
     
+    /**
+     The size for items.
+     */
     var itemSize: NSSize = NSMakeSize(LayoutGeo.minimumObjectWidth, LayoutGeo.minimumObjectHeight) {
         willSet {
             willSetItemSize(newValue)
-//            if let collectionView = collectionView as? CollectionView,
-//                let delegate = collectionView.delegate as? CollectionViewLayoutDelegate {
-//                delegate.collectionViewItemWillChangeSize(collectionView, layout: self, newValue: newValue)
-//            }
         }
         didSet {
             didSetItemSize(itemSize)
-//            invalidateLayout()
         }
     }
     
+    /**
+     The size for items label text.
+     */
     var textSize: CGFloat = NSFont.systemFontSize() {
         willSet {
             willSetTextSize(newValue)
-//            collectionView?.visibleItems().forEach {
-//                guard let objectItem = $0 as? ObjectItem else { return }
-//                objectItem.updateTextSize(newValue)
-//            }
         }
         didSet {
             didSetTextSize(textSize)
-//            invalidateLayout()
         }
     }
     
+    /**
+     Spacing to handle the grid mode.
+     */
     var minimumLineSpacing: CGFloat = 10.0
+    /**
+     Spacing to handle the grid mode.
+     */
     var minimumInteritemSpacing: CGFloat = 10.0
     
-    internal var contentSize = NSZeroSize
-    internal var layoutAttributes = [NSCollectionViewLayoutAttributes]()
-    
-//    override var collectionView: NSCollectionView? {
-//        return super.collectionView as? CollectionView
-//    }
-    
-//    var working = false
-//    
-//    func refresh() {
-//        if working {
-//            return
-//        }
-//        working = true
-//        DispatchQueue.main.asyncAfter(deadline: DispatchTime(uptimeNanoseconds: 100)) {
-//            self.invalidateLayout()
-//            self.working = false
-//        }
-//    }
-    
     override func prepare() {
-//        doPrepare()
-////        print("preparing")
+
         if let collectionView = collectionView as? CollectionView,
             let delegate = collectionView.delegate as? CollectionViewLayoutDelegate {
             
+            // get attributes from the delegate
             layoutAttributes = delegate.layoutAttributesForCollectionView(collectionView, layout: self)
             
             let itemWidth = itemSize.width
             let itemHeight = itemSize.height
+            // compute and cache the content size
             contentSize = layoutAttributes.reduce(NSMakeSize(itemWidth, itemHeight)) {
                 return NSMakeSize(max($0.width, $1.frame.origin.x + itemWidth),
                                   max($0.height, $1.frame.origin.y + itemHeight))
@@ -701,6 +656,7 @@ class CollectionViewLayout: NSCollectionViewLayout, ItemsHolder {
     
     func getContentSize() -> NSSize {
         if let size = collectionView?.enclosingScrollView?.bounds.size {
+            // return the larger between the enclosing scroll view and our intrinsic content size
             return NSMakeSize(max(size.width, contentSize.width), max(size.height, contentSize.height))
         }
         return contentSize
@@ -717,12 +673,7 @@ class CollectionViewLayout: NSCollectionViewLayout, ItemsHolder {
         return layoutAttributes.filter {
             $0.frame.intersects(rect)
         }
-        
-//        if let collectionView = collectionView,
-//            let delegate = collectionView.delegate as? CollectionViewLayoutDelegate {
-//            return delegate.collectionView(collectionView, layout: self, layoutAttributesForElementsIn: rect)
-//        }
-//        return []
+
     }
     
     override func layoutAttributesForItem(at indexPath: IndexPath) -> NSCollectionViewLayoutAttributes? {
@@ -730,43 +681,20 @@ class CollectionViewLayout: NSCollectionViewLayout, ItemsHolder {
         
         return layoutAttributes[indexPath.item]
         
-//        if let collectionView = collectionView,
-//            let delegate = collectionView.delegate as? CollectionViewLayoutDelegate {
-//            return delegate.collectionView(collectionView, layout: self, layoutAttributesForItemAt: indexPath)
-//        }
-//        return nil
     }
-    
-//    override func layoutAttributesForInterItemGap(before indexPath: IndexPath) -> NSCollectionViewLayoutAttributes? {
-//        let attributes = NSCollectionViewLayoutAttributes(forInterItemGapBefore: indexPath)
-//        attributes.frame = collectionView?.bounds ?? NSZeroRect
-//        return attributes
-//    }
     
     override func layoutAttributesForDropTarget(at pointInCollectionView: NSPoint) -> NSCollectionViewLayoutAttributes? {
         // crucial drop handling method, in our custom layout we allow drop anywhere in the collection view
         // make sure to have the bounds of the collection view handy
         guard let bounds = collectionView?.bounds else { return nil }
         
-        // get a generic layout attributes for inter item gap object, we don't care which item is so pass the 0 index path
+        // get a generic layout attributes for inter item gap object, we don't care which item it is so pass the 0 index path
         let attributes = NSCollectionViewLayoutAttributes(forInterItemGapBefore: IndexPath(item: 0, section: 0))
         // set the frame of the attributes to the entire collection view surface
         attributes.frame = bounds
         
         return attributes
     }
-    
-//    override func layoutAttributesForSupplementaryView(ofKind elementKind: String, at indexPath: IndexPath) -> NSCollectionViewLayoutAttributes? {
-//        <#code#>
-//    }
-//    
-//    override func layoutAttributesForDecorationView(ofKind elementKind: String, at indexPath: IndexPath) -> NSCollectionViewLayoutAttributes? {
-//        <#code#>
-//    }
-//    
-//    override func shouldInvalidateLayout(forBoundsChange newBounds: NSRect) -> Bool {
-//        <#code#>
-//    }
     
 }
 
@@ -787,12 +715,19 @@ class CollectionBackgroundView: NSView {
             }
         }
     }
+    
+    /**
+     Track if the view is being dropped on.
+     */
     var hasDropFocus = false {
         didSet {
             needsDisplay = true
         }
     }
     
+    /**
+     Update the focus ring.
+     */
     func updateFocus() {
         if hasDropFocus {
             // draw blue focus ring
@@ -808,8 +743,7 @@ class CollectionBackgroundView: NSView {
                 return focusRing
                 }()
             
-            focusRing.borderColor = NSColor.keyboardFocusIndicatorColor.withAlphaComponent(0.50) //alternateSelectedControlColor
-            //blue.blended(withFraction: 0.35, of: .green)
+            focusRing.borderColor = NSColor.keyboardFocusIndicatorColor.withAlphaComponent(0.50)
             
         } else {
             focusRing?.borderColor = nil
@@ -834,6 +768,9 @@ class CollectionBackgroundView: NSView {
         }
     }
     
+    /**
+     The message to be displayed on the background when no item is present.
+     */
     var messageText: MessageText? {
         willSet {
             guard let messageText = messageText else { return }
@@ -843,11 +780,10 @@ class CollectionBackgroundView: NSView {
         }
         didSet {
             guard let messageText = messageText else { return }
-
-//            messageText.cell?.backgroundStyle = .raised
             
             addSubview(messageText)
 
+            // center the text
             let layoutConstraint1 = NSLayoutConstraint(item: messageText,
                                                       attribute: .centerX,
                                                       relatedBy: .equal,
@@ -886,51 +822,44 @@ class CollectionBackgroundView: NSView {
         updateFocus()
     }
     
-//    override func updateLayer() {
-//        guard let layer = layer else { return }
-//        
-//        if let color = color {
-//            // fill the background color
-//            layer.backgroundColor = color.cgColor
-//        }
-//        if let image = image {
-//            // move the origin of the pattern in the top left corner of the view
-//            let origin = NSMakePoint(NSMinX(frame), NSMaxY(frame))
-////            layer.context?.patternPhase = origin
-//            // fill the background with a pattern built with the image
-////            layer.contents = NSColor(patternImage: image)
-//            let subLayer = CALayer()
-//            subLayer.frame = layer.bounds
-//            subLayer.backgroundColor = NSColor(patternImage: image).cgColor
-//            layer.addSublayer(subLayer)
-//        }
-//    }
-    
 }
 
+/**
+ Text field subclass to handle links.
+ */
 class MessageText: NSTextField {
     
     override var attributedStringValue: NSAttributedString {
         didSet {
+            // detect links in text
             setMessageLinks()
         }
     }
     
     override func resetCursorRects() {
         for (rect, _) in messageLinks {
+            // install cursor rects for the links
             addCursorRect(rect, cursor: NSCursor.pointingHand())
         }
     }
     
+    /**
+     Store coordinates for detected links.
+     */
     private var messageLinks = [(frame: NSRect, link: URL)]()
     
+    /**
+     Detect links in text.
+     */
     private func setMessageLinks() {
         
+        // store here string ranges for the links
         var linkRanges = [(range: NSRange, link: URL)]()
         attributedStringValue.enumerateAttribute(NSLinkAttributeName,
                                             in: NSMakeRange(0, attributedStringValue.length),
                                             options: []) { (value, range, stop) in
                                                 if let link = value as? URL {
+                                                    // link detected, add it to array
                                                     linkRanges.append((range, link))
                                                 }
         }
@@ -939,6 +868,7 @@ class MessageText: NSTextField {
             return // nothing to see here
         }
         
+        // build a text system
         let layoutManager = NSLayoutManager()
         layoutManager.addTextContainer(NSTextContainer(containerSize: frame.size))
         let textStorage = NSTextStorage(attributedString: attributedStringValue)
@@ -946,6 +876,7 @@ class MessageText: NSTextField {
         
         guard let textContainer = layoutManager.textContainers.first else { return }
         
+        // compute and store the coordinates for the detected links
         messageLinks = linkRanges.map({ (linkRange: (range: NSRange, link: URL)) -> (frame: NSRect, link: URL) in
             // offset y by 10 pix to compensate misplacement, maybe due to some slight difference in text framing
             return (layoutManager.boundingRect(forGlyphRange: linkRange.range, in: textContainer).offsetBy(dx: 0.0, dy: 10.0), linkRange.link)
@@ -953,13 +884,35 @@ class MessageText: NSTextField {
         
     }
     
-    func messageLink(at point: NSPoint) -> URL? {
+    /**
+     Check if a link is present at the passed point.
+     - parameter point
+     The point to check for a link in the Text field coordinates.
+     - returns
+     The found link URL or nil if not found.
+     */
+    private func messageLink(at point: NSPoint) -> URL? {
         for (frame, link) in messageLinks {
             if frame.contains(point) {
                 return link
             }
         }
         return nil
+    }
+    
+    /**
+     Check if the point contains a link and open it if found.
+     - parameter point
+     The point to check for a link in the Text field coordinates.
+     - returns 
+     True if link found and opened, false otherwise.
+     */
+    @discardableResult private func checkAndOpenLink(at point: NSPoint) -> Bool {
+        if let link = messageLink(at: point) {
+            NSWorkspace.shared().open(link)
+            return true
+        }
+        return false
     }
     
     func interceptMouseDown(with event: NSEvent) -> Bool {
@@ -969,12 +922,15 @@ class MessageText: NSTextField {
         }
         return false
     }
-    
+
+    func interceptMouseUp(with event: NSEvent) -> Bool {
+        let point = convert(event.locationInWindow, from: nil)
+        return checkAndOpenLink(at: point)
+    }
+
     override func mouseUp(with event: NSEvent) {
         let point = convert(event.locationInWindow, from: nil)
-        if let link = messageLink(at: point) {
-            NSWorkspace.shared().open(link)
-        }
+        checkAndOpenLink(at: point)
     }
 
 }

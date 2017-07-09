@@ -151,7 +151,7 @@ class ObjectItem: NSCollectionViewItem {
         }        
     }
     
-    func updateSize(_ size: NSSize) {
+    func updateIconSize(_ size: NSSize) {
         imageWidthConstraint.constant = size.width
         textField?.preferredMaxLayoutWidth = max(size.width, LayoutGeo.minimumObjectWidth)
     }

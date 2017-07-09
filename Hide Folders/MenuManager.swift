@@ -1,3 +1,4 @@
+
 //
 //  MenuManager.swift
 //  Hide Folders
