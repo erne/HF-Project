@@ -8,6 +8,9 @@
 
 import Cocoa
 
+/**
+ The controller for info panel.
+ */
 class InfoWindowController: NSWindowController {
     
     override func windowDidLoad() {

@@ -8,6 +8,9 @@
 
 import Cocoa
 
+/**
+ The controller for shareware reminder.
+ */
 class SharewareReminderController: NSViewController {
 
     /**

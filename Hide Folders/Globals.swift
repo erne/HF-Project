@@ -223,6 +223,8 @@ enum Localizable: LocalizedStringConvertible {
     case enterPassword
     case setPassword
     case passwordWindowTitle
+    // MARK: - License Agreement
+    case licenseAgreementWindowTitle
     
     /**
      The localized string for the enum
@@ -257,6 +259,9 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Please enter the new password:", comment: "Enter New Password Caption")
             case .passwordWindowTitle:
                 return NSLocalizedString("Hide Folders Password", comment: "Hide Folders Password")
+            // MARK: - License Agreement
+            case .licenseAgreementWindowTitle:
+                return NSLocalizedString("License Agreement", comment:"License Agreement Window Title")
             }
         }()
         return lowercased ? string.lowercased() : string

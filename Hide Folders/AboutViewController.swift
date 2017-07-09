@@ -8,22 +8,47 @@
 
 import Cocoa
 
+/**
+ The controller for app about.
+ */
 class AboutViewController: NSViewController {
 
-    static let scrollDelay:TimeInterval = 0.03	// time between animation frames
-    static let scrollPixels: CGFloat = 1.00	// amount to scroll in each animation frame
+    /**
+     Time between animation frames.
+     */
+    static let scrollDelay:TimeInterval = 0.03
+    /**
+     Amount to scroll in each animation frame.
+     */
+    static let scrollPixels: CGFloat = 1.00
 
+    /**
+     The hook to the scrolling text view.
+     */
     @IBOutlet var textScrollView: NSTextView!
     
+    /**
+     The actual text that we're going to scroll.
+     */
     dynamic private var textToScroll: NSAttributedString? = nil
     
+    /**
+     The text we want to scroll, needs to be adjusted internally by the class.
+     */
     var text: NSAttributedString? = nil {
         didSet {
+            // adjust the text.
             adjustTextToScroll()
         }
     }
     
+    /**
+     The timer that will animate the scrolling.
+     */
     private var scrollingTimer: Timer? = nil
+    /**
+     Keep track of scroll position.
+     */
     private var currentScrollAmount: CGFloat = 0.0
     
     override func viewDidLoad() {
@@ -53,6 +78,9 @@ class AboutViewController: NSViewController {
         
     }
     
+    /**
+     Retrieve the text to display from a file in the bundle, must be an RTF file named "AboutText.rtf".
+     */
     private func setupText() {
         // get the correct about file path in main bundle
         guard let aboutTextUrl = Bundle.main.url(forResource: "AboutText", withExtension: "rtf"),
@@ -65,10 +93,14 @@ class AboutViewController: NSViewController {
             aboutText.replaceCharacters(in: aboutText.string.nsRange(from: range), with: versionString)
         }
         
+        // set the text prop
         text = NSAttributedString(attributedString: aboutText)
         
     }
     
+    /**
+     Will adjust the test to be scrolled adding appropriate blank lines at the top and bottom of the text.
+     */
     private func adjustTextToScroll() {
         guard let _ = text else { return }
         
@@ -113,11 +145,17 @@ class AboutViewController: NSViewController {
         scrollingTimer = nil
     }
     
+    /**
+     Must be marked @objc to be called by the timer selector.
+     */
     @objc private func scrollOneUnit() {
         currentScrollAmount += type(of: self).scrollPixels
         setScrollAmount(currentScrollAmount)
     }
     
+    /**
+     Update the current scroll prop, appropriately resetting it when bottom of text is reached.
+     */
     private func setScrollAmount(_ amount: CGFloat) {
         //	Scroll so that (0, amount) is at the upper left corner of the scroll view
         //	(in other words, so that the top 'newAmount' pixels of the text
@@ -137,7 +175,9 @@ class AboutViewController: NSViewController {
     }
     
 }
-
+/**
+ NSTextview subclass that will prevent any user interaction. 
+ */
 class AutoScrollTextView: NSTextView {
     
     override var acceptsFirstResponder: Bool {
