@@ -8,23 +8,35 @@
 
 import Cocoa
 
-enum PassMode {
-    case ask
-    case set
-}
-
-enum Step {
-    case waitingInput
-    case verifyingInput
-}
-
+/**
+ Protocol for password controller delegate.
+ */
 protocol PasswordDelegate: AnyObject {
     func passwordSet(_ password: String?)
     func passwordSetCanceled()
 }
 
+/**
+ A controller for setting and asking a password.
+ */
 class PasswordViewController: NSViewController {
     
+    /**
+     The controller mode.
+     */
+    enum PassMode {
+        case ask
+        case set
+    }
+    
+    /**
+     The set password step.
+     */
+    enum Step {
+        case waitingInput
+        case verifyingInput
+    }
+   
     /*!
      Hook to the image view used to display the lock icon.
      */
@@ -45,16 +57,36 @@ class PasswordViewController: NSViewController {
      */
     weak var delegate: PasswordDelegate?
 
+    /**
+     The controller mode.
+     */
     private var mode = PassMode.ask
+    /**
+     How many attempts have been made to enter the password.
+     */
     private var attempts = 0
+    /**
+     The set password step.
+     */
     private var step = Step.waitingInput
+    /**
+     The password that must be matched by user input.
+     */
     private var password: String? = nil
+    /**
+     The handler executed on completion, the password string will be passed as parameter.
+     */
     private var completionHandler: ((String?) -> ())? = nil
     
     // MARK: - Private functions
     
     // MARK: Interface
     
+    /**
+     Set the lock image.
+     - parameter value
+     Lock locked if true, unlocked if false.
+     */
     private func lockIcon(_ value: Bool) {
         if value {
             lockIconView.image = NSImage(named: NSImageNameLockLockedTemplate)
@@ -63,6 +95,9 @@ class PasswordViewController: NSViewController {
         }
     }
     
+    /**
+     Vibrate the lock image to signal to the user that wrong password has been entered.
+     */
     private func vibrate() {
         // set the starting frame
         let startFrame = lockIconView.frame
@@ -88,7 +123,7 @@ class PasswordViewController: NSViewController {
         // create the animation
         let animation = NSViewAnimation(viewAnimations: animations)
         // set the animation behavior
-        animation.duration = 0.25
+        animation.duration = 0.20
         animation.animationCurve = .easeInOut
         animation.frameRate = 25
         animation.animationBlockingMode = .nonblockingThreaded
@@ -100,6 +135,9 @@ class PasswordViewController: NSViewController {
     
     // MARK: Process
     
+    /**
+     Perform the appropriate procedures to set a new password.
+     */
     private func acceptPassword() {
         switch step {
         case .waitingInput:
@@ -120,7 +158,9 @@ class PasswordViewController: NSViewController {
             if password == passwordField.stringValue {
                 // password match, pass it to the delegate
                 delegate?.passwordSet(password)
-                close(withResponse: NSModalResponseOK)
+                // dismiss the view
+                close(with: NSModalResponseOK)
+                // execute the completion handler, if any
                 completionHandler?(password)
             } else {
                 // the entered passwords do not match, keep asking
@@ -133,18 +173,21 @@ class PasswordViewController: NSViewController {
         }
     }
     
+    /**
+     Perform the appropriate procedures to verify if the entered password is correct.
+     */
     private func verifyPassword() {
         if password == passwordField.stringValue {
             // user entered correct password, end the modal session with OK code
             lockIcon(false)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.50) {
-                self.close(withResponse: NSModalResponseOK)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                self.close(with: NSModalResponseOK)
             }
         } else {
             // user entered incorrect password
             if attempts == 3 {
                 // 3 attempts is the max allowed, end the modal session with Cancel code
-                close(withResponse: NSModalResponseStop)
+                close(with: NSModalResponseStop)
             } else {
                 // increment the attempts count
                 attempts += 1
@@ -156,10 +199,17 @@ class PasswordViewController: NSViewController {
         }
     }
     
-    func close(withResponse response: NSModalResponse) {
+    /**
+     Dismiss the password view.
+     - parameter response
+     The password operation result.
+     */
+    func close(with response: NSModalResponse) {
         if let presenting = presenting {
+            // some controller is presenting us, defer to it the dismissing task
             presenting.dismissViewController(self)
         } else {
+            // stop modal and pass the response
             NSApp.stopModal(withCode: response)
         }
     }
@@ -172,11 +222,11 @@ class PasswordViewController: NSViewController {
         switch mode {
         case .ask:
             lockIcon(true)
-            passwordCaption.stringValue = NSLocalizedString("Please enter the password:", comment: "Enter Password Caption")
+            passwordCaption.stringValue = Localizable.enterPassword.localizedString()
             
         case .set:
             lockIcon(false)
-            passwordCaption.stringValue = NSLocalizedString("Please enter the new password:", comment: "Enter New Password Caption")
+            passwordCaption.stringValue = Localizable.setPassword.localizedString()
 
         }
         
@@ -184,20 +234,35 @@ class PasswordViewController: NSViewController {
     
     // MARK: - Public functions
     
-    open func setPassword(forViewController controller: NSViewController, delegate: PasswordDelegate? = nil, completionHandler: ((String?) -> ())?) {
+    /**
+     Set a new password.
+     - parameter controller
+     The view controller presenting the password view.
+     - parameter delegate
+     The password view delegate.
+     - parameter completionHandler
+     An optional block of code to be executed when password has been set, the password string will be passed as parameter.
+     */
+    open func setPassword(from controller: NSViewController, delegate: PasswordDelegate? = nil, completionHandler: ((String?) -> ())?) {
         // set the delegate
         self.delegate = delegate
         // set the handler
         self.completionHandler = completionHandler
         
-        // reset props
+        // set initial props
         step = .waitingInput
         mode = .set
         
+        // use the passed controller to present our view as a sheet
         controller.presentViewControllerAsSheet(self)
         
     }
     
+    /**
+     Ask the user to enter a password.
+     - parameter password
+     The password that the user input must match.
+     */
     open func askPassword(_ password: String) -> NSModalResponse {
         
         // reset props
@@ -208,9 +273,9 @@ class PasswordViewController: NSViewController {
         
         // when asking for password use a modal window
         let window = NSWindow(contentViewController: self)
-        window.title = NSLocalizedString("Hide Folders Password", comment: "Hide Folders Password")
         window.styleMask = [.titled]
-        return NSApp.runModal(for: window) // == NSModalResponseOK
+        window.title = Localizable.passwordWindowTitle.localizedString()
+        return NSApp.runModal(for: window)
         
     }
     
@@ -223,28 +288,17 @@ class PasswordViewController: NSViewController {
             // verify password for access
             verifyPassword()
         case .set:
+            // set a new password
             acceptPassword()
         }
-        
-        //        delegate?.passwordSet(nil)
-        //
-        //        if let presenting = presenting {
-        //            presenting.dismissViewController(self)
-        //        } else {
-        //            NSApp.stopModal(withCode: NSModalResponseOK)
-        //        }
         
     }
     
     @IBAction func cancelAction(_ sender: NSButton) {
-        close(withResponse: NSModalResponseCancel)
+        // dismiss the password view
+        close(with: NSModalResponseCancel)
+        // call the completion handler, if any
         completionHandler?(nil)
-//        if let presenting = presenting {
-//            presenting.dismissViewController(self)
-////            delegate?.passwordSetCanceled()
-//        } else {
-//            close(withResponse: NSModalResponseCancel)
-//        }
     }
     
 }

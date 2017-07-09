@@ -289,7 +289,7 @@ class ViewController: NSTabViewController {
             }
             
             // call the password controller and let it do its job
-            appDelegate.passwordController.setPassword(forViewController: self) { password in
+            appDelegate.passwordController.setPassword(from: self) { password in
                 // use the returned value (an optional String) to update our password setting
                 self.appDelegate.updatePassword(newPassword: password)
             }

@@ -206,7 +206,7 @@ enum Action: LocalizedStringConvertible, CountedLocalizedStringConvertible {
 }
 
 /**
- Enum representing useful noun and verbs.
+ Enum representing useful nouns, verbs and phrases.
  */
 enum Localizable: LocalizedStringConvertible {
     case of
@@ -219,7 +219,16 @@ enum Localizable: LocalizedStringConvertible {
     case registerTip
     case unregister
     case unregisterTip
+    // MARK: - Password
+    case enterPassword
+    case setPassword
+    case passwordWindowTitle
     
+    /**
+     The localized string for the enum
+     - parameter lowercased
+     If true, the string will be returned in lower case.
+     */
     func localizedString(lowercased: Bool = false) -> String {
         let string: String = {
             switch self {
@@ -241,6 +250,13 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Unregister This Copy", tableName: "Registration", comment: "Unregister This Copy")
             case .unregisterTip:
                 return NSLocalizedString("Remove the registration license", tableName: "Registration", comment: "Remove the registration license")
+            // MARK: - Password
+            case .enterPassword:
+                return NSLocalizedString("Please enter the password:", comment: "Enter Password Caption")
+            case .setPassword:
+                return NSLocalizedString("Please enter the new password:", comment: "Enter New Password Caption")
+            case .passwordWindowTitle:
+                return NSLocalizedString("Hide Folders Password", comment: "Hide Folders Password")
             }
         }()
         return lowercased ? string.lowercased() : string

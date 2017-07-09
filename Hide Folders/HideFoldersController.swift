@@ -8,42 +8,49 @@
 
 import Cocoa
 
+/**
+ A protocol for a delegate of our controller.
+ */
 protocol HideFoldersControllerDelegate: class {
+    /**
+     Notify the delgate that the controller has fetched objects.
+     - parameter controller
+     The fetching controller.
+     - parameter objects
+     The fetched objects.
+     */
     func hideFoldersController(_ controller: HideFoldersController, didFetch objects: Any)
 }
 
+/**
+ The controller for our objects array.
+ */
 class HideFoldersController: NSArrayController {
     
+    /**
+     The delgate of the controller.
+     */
     weak var delegate: HideFoldersControllerDelegate?
     
     override var content: Any? {
         didSet {
+            // make sure our objects get properly arranged.
             rearrangeObjects()
         }
     }
-    
-//    required init?(coder: NSCoder) {
-//        super.init(coder: coder)
-//        print("init array controller")
-//    }
-//    
-//    override func awakeFromNib() {
-//        super.awakeFromNib()
-//        print("awakening array controller")
-//    }
 
     override var selection: Any {
         let selection = super.selection as AnyObject
-        if selection.value(forKey: "name") as AnyObject === NSMultipleValuesMarker {
+        // tweak selection to return proper custom object for multiple selection
+        if selection.value(forKey: HideFolder.Key.name) as AnyObject === NSMultipleValuesMarker {
             let selectionCount = selectedObjects.count
-            let itemsString = NSLocalizedString("items", comment: "items")
-            let selectedString = NSLocalizedString("selected", comment: "selected")
+            let itemsString = Pluralizable.item.countedLocalizedString(count: selectionCount, lowercased: true)
+            let selectedString = Pluralizable.selected.countedLocalizedString(count: selectionCount, lowercased: true)
 
-            let d = ["listIcon": NSImage(named: NSImageNameMultipleDocuments) as Any,
-                     "name": "\(selectionCount) \(itemsString) \(selectedString)",
-                     "hidden": selection.value(forKey: "hidden") as Any] as [String: Any]
+            return [HideFolder.Key.listIcon: NSImage(named: NSImageNameMultipleDocuments) as Any,
+                     HideFolder.Key.name: "\(selectionCount) \(itemsString) \(selectedString)",
+                     HideFolder.Key.hidden: selection.value(forKey: HideFolder.Key.hidden) as Any] as [String: Any]
 
-            return d
         }
         return selection
     }
@@ -51,96 +58,11 @@ class HideFoldersController: NSArrayController {
     override func fetch(with fetchRequest: NSFetchRequest<NSFetchRequestResult>?, merge: Bool) throws {
         try super.fetch(with: fetchRequest, merge: merge)
         
-//        DispatchQueue.main.async {
         let delay = 1.0  // try one second delay
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+            // notify the delegate that objects have been fetched
             self.delegate?.hideFoldersController(self, didFetch: self.arrangedObjects)
         }
     }
-    
-    
-    // MARK: Utility functions
-    
-    // try to make this on a thread
-//    func addUrls(_ urls: [URL],
-//                 at location: NSPoint,
-//                 with completionHandler: (([HideFolder]) -> Void)? = nil,
-//                 errorHandler: (([SecretFolderError]) -> Void)? = nil) { // -> Bool {
-//        
-//        guard let managedObjectContext = managedObjectContext else { return } // false }
-//        let privateContext = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType)
-//        privateContext.parent = managedObjectContext
-//        
-//        var zIndex = (content as! [Any]).count
-//
-//        let queue = DispatchQueue(label: "com.hidefolders.addQueue")
-//        queue.async {
-//            
-//            var hideFolders = [HideFolder]()
-//            var errors = [SecretFolderError]()
-//            
-//            if let appDelegate = NSApp.delegate as? AppDelegate {
-//                if !appDelegate.isCool {
-//                    // check demo limits
-//                }
-//            }
-//            
-//            var location = location
-//            for url in urls {
-//                do {
-//                    let hideFolder = try HideFolder(in: privateContext, with: url)
-//                    hideFolder.origin = location
-//                    hideFolder.zIndex = zIndex
-//                    // offset the location
-//                    location = location.applying(CGAffineTransform(translationX: 20.0, y: 20.0))
-//                    // increment zIndex
-//                    zIndex += 1
-//                    hideFolders.append(hideFolder)
-//                } catch {
-//                    if let error = error as? SecretFolderError {
-//                        errors.append(error)
-//                    }
-//                }
-//            }
-//            
-//            if !errors.isEmpty {
-//                // handle errors
-//                if let handler = errorHandler {
-//                    handler(errors)
-//                }
-//            }
-//            
-//            if !hideFolders.isEmpty {
-//                // got some HideFolder objects in the array
-//                do {
-//                    try privateContext.save()
-//                    
-//                    DispatchQueue.main.async {
-//                        
-//                        // set an appropriate name for the undo
-//                        managedObjectContext.undoManager?.setActionName(NSLocalizedString("Add", comment: "Add Undo Action Name"))
-//                        
-//                        // just rearrange our objects to refresh the display
-//                        self.rearrangeObjects()
-//                        
-//                        if let handler = completionHandler {
-//                            // execute the handler, if any
-//                            handler(hideFolders)
-//                        }
-//
-//                    }
-//                    
-//                } catch {
-//                    print("can't save added folders")
-//                }
-//                
-//            }
-//
-//        }
-//
-//        
-////        return !hideFolders.isEmpty
-//        
-//    }
     
 }

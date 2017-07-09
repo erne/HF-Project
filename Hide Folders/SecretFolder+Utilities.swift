@@ -129,6 +129,8 @@ extension SecretFolder {
     
     struct Key {
         static let name = "name"
+        static let listIcon = "listIcon"
+        static let hidden = "hidden"
     }
     
     // MARK: - class methods
