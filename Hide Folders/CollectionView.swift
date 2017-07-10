@@ -438,6 +438,7 @@ struct LayoutGeo {
     static let maximumIconSize = 512
     static let minimumObjectWidth = CGFloat(166)
     static let minimumObjectHeight = CGFloat(60)
+    static let objectLabelHeight = CGFloat(44.0)
     static let objectIconInset = CGFloat(6)
     static let objectIconOffset = (objectIconInset * 2) + objectLabelHeight + 4
 }

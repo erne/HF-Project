@@ -8,10 +8,13 @@
 
 import Cocoa
 
-public var objectLabelHeight = CGFloat(44.0)
+//public var objectLabelHeight = CGFloat(44.0)
 
 // MARK: Value Transformers
 
+/**
+ Convert a size to a double representing its width.
+ */
 class SizeToDoubleTransformer: ValueTransformer {
     
     override func transformedValue(_ value: Any?) -> Any? {
@@ -22,29 +25,33 @@ class SizeToDoubleTransformer: ValueTransformer {
     }
     
     override func reverseTransformedValue(_ value: Any?) -> Any? {
-        if let x = CGFloat(value) {  //CGFloatFromAny(value) {
+        if let x = CGFloat(value) {
             let f = floor(x)
-            return NSMakeSize(f, f) // + objectLabelHeight)
+            return NSMakeSize(f, f)
         }
         return NSZeroSize
     }
     
-//    func CGFloatFromAny(_ value: Any?) -> CGFloat? {
-//        // try direct cast
-//        var x = value as? CGFloat
-//        // cast failed, try indirect cast
-//        if x == nil {
-//            if let double = (value as AnyObject).doubleValue {
-//                x = CGFloat(double)
-//            }
-//        }
-//        return x
-//    }
-    
 }
 
+/**
+ The object that represents an item in our collection view.
+ */
 class ObjectItem: NSCollectionViewItem {
     
+//    public static var objectLabelHeight = CGFloat(44.0)
+
+//    var objectLabelHeight: CGFloat {
+//        guard let textField = textField else { return CGFloat(44.0) }
+//        return floor(textField.bounds.height)
+//    }
+//    var objectIconOffset: CGFloat {
+//        return (LayoutGeo.objectIconInset * 2) + objectLabelHeight + 4
+//    }
+
+    /**
+     Name space for useful keys.
+     */
     struct Key {
         static let identifier = "Object"
     }
@@ -52,24 +59,21 @@ class ObjectItem: NSCollectionViewItem {
     override class func keyPathsForValuesAffectingValue(forKey key: String) -> Set<String> {
         var set = super.keyPathsForValuesAffectingValue(forKey: key)
         
+        // changes to the represented object will affect the attributed string prop.
         if key == #keyPath(attributedString) {
             set.insert(#keyPath(representedObject))
         }
-        
-//        // build a predicate that will check if the passed key is one of the registration related UI objects
-//        let predicate = NSPredicate(format: "SELF IN %@", [#keyPath(registrationButtonEnabled),
-//                                                           #keyPath(registrationButtonTitle),
-//                                                           #keyPath(registrationButtonTip)])
-//        if predicate.evaluate(with: key) {
-//            // key passed the predicate test, link it to the registration tab index value
-//            set.insert(#keyPath(registrationTabIndex))
-//        }
-        
         return set
     }
 
+    /**
+     Hook to the width constraint of the item view.
+     */
     @IBOutlet weak var imageWidthConstraint: NSLayoutConstraint!
     
+    /**
+     A Shadow for for the text on colored background.
+     */
     private var shadow: NSShadow = {
         let shadow = NSShadow()
         shadow.shadowOffset = NSSize(width: 0.5, height: -0.5)
@@ -78,18 +82,27 @@ class ObjectItem: NSCollectionViewItem {
         return shadow
     }()
     
+    /**
+     The paragraph style for the attributed string used in our label.
+     */
     private var paragraphStyle: NSParagraphStyle = {
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.alignment = .center
         return paragraphStyle
     }()
     
+    /**
+     The cached attributed string used in our label.
+     */
     private var _attributedString: NSAttributedString?
     
     override var highlightState: NSCollectionViewItemHighlightState {
         didSet {
             if let view = view as? ObjectItemView {
+                // update the highlight state of our view
                 view.highlightState = highlightState
+                // reset the cached attributed string
+                updateLabel()
             }
         }
     }
@@ -97,7 +110,7 @@ class ObjectItem: NSCollectionViewItem {
     override var isSelected: Bool {
         didSet {
             guard isSelected != oldValue else { return }
-//            willChangeValue(forKey: #keyPath(attributedString))
+            // update the selected state of our views
             if let view = view as? ObjectItemView {
                 view.isSelected = isSelected
             }
@@ -107,15 +120,22 @@ class ObjectItem: NSCollectionViewItem {
             if let textField = textField as? ObjectItemTextField {
                 textField.isSelected = isSelected
             }
-//            didChangeValue(forKey: #keyPath(attributedString))
-            updateLabel()
+
+            // reset the cached attributed string
+//            updateLabel()
         }
     }
     
+    /**
+     The cached attributed string used in our label.
+     */
     dynamic var attributedString: NSAttributedString? {
         if let attributedString = _attributedString {
+            // got a cached attributed string, return it
             return attributedString
         }
+        
+        // create the attributed string for our lable
         guard let item = representedObject as? HideFolder,
             let textField = textField,
             let font = textField.font,
@@ -127,8 +147,19 @@ class ObjectItem: NSCollectionViewItem {
                                          NSParagraphStyleAttributeName: paragraphStyle]
         
         if whiteBackground {
-            attributes[NSForegroundColorAttributeName] = isSelected ? NSColor.alternateSelectedControlTextColor : NSColor.textColor
+            // on white background text has no shadow and its color changes depending on the selected state
+            attributes[NSForegroundColorAttributeName] = {
+                switch highlightState {
+                case .forDeselection:
+                    return NSColor.textColor
+                case .forSelection:
+                    return NSColor.alternateSelectedControlTextColor
+                default:
+                    return isSelected ? NSColor.alternateSelectedControlTextColor : NSColor.textColor
+                }
+            }()
         } else {
+            // on colored or picture background text has a shadow and its color remains the same regardless of the selected state
             attributes[NSShadowAttributeName] = shadow
             attributes[NSForegroundColorAttributeName] = NSColor.alternateSelectedControlTextColor
         }
@@ -136,23 +167,19 @@ class ObjectItem: NSCollectionViewItem {
         return NSAttributedString(string: item.name, attributes: attributes)
     }
 
-    override func viewDidLoad() {
-        
-        if let textField = textField {
-            objectLabelHeight = floor(textField.bounds.height)
-        }
-    }
-    
     override func mouseDown(with event: NSEvent) {
         super.mouseDown(with: event)
         
         if event.clickCount > 1 {
+            // trigger double click
             (self.collectionView as? CollectionView)?.doubleClicked(self, with: event)
         }        
     }
     
     func updateIconSize(_ size: NSSize) {
+        // update the image width constraint
         imageWidthConstraint.constant = size.width
+        // update preferred max width of the label
         textField?.preferredMaxLayoutWidth = max(size.width, LayoutGeo.minimumObjectWidth)
     }
 
@@ -160,61 +187,81 @@ class ObjectItem: NSCollectionViewItem {
         guard let textField = textField,
         let font = textField.font else { return }
         textField.font = NSFontManager.shared().convert(font, toSize: size)
-//        objectLabelHeight = textField.bounds.height
+        // clear cached attributed string
         updateLabel()
-        if let _ = attributedString {
-            objectLabelHeight = floor(textField.bounds.height)
-        }
     }
     
     func updateLabel() {
         willChangeValue(forKey: #keyPath(attributedString))
+        // clear cached attributed string
         _attributedString = nil
         didChangeValue(forKey: #keyPath(attributedString))
     }
     
 }
 
+/**
+ The view used by the object item.
+ */
 class ObjectItemView: NSView {
     
+    /**
+     Draw states
+     */
+    enum State {
+        case normal
+        case selected
+    }
+    
+    /**
+     Name space for useful keys.
+     */
     struct Key {
         static let name = "ObjectView"
     }
 
+    /**
+     Keep track of highlight state.
+     */
     var highlightState = NSCollectionViewItemHighlightState.none {
         didSet {
             needsDisplay = true
         }
     }
     
+    /**
+     Keep track of selected state.
+     */
     var isSelected = false {
         didSet {
             needsDisplay = true
         }
     }
     
+    /**
+     The rect reserved for the icon.
+     */
     var iconRect: NSRect {
-        for view in subviews {
-            if let iconView = view as? NSImageView {
-                return iconView.frame.insetBy(dx: -5.0, dy: -5.0)
-            }
-        }
-        return NSMakeRect(0, 0, bounds.width, bounds.width)
+        return subviews.first { $0 is NSImageView }?.frame.insetBy(dx: -5.0, dy: -5.0) ??
+            NSMakeRect(0, 0, bounds.width, bounds.width) // falls back to view bounds
     }
     
+    /**
+     The rect reserved for the label.
+     */
     var labelRect: NSRect {
-        for view in subviews {
-            if let labelView = view as? NSTextField {
-                return labelView.frame.insetBy(dx: -3.0, dy: -3.0)
-            }
-        }
-        return NSZeroRect
+        return subviews.first { $0 is NSTextField }?.frame.insetBy(dx: -3.0, dy: -3.0) ??
+            NSZeroRect // falls back to zero rect
     }
     
     override func rightMouseDown(with event: NSEvent) {
         if let item = nextResponder as? NSCollectionViewItem,
             !item.isSelected,
             let indexPath = item.collectionView.indexPath(for: item) {
+            /* mimic Finder behavoiur for right click,
+             if clicked item is not selected deselect any previously selected item
+             and select only the clicked one
+             */
             let previousSelectedIndexPaths = item.collectionView.selectionIndexPaths
             item.collectionView.selectionIndexPaths = [indexPath]
             item.collectionView.delegate?.collectionView?(item.collectionView, didDeselectItemsAt: previousSelectedIndexPaths)
@@ -224,20 +271,57 @@ class ObjectItemView: NSView {
     }
 
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        // conform to superview dragging behaviour instead of implementing one of our own
         return superview?.draggingEntered(sender) ?? []
     }
     
-//    override func draggingExited(_ sender: NSDraggingInfo?) {
-//        superview?.draggingExited(sender)
-//    }
-    
     override func draggingEnded(_ sender: NSDraggingInfo?) {
+        // conform to superview dragging behaviour instead of implementing one of our own
         superview?.draggingEnded(sender)
     }
     
+    override func draw(_ dirtyRect: NSRect) {
+        updateSelection()
+    }
+    
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        if let view = super.hitTest(point),
+            view != self {
+            // make sure that the mouse touched any of our subviews
+            return self
+        }
+        // but ignore touches on background (i.e. self)
+        return nil
+    }
+    
+    /**
+     Draw a translucent background to highlight selected state.
+     */
     func updateSelection() {
         
-        if highlightState == .forSelection || isSelected {
+        switch highlightState {
+        case .forDeselection:
+            draw(.normal)
+        case .forSelection:
+            draw(.selected)
+        default:
+            draw(isSelected ? .selected : .normal)
+        }
+        
+    }
+    
+    /**
+     Draw the view in the passed state.
+     - parameter state
+     The state we must draw.
+     */
+    private func draw(_ state: State) {
+        switch state {
+        case .normal():
+            NSColor.clear.setFill()
+            NSRectFill(bounds)
+            
+        case .selected:
             // the icon square
             NSColor(white: 0.25, alpha: 0.15).setFill()
             NSColor(white: 1.0, alpha: 0.25).setStroke()
@@ -248,54 +332,48 @@ class ObjectItemView: NSView {
             
             // the label rect
             NSColor.alternateSelectedControlColor.setFill()
-//            NSColor(white: 1.0, alpha: 0.15).setStroke()
             let labelBezierPath = NSBezierPath(roundedRect: labelRect, xRadius: 5.0, yRadius: 5.0)
             labelBezierPath.lineWidth = 2.0
             labelBezierPath.fill()
             labelBezierPath.stroke()
-        
-        } else {
-//            Swift.print("clearing")
-            NSColor.clear.setFill()
-            NSRectFill(bounds)
+            
         }
-        
-    }
-    
-    override func draw(_ dirtyRect: NSRect) {
-        updateSelection()
-    }
-    
-    override func hitTest(_ point: NSPoint) -> NSView? {
-        if let view = super.hitTest(point),
-            view != self {
-            return self
-        }
-        return nil
     }
 
 }
 
+/**
+ The image view used by the object item to display the icon.
+ */
 class ObjectItemImageView: NSImageView {
     
+    /**
+     Keep track of selected state.
+     */
     var isSelected: Bool = false
     
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
+        // avoid to accept image drags, 
+        // setting the editable bit is not enough since our superview accepts file drops and they get intercepted by the Image view
         unregisterDraggedTypes()
     }
     
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+        // avoid to accept image drags,
+        // setting the editable bit is not enough since our superview accepts file drops and they get intercepted by the Image view
         unregisterDraggedTypes()
     }
     
     override func hitTest(_ point: NSPoint) -> NSView? {
         
         if isSelected {
+            // selected item detects hits on the whole view
             return super.hitTest(point)
         }
         
+        // unselected item detects hits only on not transparent pix
         let point = convert(point, from: superview)
         
         if let image = image,
@@ -312,42 +390,26 @@ class ObjectItemImageView: NSImageView {
     }
     
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        // conform to superview dragging behaviour instead of implementing one of our own
         return superview?.draggingEntered(sender) ?? []
     }
     
-    //    override func draggingExited(_ sender: NSDraggingInfo?) {
-    //        superview?.draggingExited(sender)
-    //    }
-    
     override func draggingEnded(_ sender: NSDraggingInfo?) {
+        // conform to superview dragging behaviour instead of implementing one of our own
         superview?.draggingEnded(sender)
     }
 
 }
 
+/**
+ The text field used by the object item to display the label.
+ */
 class ObjectItemTextField: NSTextField {
     
-    var isSelected: Bool = false {
-        didSet {
-            needsDisplay = true
-        }
-    }
-    
-   override  var frame: NSRect {
-        didSet {
-            if isSelected {
-                superview?.needsDisplay = true
-            }
-        }
-    }
-    
-    override var wantsUpdateLayer: Bool {
-        return true
-    }
-    
-    override func updateLayer() {
-        updateSelection()
-    }
+    /**
+     Keep track of selected state.
+     */
+    var isSelected: Bool = false
     
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
         return superview?.draggingEntered(sender) ?? []
@@ -357,18 +419,50 @@ class ObjectItemTextField: NSTextField {
         superview?.draggingEnded(sender)
     }
 
-    func updateSelection() {
-        if isSelected {
-            textColor = NSColor.alternateSelectedControlTextColor
-        } else {
-            textColor = NSColor.textColor
-        }
-    }
+    
+    // Commented out all methods for handling plain text labels
+
+//    var isSelected: Bool = false {
+//        didSet {
+//            needsDisplay = true
+//        }
+//    }
+//    
+//   override  var frame: NSRect {
+//        didSet {
+//            if isSelected {
+//                // when frame changes selected label may need refresh
+//                superview?.needsDisplay = true
+//            }
+//        }
+//    }
+//    
+//    override var wantsUpdateLayer: Bool {
+//        // use layer mode
+//        return true
+//    }
+//    
+//    override func updateLayer() {
+//        // just
+//        updateSelection()
+//    }
+
+//    func updateSelection() {
+//        if isSelected {
+//            textColor = NSColor.alternateSelectedControlTextColor
+//        } else {
+//            textColor = NSColor.textColor
+//        }
+//    }
     
 }
 
 extension NSImageView {
     
+    /**
+     Get the rect of the contained image resized to fit and centered in the view.
+     Should be perfected to account for all possible view settings such as ImageScaling and Alignment.
+     */
     var imageRect: NSRect {
         
         if let imageSize = image?.size {
@@ -378,7 +472,7 @@ extension NSImageView {
             
             let destinationWidth = bounds.size.width
             let destinationHeight = bounds.size.height
-            
+
             // resize keeping proportions
             let scale = min((destinationWidth - 4) / sourceWidth, (destinationHeight - 4) / sourceHeight)
             let width = sourceWidth * scale
