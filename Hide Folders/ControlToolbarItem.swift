@@ -8,30 +8,30 @@
 
 import Cocoa
 
-private let kIdentifier = "identifier"
-private let klabel = "label"
-private let kPaletteLabel = "paletteLabel"
-private let kAction = "action"
-private let kView = "view"
-
+/**
+ Custom toolbar item containing a control.
+ */
 class ControlToolbarItem: NSToolbarItem {
     
-    override var minSize: NSSize {
-        get {
-            if Int32(floor(NSAppKitVersionNumber)) >= NSAppKitVersionNumber10_12 {
-                if let _ = view as? NSSegmentedControl {
-                    // weirdest of bugs!
-                    return NSMakeSize(77, 25)
-                }
-                return maxSize
-            }
-            return super.minSize
-        }
-        set {
-            super.minSize = newValue
-        }
+    /**
+     Control description in a dictionary.
+     */
+    typealias Description = [String: Any]
+    
+    /**
+     Name space for description keys.
+     */
+    struct Key {
+        static let identifier = "identifier"
+        static let label = "label"
+        static let paletteLabel = "paletteLabel"
+        static let action = "action"
+        static let view = "view"
     }
     
+    /**
+     Access the contained control's represented object.
+     */
     var representedOject: Any? {
         get {
             return (view as? NSControl)?.cell?.representedObject
@@ -41,12 +41,15 @@ class ControlToolbarItem: NSToolbarItem {
         }
     }
     
-    convenience init(with description: [String: Any]) {
-        self.init(itemIdentifier: description[kIdentifier] as? String ?? "")
-        view = description[kView] as? NSView
-        label = description[klabel] as? String ?? ""
-        paletteLabel = description[kPaletteLabel] as? String ?? ""
-        if let selectorString = description[kAction] as? String {
+    /**
+     Create an item from a description dictionary
+     */
+    convenience init(with description: Description) {
+        self.init(itemIdentifier: description[Key.identifier] as? String ?? "")
+        view = description[Key.view] as? NSView
+        label = description[Key.label] as? String ?? ""
+        paletteLabel = description[Key.paletteLabel] as? String ?? ""
+        if let selectorString = description[Key.action] as? String {
             action = Selector(selectorString)
         }
     }
@@ -63,6 +66,9 @@ class ControlToolbarItem: NSToolbarItem {
         
     }
     
+    /**
+     Create our own menu representation.
+     */
     private func setMenu() {
         // create our own menu representation
         let menuItem = NSMenuItem(title: label,
@@ -84,50 +90,20 @@ class ControlToolbarItem: NSToolbarItem {
         
     }
     
+    /**
+     Toolbar items containing controls won't validate on their own, try to do it ourselves.
+     */
     override func validate() {
         
-        var enabled = true
-        
-        if let action = action {
-            // got an action, look for a target
-            var target = self.target
-            if target == nil {
-                // no target set yet, try to guess it
-                target = NSApp.target(forAction: action, to: nil, from: self) as AnyObject?
-            }
-            if target == nil {
-                // still no target,
-                enabled = false
-            } else if let validateToolbarItem = target!.validateToolbarItem {
-                enabled = validateToolbarItem(self)
-            }
-       }
-        
-        isEnabled = enabled
-        
+        isEnabled = {
+            // no action? return true
+            guard let action = action else { return true }
+            // no target? return false
+            guard let target = (self.target ?? NSApp.target(forAction: action, to: nil, from: self) as AnyObject?) else { return false }
+            // return target validation, if any
+            return target.validateToolbarItem?(self) ?? false
+        }()
+
     }
 
-}
-
-class ToolbarSegmentedButton: NSSegmentedControl {
-    
-    override var frame: NSRect {
-        get {
-            // get ready in case next OS version fixes this bug
-//            let info = ProcessInfo()
-//            if info.operatingSystemVersion.minorVersion == 12 {
-//                // dirty hack to correctly align toolbar segmented control in OS X Sierra
-//                return super.frame.offsetBy(dx: 0.0, dy: -1.0)
-//            }
-            if #available(macOS 10.12, *) {
-                // dirty hack to correctly align toolbar segmented control in OS X Sierra
-                return super.frame.offsetBy(dx: 0.0, dy: -1.0)
-            }
-            return super.frame
-        }
-        set {
-            super.frame = newValue
-        }
-    }
-    
 }

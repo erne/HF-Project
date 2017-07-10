@@ -8,6 +8,14 @@
 
 import Foundation
 
+/**
+ The name of the company.
+ */
+let companyName = "Altomac"
+
+/**
+ The name of the app, taken from the bundle.
+ */
 let appName: String = {
     if let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String {
         return appName
@@ -31,13 +39,11 @@ var applicationSupportUrl: URL {
     return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).last!
 }
 
+/**
+ The directory the application uses to store the Core Data store file.
+ */
 var applicationDocumentsDirectory: Foundation.URL = {
-    // The directory the application uses to store the Core Data store file.
-    return applicationSupportUrl.appendingPathComponent("Altomac").appendingPathComponent("Hide Folders")
-    //This code uses a directory named "com.apple.toolsQA.CocoaApp_CD" in the user's Application Support directory.
-    //        let urls = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
-    //        let appSupportURL = urls[urls.count - 1]
-    //        return appSupportURL.appendingPathComponent("com.apple.toolsQA.CocoaApp_CD")
+    return applicationSupportUrl.appendingPathComponent(companyName).appendingPathComponent("Hide Folders")
 }()
 
 // MARK: - Links

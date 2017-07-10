@@ -75,32 +75,6 @@ class VersionCheckError: NSError {
 
 }
 
-
-///*!
-// The name identifying a version check notification. The notification object is the kVersionCheck and the notification userInfo is the versionDictionary.
-// */
-//let kVersionCheckNotification = "VersionCheckNotification"
-///*!
-// The key for the last version data in the version dictionary.
-// */
-//let kVersionCheckLastVersionKey = "LastVersion"
-///*!
-// The key for the download URL data in the version dictionary.
-// */
-//let kVersionCheckDownloadURLKey = "DownloadUrl"
-///*!
-// The key for the title data in the version dictionary.
-// */
-//let kVersionCheckTitleTextKey = "TitleText"
-///*!
-// The key for the info data in the version dictionary.
-// */
-//let kVersionCheckInfoTextKey = "InfoText"
-///*!
-// The key for the error data in the version dictionary.
-// */
-//let kVersionCheckErrorKey = "Error"
-
 class VersionCheck {
 
     struct Parser {

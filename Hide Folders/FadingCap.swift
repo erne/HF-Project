@@ -8,8 +8,14 @@
 
 import Cocoa
 
+/**
+ Gradient filled view to fade content of a superview.
+ */
 class FadingCap: NSView {
 
+    /**
+     If true the view fades out from top to bottom, else fades in. 
+     */
     @IBInspectable var bottomCap: Bool = false
     
     override func draw(_ dirtyRect: NSRect) {

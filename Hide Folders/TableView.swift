@@ -8,25 +8,44 @@
 
 import Cocoa
 
-//@objc protocol TableViewDelegate: NSTableViewDelegate {
-//    @objc optional
-//    func deleteSelectionInTableView(_: TableView)
-//}
-
+/**
+ Listen to delete notifications.
+ */
 @objc protocol DeleteDelegate: AnyObject {
+    //  Handle delete command
     @discardableResult func handleDelete() -> Bool
 }
 
+/**
+ Handle a delete key event and notify a delegate.
+ */
 protocol KeydownDeleteHandler {
+    // mantain a delete delegate
     var deleteDelegate: DeleteDelegate? { get set }
 }
 
+/**
+ Listen to table view events.
+ */
 protocol TableViewDelegate: NSTableViewDelegate {
+    /** Notify that table view sort is about to change.
+     - parameter tableView
+     The table view whose sort is about to change.
+     - parameter newSortDescriptors
+     The sort descriptors that are going to be applied.
+     */
     func tableView(_ tableView: TableView, willChangeSortDescriptors newSortDescriptors: [NSSortDescriptor]);
 }
 
 extension KeydownDeleteHandler {
     
+    /**
+     Inspects the passed keydown event and if it's a delete key invokes the delegate to handle the deletion.
+     - parameter event
+     The key down event to inspect.
+     - returns 
+     true if the event represents a delete and the delegate handles it, false otherwise.
+     */
     func handleDeleteKeydown(with event: NSEvent) -> Bool {
         // get the characters in the event and ignore the modifiers
         if let character = event.charactersIgnoringModifiers?.unicodeScalars.first?.value,
@@ -45,31 +64,42 @@ extension KeydownDeleteHandler {
     
 }
 
+/**
+ A custom table view we use in our main window. 
+ */
 class TableView: NSTableView, KeydownDeleteHandler {
-    
+
     #if TARGET_INTERFACE_BUILDER
+    // workaround to allow the setting of this prop from interface builder, which requires less strict typing
     @IBOutlet open weak var deleteDelegate: AnyObject?
     #else
+    // make sure the prop gets properly typed
     open weak var deleteDelegate: DeleteDelegate?
     #endif
+
+    /**
+     Use this outlet to determine which view should get the first responder status when tab key is pressed and tab editing is disabled.
+     */
     @IBOutlet var nextTabView: NSView?
-    @IBOutlet var previousTabView: NSView?
-    
+    /**
+     Use this outlet to determine which view should get the first responder status when back tab key is pressed and tab editing is disabled.
+     */
+   @IBOutlet var previousTabView: NSView?
+
+    /**
+     Set this to true if we want to override the defalut cell editing on tab key behaviour.
+     */
     var disableTabEditing = false
 
     override func keyDown(with event: NSEvent) {
+        // first check for delete key
         if handleDeleteKeydown(with: event) {
+            // handled it so return here
             return
         }
         // get the characters in the event and ignore the modifiers
         if let character = event.charactersIgnoringModifiers?.unicodeScalars.first?.value {
             switch character {
-//            case UInt32(NSDeleteCharacter), UInt32(NSDeleteFunctionKey), UInt32(NSBackspaceCharacter):
-//                // a delete key
-//                if let delegate = delegate as? TableViewDelegate,
-//                    let deleteSelectionInTableView = delegate.deleteSelectionInTableView {
-//                    deleteSelectionInTableView(self)
-//                }
             case UInt32(NSTabCharacter) where disableTabEditing:
                 window?.makeFirstResponder(nextTabView ?? nextKeyView)
             case UInt32(NSBackTabCharacter) where disableTabEditing:
@@ -85,19 +115,75 @@ class TableView: NSTableView, KeydownDeleteHandler {
     
 }
 
-class InvisibleButton: NSButton {
-    //  Dummy class to identify a button the should be revealed only on mouse over.
+class SizableTextTableRowView: NSTableRowView {
+    
+    var textSize = CGFloat(12.0)
+    
+    func setupRow() {
+        (0..<numberOfColumns).forEach { (i) in
+            if let view = view(atColumn: i) as? NSTableCellView,
+                let textField = view.textField,
+                let font = textField.font {
+                textField.font = NSFontManager.shared().convert(font, toSize: textSize)
+            }
+        }
+    }
 }
 
+class VerticalCenterTextFieldCell: NSTextFieldCell {
+    
+    override func drawingRect(forBounds rect: NSRect) -> NSRect {
+        // make sure we got some font to work with
+        guard let font = font else { return  rect }
+        
+        // get our text
+        let string = NSAttributedString(string: stringValue, attributes: [NSFontAttributeName : font])
+        // get the size of the rendered text
+        let size = string.size()
+        // get the available bounds for drawing the text
+        var rect = super.drawingRect(forBounds: rect)
+        if (size.width <= rect.size.width) {
+            // the width required to draw our text is within the available bounds, let's center the text vertically
+            rect.origin.y = (rect.size.height - size.height) / 2;
+            rect.size.height = size.height;
+        }
+        return rect;
+        
+    }
+    
+}
+
+/**
+ Dummy class to identify a button the should be revealed only on mouse over.
+ */
+class InvisibleButton: NSButton {
+    //  Dummy class
+}
+
+/**
+ Table cell subclass that can reveal hidden buttons when mouse hovers over it.
+ */
 class InvisibleButtonTableCellView: NSTableCellView {
     
+    /**
+     Store a set of invisible buttons.
+     */
     var invisibleButtons: Set<InvisibleButton>?
-    var trackingArea: NSTrackingArea?
+    /**
+     
+     */
+//    var trackingArea: NSTrackingArea?
+    /**
+     Keep track of mouse inside state.
+     */
     var mouseInside = false
     
     override func awakeFromNib() {
         super.awakeFromNib()
 
+        /**
+         Detect and store the invisible buttons.
+         */
         invisibleButtons = Set(subviews.flatMap {
             return ($0 as? InvisibleButton)
         })
@@ -126,9 +212,6 @@ class InvisibleButtonTableCellView: NSTableCellView {
                     (hideFolder.hidden &&
                         !UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
             }
-//            if (!hide && button.tag == 1) {
-//                hide = !resolved
-//            }
             // act only if needed
             if hide != button.isHidden {
                 button.isHidden = hide
@@ -142,34 +225,35 @@ class InvisibleButtonTableCellView: NSTableCellView {
         // clear the inside flag
         mouseInside = false
         
+        // hide all invisibles
         invisibleButtons?.forEach { $0.isHidden = true }
 
     }
     
 }
 
-class SizableTextTableRowView: NSTableRowView {
-    
-    var textSize = CGFloat(12.0)
-    
-    func setupRow() {
-        (0..<numberOfColumns).forEach { (i) in
-            if let view = view(atColumn: i) as? NSTableCellView,
-                let textField = view.textField,
-                let font = textField.font {
-                textField.font = NSFontManager.shared().convert(font, toSize: textSize)
-            }
-        }
-    }
-}
-
+/**
+ Table row subclass that can reveal hidden buttons when mouse hovers over it.
+ */
 class InvisibleButtonsTableRowView: SizableTextTableRowView {
     
-    let rowIdentifier = "InvisibleButtonsRowView"
-    let invisibleButtonsCellTrackingAreaIdentifier = "invisibleButtonsCellTrackingArea"
-    let trackingOptions: NSTrackingAreaOptions = [.mouseEnteredAndExited,
-                                                  .inVisibleRect,
-                                                  .activeInKeyWindow]
+    /**
+     Name space for identifier constants
+     */
+    struct Identifier {
+        static let row = "InvisibleButtonsRowView"
+        static let invisibleButtonsCellTrackingArea = "invisibleButtonsCellTrackingArea"
+    }
+    
+    /**
+     Name space for options constants
+     */
+    struct Options {
+        static let tracking: NSTrackingAreaOptions = [.mouseEnteredAndExited,
+                                                      .inVisibleRect,
+                                                      .activeInKeyWindow]
+    }
+
     /**
      A set holding the cells containing buttons to be shown on mouse over.
      */
@@ -182,8 +266,10 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
     override func awakeFromNib() {
         super.awakeFromNib()
         
-        identifier = rowIdentifier
+        // set the row identifier
+        identifier = Identifier.row
         
+        // set up the row
         setupRow()
     }
     
@@ -204,9 +290,9 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         
         // create the area that will track mouse
         addTrackingArea(NSTrackingArea(rect: bounds,
-                                       options: trackingOptions,
+                                       options: Options.tracking,
                                        owner: self,
-                                       userInfo: [invisibleButtonsCellTrackingAreaIdentifier: true]))
+                                       userInfo: [Identifier.invisibleButtonsCellTrackingArea: true]))
         
     }
     
@@ -216,7 +302,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         
         // remove all tracking areas we may have created
         for trackingArea in trackingAreas {
-            if let _ = trackingArea.userInfo?[invisibleButtonsCellTrackingAreaIdentifier] {
+            if let _ = trackingArea.userInfo?[Identifier.invisibleButtonsCellTrackingArea] {
                 removeTrackingArea(trackingArea)
                 // we know we may have created just one tracking area, so no need to go on
                 break
@@ -224,7 +310,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         }
         
         // set tracking options
-        var options = trackingOptions
+        var options = Options.tracking
         if mouseInside {
             // we know mouse is already inside, add this info to the options
             options.insert(.assumeInside)
@@ -234,7 +320,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         addTrackingArea(NSTrackingArea(rect: bounds,
                                        options: options,
                                        owner: self,
-                                       userInfo: [invisibleButtonsCellTrackingAreaIdentifier: true]))
+                                       userInfo: [Identifier.invisibleButtonsCellTrackingArea: true]))
         
     }
     
@@ -242,6 +328,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         // set the inside flag
         mouseInside = true
         
+        // call the event
         invisibleButtonsCells?.forEach { $0.mouseEntered() }
 
         // pass event to super
@@ -253,34 +340,12 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         // clear the inside flag
         mouseInside = false
         
+        // call the event
         invisibleButtonsCells?.forEach { $0.mouseExited() }
         
         // pass event to super
         super.mouseExited(with: event)
         
-    }
-    
-}
-
-class VerticalCenterTextFieldCell: NSTextFieldCell {
-    
-    override func drawingRect(forBounds rect: NSRect) -> NSRect {
-        // make sure we got some font to work with
-        guard let font = font else { return  rect }
-        
-        // get our text
-        let string = NSAttributedString(string: stringValue, attributes: [NSFontAttributeName : font])
-        // get the size of the rendered text
-        let size = string.size()
-        // get the available bounds for drawing the text
-        var rect = super.drawingRect(forBounds: rect)
-        if (size.width <= rect.size.width) {
-            // the width required to draw our text is within the available bounds, let's center the text vertically
-            rect.origin.y = (rect.size.height - size.height) / 2;
-            rect.size.height = size.height;
-        }
-        return rect;
-
     }
     
 }

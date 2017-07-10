@@ -12,6 +12,9 @@ import Foundation
 
 extension String.CharacterView {
     
+    /**
+     The entire range of characters.
+     */
     var range: Range<Index> {
         let start = startIndex
         let end = index(start, offsetBy: count)
@@ -22,6 +25,9 @@ extension String.CharacterView {
 
 extension String.UTF16View {
     
+    /**
+     Get an NSRange from a string index range.
+     */
     func nsRange(from range: Range<Index>) -> NSRange {
         let location = indices.distance(from: startIndex, to: range.lowerBound) as Int
         let length = indices.distance(from: range.lowerBound, to: range.upperBound) as Int
@@ -33,6 +39,13 @@ extension String.UTF16View {
 // MARK: String extensions
 
 extension String {
+    /**
+     An array of string index ranges containing the wanted string.
+     - parameter string
+     The string we're looking for.
+     - returns
+     An array of the string index ranges containing the wanted string, or empty if none found.
+     */
     func ranges(of string: String) -> [Range<String.Index>] {
         // init empty ranges array
         var ranges = [Range<String.Index>]()
@@ -47,6 +60,15 @@ extension String {
         return ranges
     }
     
+    /**
+     Swap all the occurrences of a string with another string.
+     - parameter string
+     The string we want to swap with the other one.
+     - parameter otherString
+     The other string we want to swap with the first one.
+     - returns
+     A string with all the occurrences of string replaced with other string, and those of other string replaced with string.
+     */
     func swapping(string: String, with otherString: String) -> String {
         // get other string ranges array
         let ranges = self.ranges(of: otherString)
@@ -60,16 +82,25 @@ extension String {
         return newString
     }
     
+    /**
+     The entire string range.
+     */
     var range: Range<Index> {
         return characters.range
     }
     
+    /**
+     Get an NSRange from a string index range.
+     */
     func nsRange(from range: Range<Index>) -> NSRange {
         let start = range.lowerBound.samePosition(in: utf16)
         let end = range.upperBound.samePosition(in: utf16)
         return utf16.nsRange(from: start..<end)
     }
     
+    /**
+     Get a string index range from an NSRange.
+     */
     func range(from nsRange: NSRange) -> Range<Index>? {
         guard let range = nsRange.toRange() else { return nil }
         
@@ -81,6 +112,9 @@ extension String {
         return nil
     }
     
+    /**
+     Get a substring from an NSRange.
+     */
     func substring(with nsRange: NSRange) -> String? {
         if let range = range(from: nsRange) {
             return substring(with: range)
@@ -93,6 +127,9 @@ extension String {
 // MARK: CGFloat extensions
 
 extension CGFloat {
+    /**
+     Try to get a CGFLoat from some value.
+     */
     init?(_ value: Any?) {
         // try direct cast
         if let x = value as? CGFloat {
@@ -110,6 +147,9 @@ extension CGFloat {
 // MARK: - Collection extensions
 
 extension Collection where Indices.Iterator.Element == Index {
+    /**
+     Check if an index is within the range of the receiver.
+     */
     public func indexValid(_ index: Index) -> Bool {
         return indices.contains { return $0 == index }
     }
@@ -118,6 +158,15 @@ extension Collection where Indices.Iterator.Element == Index {
 // MARK: Array extensions
 
 extension Array {
+    /**
+     Move an array element from an index to another.
+     - parameter index
+     The index of the element to move.
+     - parameter destinationIndex
+     The index where the element will be moved
+     - returns
+     true if success.
+     */
     @discardableResult mutating func move(elementAt index: Int, to destinationIndex: Int) -> Bool {
         guard indexValid(index), indexValid(destinationIndex) else { return false }
         let element = remove(at: index)
@@ -125,11 +174,25 @@ extension Array {
         return true
     }
     
-    @discardableResult mutating func moveAtTop(elementAt index: Int) -> Bool {
+    /**
+     Move an element at the top of the array.
+     - parameter index
+     The index of the element to move.
+     - returns
+     true if success.
+     */
+   @discardableResult mutating func moveAtTop(elementAt index: Int) -> Bool {
         guard index > 0 else { return true }
         return move(elementAt: index, to: 0)
     }
     
+    /**
+     Move an element at the bottom of the array.
+     - parameter index
+     The index of the element to move.
+     - returns
+     true if success.
+     */
     @discardableResult mutating func moveToBottom(elementAt index: Int) -> Bool {
         guard index < count - 1 else { return true }
         return move(elementAt: index, to: count - 1)
@@ -140,6 +203,9 @@ extension Array {
 
 extension UndoManager {
     
+    /**
+     Set the action name only if not currently undoing.
+     */
     func setActionNameIfNotUndoing(_ name: String) {
         if !isUndoing {
             setActionName(name)
