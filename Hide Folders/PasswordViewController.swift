@@ -151,7 +151,7 @@ class PasswordViewController: NSViewController {
             // show closed lock icon
             lockIcon(true)
             // ask again for confirmation
-            passwordCaption.stringValue = NSLocalizedString("Please re-enter the password:", comment: "Re-enter Password Caption")
+            passwordCaption.stringValue = Localizable.reenterPassword.localizedString()
             
         case .verifyingInput:
             // second step completed, user entered again the password for confirmation

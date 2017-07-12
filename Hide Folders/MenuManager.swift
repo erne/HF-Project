@@ -70,7 +70,7 @@ struct MenuManager {
                     }
                 }()
                 let itemString = Pluralizable.item.countedLocalizedString(count: count, lowercased: lowercased)
-                return String.localizedStringWithFormat(NSLocalizedString("%1@ %2@ %3@", comment: "<Action> <Selected> <Items>"), actionString, selectedString, itemString)
+                return Localizable.actionOnSelected(action: actionString, selected: selectedString, item: itemString).localizedString()
             }
         }
         
@@ -106,9 +106,8 @@ struct MenuManager {
     static func name(forFlaggedAction action: FlaggedAction, flag: Bool) -> String {
         switch action {
         case .toggleInfoWindow:
-            return flag ?
-                NSLocalizedString("Show Info", comment: "Show Info") :
-                NSLocalizedString("Hide Info", comment: "Hide Info")
+            return flag ? Localizable.showInfo.localizedString() :
+                Localizable.hideInfo.localizedString()
         }
     }
     

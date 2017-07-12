@@ -321,7 +321,8 @@ class ViewController: NSTabViewController {
                 handler(errors)
             } else {
                 // take charge
-                let message = AlertManager.composeFailedActionMessage(with: action, count: errors.count)
+                let message = action.failedMessage(count: errors.count)
+//                    AlertManager.composeFailedActionMessage(with: action, count: errors.count)
                 
                 let helpTeaser = (delegate == nil ? false : true)
                 let info = AlertManager.composeDescription(with: errors, helpTeaser: helpTeaser)

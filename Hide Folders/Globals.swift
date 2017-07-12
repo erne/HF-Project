@@ -209,6 +209,24 @@ enum Action: LocalizedStringConvertible, CountedLocalizedStringConvertible {
         return lowercased ? string.lowercased() : string
     }
     
+    /**
+     Compose the message for a failed action.
+     - parameter count
+     The number of items involved in the failure.
+     - returns
+     A formatted localized string to be used as a message for the user.
+     */
+    func failedMessage(count: Int) -> String {
+        let countString = Pluralizable.following.countedLocalizedString(count: count)
+        let itemString = Pluralizable.item.countedLocalizedString(count: count, lowercased: true)
+        let couldString = Pluralizable.could.countedLocalizedString(count: count, lowercased: true)
+        let actionString = countedLocalizedString(count: count, lowercased: true)
+        
+        let message = String.localizedStringWithFormat(NSLocalizedString("%@ %@ %@ not be %@.", comment: "<These> <items> <could> not be <action>"), countString, itemString, couldString, actionString)
+        
+        return message
+    }
+
 }
 
 /**
@@ -217,14 +235,17 @@ enum Action: LocalizedStringConvertible, CountedLocalizedStringConvertible {
 enum Localizable: LocalizedStringConvertible {
     case of
     case selection
+    case invisible
+    case visible
+    case unknown
     // MARK: - Version Check
     case lastChecked
     case newVersionAvailable (version: String)
+    case newVersionDescription (newVersion: String, currentVersion: String)
     case enableCheck
     case enableCheckTip
     case disableCheck
     case disableCheckTip
-    case newVersionDescription (newVersion: String, currentVersion: String)
     // MARK: - Registration
     case register
     case registerTip
@@ -232,11 +253,31 @@ enum Localizable: LocalizedStringConvertible {
     case unregisterTip
     // MARK: - Password
     case enterPassword
+    case reenterPassword
     case setPassword
     case passwordWindowTitle
-    // MARK: - License agreement
+    // MARK: - Windows
     case licenseAgreementWindowTitle
-    
+    case aboutWindowTitle
+    // MARK: Features
+    case passwordProtection
+    case unlimitedItems
+    case makeVisibleItemsAtLaunch
+    case proFeature
+    case unlimitedItemsInfo
+    // MARK: Issue
+    case issueMessage (AlertManager.Issue)
+    case issueInfo (AlertManager.Issue)
+    case teaser
+    // MARK: Buttons
+    case quitAnyway
+    case cancel
+    case ok
+    case upgrade
+    // MARK: Menus
+    case actionOnSelected (action: String, selected: String, item: String)
+    case showInfo
+    case hideInfo
     
     /**
      The localized string for the enum
@@ -250,11 +291,19 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Of", comment: "Of")
             case .selection:
                 return NSLocalizedString("Selection", comment: "Selection")
+            case .invisible:
+                return NSLocalizedString("Invisible", comment: "Invisible")
+            case .visible:
+                return NSLocalizedString("Visible", comment: "Visible")
+            case .unknown:
+                return NSLocalizedString("Unknown", comment: "Unknown")
             // MARK: - Version Check
             case .lastChecked:
                 return NSLocalizedString("Last checked", comment: "Last checked")
             case let .newVersionAvailable(version):
                 return String.localizedStringWithFormat(NSLocalizedString("New version %@ available.", tableName: "Registration", comment: "New version available"), version)
+            case let .newVersionDescription(newVersion, currentVersion):
+                return String.localizedStringWithFormat(NSLocalizedString("New version is %@, you have %@.", tableName: "Registration", comment: "New version description"), newVersion, currentVersion)
             case .enableCheck:
                 return NSLocalizedString("Enable Checking", tableName: "Registration", comment: "Enable Version Checking")
             case .enableCheckTip:
@@ -263,13 +312,11 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Disable Checking", tableName: "Registration", comment: "Disable Version Checking")
             case .disableCheckTip:
                 return NSLocalizedString("Disable automatic check for updates", tableName: "Registration", comment: "Disable automatic check tooltip")
-            case let .newVersionDescription(newVersion, currentVersion):
-                return String.localizedStringWithFormat(NSLocalizedString("New version is %@, you have %@.", tableName: "Registration", comment: "New version description"), newVersion, currentVersion)
                 // MARK: - Registration
             case .register:
                 return NSLocalizedString("Register", tableName: "Registration", comment: "Register")
             case .registerTip:
-                return NSLocalizedString("Remove the registration license", tableName: "Registration", comment: "Remove the registration license")
+                return NSLocalizedString("Register the application", tableName: "Registration", comment: "Register the application")
             case .unregister:
                 return NSLocalizedString("Unregister This Copy", tableName: "Registration", comment: "Unregister This Copy")
             case .unregisterTip:
@@ -277,13 +324,93 @@ enum Localizable: LocalizedStringConvertible {
             // MARK: - Password
             case .enterPassword:
                 return NSLocalizedString("Please enter the password:", comment: "Enter Password Caption")
+            case .reenterPassword:
+                return NSLocalizedString("Please re-enter the password:", comment: "Re-enter Password Caption")
             case .setPassword:
                 return NSLocalizedString("Please enter the new password:", comment: "Enter New Password Caption")
+            // MARK: - Windows
             case .passwordWindowTitle:
-                return NSLocalizedString("Hide Folders Password", comment: "Hide Folders Password")
-            // MARK: - License Agreement
+                return NSLocalizedString("Hide Folders Password", comment: "Password Window Title")
             case .licenseAgreementWindowTitle:
                 return NSLocalizedString("License Agreement", comment:"License Agreement Window Title")
+            case .aboutWindowTitle:
+                return NSLocalizedString("About Hide Folders", comment: "About Window Title")
+            // MARK: Features
+            case .passwordProtection:
+                return NSLocalizedString("Password Protection", tableName: "Registration", comment: "Password Protection")
+            case .unlimitedItems:
+                return NSLocalizedString("Hide an Unlimited Number of Items", tableName: "Registration", comment: "Hide an Unlimited Number of Items")
+            case .makeVisibleItemsAtLaunch:
+                return NSLocalizedString("Make Visible All Items At Launch", tableName: "Registration", comment: "Make Visible All Items At Launch")
+            case .proFeature:
+                return String.localizedStringWithFormat(NSLocalizedString("This feature is available in %@ Pro. To purchase it or to learn more, click on the “Upgrade” button.", tableName: "Registration", comment: "Add this feature message"), appName)
+            case .unlimitedItemsInfo:
+                return String.localizedStringWithFormat(NSLocalizedString("With the standard version of %@ you can add up to 10 items at a time. You can remove this limitation by upgrading to %@ Pro.", tableName: "Registration", comment: "Hide an Unlimited Number of Items feature message"), appName, appName)
+            // MARK: Issue
+            case let .issueMessage(issue):
+                switch issue {
+                case let .error(error):
+                    return error.localizedDescription
+                case .commitError:
+                    return NSLocalizedString("Unable to commit changes.", comment: "Unable to commit changes")
+                case .saveError:
+                    return NSLocalizedString("Could not save changes while quitting. Quit anyway?", comment: "Quit without saves error question message")
+                case .incorrectPassword:
+                    return NSLocalizedString("Sorry, the password you entered is incorrect.", comment: "Incorrect password")
+                case .invalidCode:
+                    return NSLocalizedString("Registration code is invalid.", tableName: "Registration", comment: "Invalid code")
+                case let .removingUnresolvedHidden(objects):
+                    let count = objects.count
+                    let countString = Pluralizable.following.countedLocalizedString(count: count)
+                    let itemString = Pluralizable.item.countedLocalizedString(count: count, lowercased: true)
+                    let isHiddenString = "\(Pluralizable.isVerb.countedLocalizedString(count: count, lowercased: true)) \(Action.hide.countedLocalizedString(count: count, lowercased: true))"
+                    let availableString = Pluralizable.available.countedLocalizedString(count: count, lowercased: true)
+                    let removeItString = Pluralizable.removeIt.countedLocalizedString(count: count, lowercased: true)
+                    
+                    return String.localizedStringWithFormat(NSLocalizedString("%@ %@ %@ but not currently %@. %@ anyway?", comment: "<These> <items> <isHidden> but not <available>. <remove it> anyway?"), countString, itemString, isHiddenString, availableString, removeItString)
+                case .removingHidden:
+                    return NSLocalizedString("Hidden items can't be removed.", comment: "Removing hidden")
+                case let .proFeature(feature):
+                    return feature.message
+                }
+            case let .issueInfo(issue):
+                switch issue {
+                case let .error(error):
+                    return error.localizedFailureReason ?? ""
+                case .commitError:
+                    return NSLocalizedString("Quit canceled, try again later.", comment: "Quit canceled")
+                case .saveError:
+                    return NSLocalizedString("Quitting now will lose any changes you have made since the last successful save.", comment: "Quit without saves error question info");
+                case .incorrectPassword:
+                    return NSLocalizedString("The application will now quit.", comment: "Incorrect password info")
+                case .invalidCode:
+                    return NSLocalizedString("Check that it is typed exactly as the one that was sent to you in the registration confirmation email.", tableName: "Registration", comment: "Check code typing")
+                case let .removingUnresolvedHidden(objects):
+                    return AlertManager.composeDescription(with: objects.map { SecretFolder.ItemError.unresolvedHiddenGuard(itemName: $0.name, volumeName: $0.availableVolumeName) })
+                case .removingHidden:
+                    return NSLocalizedString("Make them visible and try again.", comment: "Removing hidden info")
+                case let .proFeature(feature):
+                    return feature.info
+                }
+            case .teaser:
+                return NSLocalizedString("If you need support, please click on the question mark button.", comment: "Support teaser")
+            // MARK: Buttons
+            case .quitAnyway:
+                return NSLocalizedString("Quit Anyway", comment: "Quit anyway button")
+            case .cancel:
+                return NSLocalizedString("Cancel", comment: "Cancel Button")
+            case .ok:
+                return NSLocalizedString("OK", comment: "OK Button")
+            case .upgrade:
+                return NSLocalizedString("Upgrade", tableName: "Registration", comment: "Upgrade Button")
+            // MARK: Menus
+            case let .actionOnSelected(action, selected, item):
+            return String.localizedStringWithFormat(NSLocalizedString("%1@ %2@ %3@", comment: "<Action> <Selected> <Items>"), action, selected, item)
+            case .showInfo:
+                return NSLocalizedString("Show Info", comment: "Show Info")
+            case .hideInfo:
+                return NSLocalizedString("Hide Info", comment: "Hide Info")
+
             }
         }()
         return lowercased ? string.lowercased() : string
@@ -303,6 +430,7 @@ enum Pluralizable: CountedLocalizedStringConvertible {
     case could
     case available
     case selected
+    case removeIt
     
     /**
      The noun or verb in the appropriate plural form.
@@ -332,6 +460,8 @@ enum Pluralizable: CountedLocalizedStringConvertible {
                 return (format: "%d Available(s)", comment: "Available(s)")
             case .selected:
                 return (format: "%d Selected(s)", comment: "Selected(s)")
+            case .removeIt:
+                return (format: "%d RemoveIt(s)", comment: "RemoveIt(s)")
             }
         }()
         
@@ -339,23 +469,6 @@ enum Pluralizable: CountedLocalizedStringConvertible {
         return lowercased ? string.lowercased() : string
     }
 }
-
-// MARK: Defaults constants
-
-//let kCheckedForLegacyData = "CheckForLegacyData"
-//let kGeneralPane = "GeneralPane"
-//let kUpdatesPane = "UpdatesPane"
-//let kRegistrationPane = "RegistrationPane"
-//let kTimesLaunched = "MenuIDS"  // hide this info with fake name
-//let kShowWelcomeKey = "ShowWelcome"
-//let kSelectedPaneKey = "SelectedPane"
-//let kMakeItemsVisibleAtLaunchKey = "MakeItemsVisibleAtLaunch"
-//let kMakeItemsInvisibleAtQuitKey = "MakeItemsInvisibleAtQuit"
-//let kMakeItemsVisibleAtDoubleClickKey = "MakeItemsVisibleAtDoubleClick"
-//let kAlternateRowsInItemsListKey = "AlternateRowsInItemsListKey"
-//let kSortDescriptors = "SortDescriptors"
-//let kAutoCheckForUpdates = "AutoCheckForUpdates"
-//let kLastUpdatesCheck = "LastUpdatesCheck"
 
 // MARK: - Legacy data constants
 
@@ -427,6 +540,9 @@ let kViewPanel = "kViewPanel"
 
 // MARK: - Value Transformers
 
+/**
+ Convert a point to a string representation.
+ */
 class PointToStringValueTransformer: ValueTransformer {
     
     override class func transformedValueClass() -> AnyClass {
@@ -445,18 +561,24 @@ class PointToStringValueTransformer: ValueTransformer {
     }
 }
 
+/**
+ Convert a bool to a string representing the invisible state for true and visible for false.
+ */
 class BoolToVisibleStringValueTransformer: ValueTransformer {
     override class func transformedValueClass() -> AnyClass {
         return String.self as! AnyClass
     }
     override func transformedValue(_ value: Any?) -> Any? {
         guard let value = value as? Bool else { return nil }
-        return value ? NSLocalizedString("Invisible", comment: "Invisible") : NSLocalizedString("Visible", comment: "Visible")
+        return value ? Localizable.invisible.localizedString() : Localizable.visible.localizedString()
     }
 }
 
 // MARK: - Registration
 
+/**
+ Manages some app registration constants and minor tasks.
+ */
 struct Registration {
     static let coolFileName = "Reg.hfbin"
     static let companyFolderName = "Altomac"
@@ -465,6 +587,9 @@ struct Registration {
     static let pref = "pref"
     static let maxItems = 10
     
+    /**
+     Standard handler for pro feature alert.
+     */
     static func proFeatureHandler(response: NSModalResponse) {
         if response == NSAlertFirstButtonReturn {
             Link.openUrl(forTag: .altomacStore)
@@ -473,10 +598,16 @@ struct Registration {
 
 }
 
+/**
+ Handle registration tasks.
+ */
 struct CheckPreferences {
     static let appTag = 80121537  // Hide Folder
     static let testTag = 10000000
     
+    /**
+     Validate a serial string
+     */
     static func check(preferences: String) -> Bool {
         
         // remove dashes and blank spaces
@@ -532,6 +663,9 @@ struct CheckPreferences {
 
     }
     
+    /**
+     Check and save serial to a file.
+     */
     static func save(prefDictionary: DataDictionary, to url: URL) -> Bool {
         
         // check data
@@ -560,6 +694,11 @@ struct CheckPreferences {
         
     }
     
+    /**
+     Retrieve serial file from URL and validate it.
+     - returns 
+     The user name on success or nil on fail.
+     */
     static func check(at url: URL) -> String? {
         
         do {
@@ -597,6 +736,12 @@ struct CheckPreferences {
 
 // MARK: - Protocols
 
+/**
+ pPotocol for a window controller delegate
+ */
 protocol WindowControllerDelegate {
+    /**
+     Notify the delegate that the controller's window is about to close.
+     */
     func windowControllerWillCloseWindow(_ windowController: NSWindowController)
 }

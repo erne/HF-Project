@@ -26,11 +26,11 @@ enum Feature {
     var message: String {
         switch self {
         case .passwordProtection:
-            return NSLocalizedString("Password Protection", tableName: "Registration", comment: "Password Protection")
+            return Localizable.passwordProtection.localizedString()
         case .unlimitedItems:
-            return NSLocalizedString("Hide an Unlimited Number of Items", tableName: "Registration", comment: "Hide an Unlimited Number of Items")
+            return Localizable.unlimitedItems.localizedString()
         case .makeVisibleItemsAtLaunch:
-            return NSLocalizedString("Make Visible All Items At Launch", tableName: "Registration", comment: "Make Visible All Items At Launch")
+            return Localizable.makeVisibleItemsAtLaunch.localizedString()
         }
     }
 
@@ -38,9 +38,9 @@ enum Feature {
         switch self {
         case .passwordProtection,
              .makeVisibleItemsAtLaunch:
-            return String.localizedStringWithFormat(NSLocalizedString("This feature is available in %@ Pro. To purchase it or to learn more, click on the “Upgrade” button.", tableName: "Registration", comment: "Add this feature message"), appName)
+            return Localizable.proFeature.localizedString()
         case .unlimitedItems:
-            return String.localizedStringWithFormat(NSLocalizedString("With the standard version of %@ you can add up to 10 items at a time. You can remove this limitation by upgrading to %@ Pro.", tableName: "Registration", comment: "Hide an Unlimited Number of Items feature message"), appName, appName)
+            return Localizable.unlimitedItemsInfo.localizedString()
         }
     }
     
@@ -69,73 +69,14 @@ struct AlertManager {
          Get a proper alert message for the issue.
          */
         var message: String {
-            switch self {
-            case let .error(error):
-                return error.localizedDescription
-            case .commitError:
-                return NSLocalizedString("Unable to commit changes.", comment: "Unable to commit changes")
-            case .saveError:
-                return NSLocalizedString("Could not save changes while quitting. Quit anyway?", comment: "Quit without saves error question message")
-            case .incorrectPassword:
-                return NSLocalizedString("Sorry, the password you entered is incorrect.", comment: "Incorrect password")
-            case .invalidCode:
-                return NSLocalizedString("Registration code is invalid.", tableName: "Registration", comment: "Invalid code")
-            case let .removingUnresolvedHidden(objects):  //(_, unresolvedHiddenCount):
-                let count = objects.count
-                let countString = Pluralizable.following.countedLocalizedString(count: count)
-                let itemString = Pluralizable.item.countedLocalizedString(count: count, lowercased: true)
-                let isHiddenString = "\(Pluralizable.isVerb.countedLocalizedString(count: count, lowercased: true)) \(Action.hide.countedLocalizedString(count: count, lowercased: true))"
-                let availableString = Pluralizable.available.countedLocalizedString(count: count, lowercased: true)
-                let itString = Pluralizable.it.countedLocalizedString(count: count, lowercased: true)
-                
-                let message = String.localizedStringWithFormat(NSLocalizedString("%@ %@ %@ but not currently %@. Remove %@ anyway?", comment: "<These> <items> <isHidden> but not <available>. Remove it?"), countString, itemString, isHiddenString, availableString, itString)
-                
-                return message
-
-//                let allUnresolved = (hiddenCount == unresolvedHiddenCount)
-//                if allUnresolved {
-//                    return NSLocalizedString("All the items you're about to remove are hidden but not available.", comment: "Removing Unresolved Hidden")
-//                } else {
-//                    return NSLocalizedString("Some of the items you're about to remove are hidden but not available.", comment: "Removing Some Unresolved Hidden")
-//                }
-//            case .removingSomeUnresolvedHidden:
-//                return NSLocalizedString("Some of the items you're about to remove are hidden but not available.", comment: "Removing Some Unresolved Hidden")
-            case .removingHidden:  //(allHidden):
-                return NSLocalizedString("Hidden items can't be removed.", comment: "Hidden Items Can't Be Removed")
-//                if allHidden {
-//                    return NSLocalizedString("Hidden items can't be removed.", comment: "Hidden Items Can't Be Removed")
-//                } else {
-//                    return NSLocalizedString("Some of the selected items are hidden and could not be removed.", comment: "Some Hidden Items Could Not Be Removed")
-//                }
-            case let .proFeature(feature):
-                return feature.message
-           }
+            return Localizable.issueMessage(self).localizedString()
         }
         
         /**
          Get a proper alert description for the issue.
          */
-       var info: String {
-            switch self {
-            case let .error(error):
-                return error.localizedFailureReason ?? ""
-            case .commitError:
-                return NSLocalizedString("Quit canceled, try again later.", comment: "Quit canceled")
-            case .saveError:
-                return NSLocalizedString("Quitting now will lose any changes you have made since the last successful save.", comment: "Quit without saves error question info");
-            case .incorrectPassword:
-                return NSLocalizedString("The application will now quit.", comment: "The application will now quit")
-            case .invalidCode:
-                return NSLocalizedString("Check that it is typed exactly as the one that was sent to you in the registration confirmation email.", tableName: "Registration", comment: "Check code typing")
-            case let .removingUnresolvedHidden(objects):
-                return AlertManager.composeDescription(with: objects.map { SecretFolder.ItemError.unresolvedHiddenGuard(itemName: $0.name, volumeName: $0.availableVolumeName) })
-//            case .removingSomeUnresolvedHidden:
-//                return NSLocalizedString("How do you want to proceed?", comment: "How do you want to proceed?")
-            case .removingHidden:
-                return NSLocalizedString("Make them visible and try again.", comment: "Make them visible and try again")
-            case let .proFeature(feature):
-                return feature.info
-           }
+        var info: String {
+            return Localizable.issueInfo(self).localizedString()
         }
 
         /**
@@ -150,18 +91,14 @@ struct AlertManager {
                  .removingHidden:
                 return []
             case .saveError:
-                return [NSLocalizedString("Quit Anyway", comment: "Quit anyway button title"),
-                NSLocalizedString("Cancel", comment: "Cancel Button")]
+                return [Localizable.quitAnyway.localizedString(),
+                Localizable.cancel.localizedString()]
             case .removingUnresolvedHidden:
-                return ["OK",
-                        NSLocalizedString("Cancel", comment: "Cancel Button")]
-//             case .removingSomeUnresolvedHidden:
-//                return [NSLocalizedString("Remove All", comment: "Remove All"),
-//                        NSLocalizedString("Remove Visible", comment: "Remove Visible"),
-//                        NSLocalizedString("Cancel", comment: "Cancel Button")]
+                return [Localizable.ok.localizedString(),
+                        Localizable.cancel.localizedString()]
             case .proFeature:
-                return [NSLocalizedString("Upgrade", tableName: "Registration", comment: "Upgrade Button"),
-                        NSLocalizedString("Cancel", comment: "Cancel Button")]
+                return [Localizable.upgrade.localizedString(),
+                        Localizable.cancel.localizedString()]
            }
         }
 
@@ -258,28 +195,7 @@ struct AlertManager {
                   in: window,
                   delegate: delegate,
                   completionHandler: completionHandler)
-    }
-    
-    /**
-     Compose the message for a failed action.
-     - parameter action
-     The action that failed.
-     - parameter count
-     The number of items involved in the failure.
-     - returns
-     A formatted localized string to be used as a message for the user.
-     */
-    static func composeFailedActionMessage(with action: Action, count: Int) -> String {
-        let countString = Pluralizable.following.countedLocalizedString(count: count)
-        let itemString = Pluralizable.item.countedLocalizedString(count: count, lowercased: true)
-        let couldString = Pluralizable.could.countedLocalizedString(count: count, lowercased: true)
-        let actionString = action.countedLocalizedString(count: count, lowercased: true)
-        
-        let message = String.localizedStringWithFormat(NSLocalizedString("%@ %@ %@ not be %@.", comment: "<These> <items> <could> not be <action>"), countString, itemString, couldString, actionString)
-        
-        return message
-    }
-    
+    }    
     
     /**
      Compose the description for a failed action.
@@ -303,7 +219,7 @@ struct AlertManager {
         
         let teaser: String = {
             guard helpTeaser else { return "" }
-            return "\n\n\(NSLocalizedString("If you need support, please click on the question mark button.", comment: "If you need support, please click on the question mark button."))"
+            return "\n\n\(Localizable.teaser.localizedString())"
         }()
         
         return "\(errors.map { mergeErrorDescription($0) }.joined(separator: ";\n\n")).\n\(teaser)"

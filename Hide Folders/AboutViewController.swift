@@ -64,7 +64,7 @@ class AboutViewController: NSViewController {
     override func viewDidAppear() {
         guard let window = view.window else { return }
         
-        window.title = NSLocalizedString("About Hide Folders", comment: "About Hide Folders")
+        window.title = Localizable.aboutWindowTitle.localizedString()
         
         window.backgroundColor = .white
         

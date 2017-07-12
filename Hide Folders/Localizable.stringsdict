@@ -200,24 +200,24 @@
 			<string>Removed</string>
 		</dict>
 	</dict>
-    <key>%d Cleaned Up(s)</key>
-    <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@Cleaned Up@</string>
-        <key>Cleaned Up</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>Cleaned Up</string>
-            <key>zero</key>
-            <string>Cleaned Up</string>
-            <key>other</key>
-            <string>Cleaned Up</string>
-        </dict>
-    </dict>
+	<key>%d Cleaned Up(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Cleaned Up@</string>
+		<key>Cleaned Up</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Cleaned Up</string>
+			<key>zero</key>
+			<string>Cleaned Up</string>
+			<key>other</key>
+			<string>Cleaned Up</string>
+		</dict>
+	</dict>
 	<key>%d Item(s)</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -270,6 +270,24 @@
 			<string>Available</string>
 			<key>other</key>
 			<string>Available</string>
+		</dict>
+	</dict>
+	<key>%d Remove It(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@ Remove It@</string>
+		<key>Removed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Remove It</string>
+			<key>zero</key>
+			<string>Remove It</string>
+			<key>other</key>
+			<string>Remove them</string>
 		</dict>
 	</dict>
 </dict>

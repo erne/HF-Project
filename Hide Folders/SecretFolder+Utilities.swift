@@ -189,7 +189,7 @@ extension SecretFolder {
         
         // the file name, computed on demand
         var fileName: String {
-            return resources.name ?? NSLocalizedString("unknown", comment: "unknown")
+            return resources.name ?? Localizable.unknown.localizedString(lowercased: true)
         }
         
         if let isVolume = resources.isVolume,
