@@ -193,11 +193,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Rimosso</string>
+			<string>Eliminato</string>
 			<key>zero</key>
-			<string>Rimosso</string>
+			<string>Eliminato</string>
 			<key>other</key>
-			<string>Rimossi</string>
+			<string>Eliminati</string>
 		</dict>
 	</dict>
 	<key>%d Cleaned Up(s)</key>
@@ -272,22 +272,58 @@
 			<string>Disponibili</string>
 		</dict>
 	</dict>
-	<key>%d Remove It(s)</key>
+	<key>%d Visible(s)</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@Remove It@</string>
-		<key>Remove It</key>
+		<string>%#@Visible@</string>
+		<key>Visible</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Rimuoverlo</string>
+			<string>Visibile</string>
 			<key>zero</key>
-			<string>Rimuoverlo</string>
+			<string>Visibile</string>
 			<key>other</key>
-			<string>Rimuoverli</string>
+			<string>Visibili</string>
+		</dict>
+	</dict>
+	<key>%d Invisible(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Invisible@</string>
+		<key>Invisible</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Invisibile</string>
+			<key>zero</key>
+			<string>Invisibile</string>
+			<key>other</key>
+			<string>Invisibili</string>
+		</dict>
+	</dict>
+	<key>%d RemoveIt(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@RemoveIt@</string>
+		<key>RemoveIt</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Eliminarlo</string>
+			<key>zero</key>
+			<string>Eliminarlo</string>
+			<key>other</key>
+			<string>Eliminarli</string>
 		</dict>
 	</dict>
 </dict>

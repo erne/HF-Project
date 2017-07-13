@@ -1171,22 +1171,22 @@ extension SecretFolder {
         var localizedRecoverySuggestion: String? {
             switch self {
             case .invalidData:
-                return NSLocalizedString("this item data is corrupted and can't be read, please remove it and try to add it again.", comment: "corrupted data suggestion")
+                return NSLocalizedString("this item data is corrupted and can't be read, please remove it and try to add it again", comment: "corrupted data suggestion")
             case let .cantBeResolved(_, volumeName):
                 if let volumeName = volumeName {
-                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again.", comment: "mount volume suggestion"), volumeName)
+                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again", comment: "mount volume suggestion"), volumeName)
                 } else {
-                    return NSLocalizedString("it may not be available anymore.", comment: "item maybe deleted")
+                    return NSLocalizedString("it may not be available anymore", comment: "item maybe deleted")
                 }
             case .cantBeAccessed:
-                return NSLocalizedString("it may be locked.", comment: "may be locked")
+                return NSLocalizedString("it may be locked", comment: "may be locked")
             case .hiddenGuard:
-                return NSLocalizedString("please make it visible and try again.", comment: "make it visible suggestion")
+                return NSLocalizedString("please make it visible and try again", comment: "make it visible suggestion")
             case let .unresolvedHiddenGuard(_, volumeName):
                 if let volumeName = volumeName {
-                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again.", comment: "mount volume suggestion"), volumeName)
+                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again", comment: "mount volume suggestion"), volumeName)
                 } else {
-                    return NSLocalizedString("it may not be available anymore.", comment: "item maybe deleted")
+                    return NSLocalizedString("it may not be available anymore", comment: "item maybe deleted")
                 }
             case let .other(error):
                 return (error as NSError).localizedRecoverySuggestion

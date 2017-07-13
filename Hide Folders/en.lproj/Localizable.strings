@@ -46,6 +46,17 @@
 /* Unknown */
 "Unknown" = "Unknown";
 
+/* Preferences */
+
+/* General */
+"General" = "General";
+
+/* Updates */
+"Updates" = "Updates";
+
+/* Registration */
+"Registration" = "Registration";
+
 /* Info */
 
 /* Kind Label */
@@ -195,19 +206,19 @@
 "The item “%@” is hidden but can't be found" = "The item “%@” is hidden but can't be found";
 
 /* corrupted data suggestion */
-"this item data is corrupted and can't be read, please remove it and try to add it again." = "this item data is corrupted and can't be read, please remove it and try to add it again.";
+"this item data is corrupted and can't be read, please remove it and try to add it again" = "this item data is corrupted and can't be read, please remove it and try to add it again";
 
 /* mount volume suggestion */
-"please mount the “%@” volume and try again." = "please mount the “%@” volume and try again.";
+"please mount the “%@” volume and try again" = "please mount the “%@” volume and try again";
 
 /* item maybe deleted */
-"it may not be available anymore." = "it may not be available anymore.";
+"it may not be available anymore" = "it may not be available anymore";
 
 /* may be locked */
-"it may be locked." = "it may be locked.";
+"it may be locked" = "it may be locked";
 
 /* make it visible suggestion */
-"please make it visible and try again." = "please make it visible and try again.";
+"please make it visible and try again" = "please make it visible and try again";
 
 
 

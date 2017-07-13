@@ -2,59 +2,38 @@
 /* Class = "NSViewController"; title = "Registration"; ObjectID = "00l-QX-jVh"; */
 "00l-QX-jVh.title" = "Registration";
 
+/* Class = "NSMenuItem"; title = "As List"; ObjectID = "05V-je-MMd"; */
+"05V-je-MMd.title" = "As List";
+
 /* Class = "NSTextFieldCell"; title = "Enter your registraton code:"; ObjectID = "0YC-5R-AXs"; */
 "0YC-5R-AXs.title" = "Enter your registraton code:";
-
-/* Class = "NSTextFieldCell"; title = "Text Cell"; ObjectID = "0zv-8v-UhB"; */
-"0zv-8v-UhB.title" = "Text Cell";
-
-/* Class = "NSMenuItem"; title = "Customize Toolbar…"; ObjectID = "1UK-8n-QPP"; */
-"1UK-8n-QPP.title" = "Customize Toolbar…";
 
 /* Class = "NSMenuItem"; title = "Hide Folders"; ObjectID = "1Xt-HY-uBw"; */
 "1Xt-HY-uBw.title" = "Hide Folders";
 
-/* Class = "NSMenu"; title = "Find"; ObjectID = "1b7-l0-nxx"; */
-"1b7-l0-nxx.title" = "Find";
+/* Class = "NSViewController"; title = "Info"; ObjectID = "2hG-ht-p3Z"; */
+"2hG-ht-p3Z.title" = "Info";
 
-/* Class = "NSMenuItem"; title = "Lower"; ObjectID = "1tx-W0-xDw"; */
-"1tx-W0-xDw.title" = "Lower";
-
-/* Class = "NSMenuItem"; title = "Raise"; ObjectID = "2h7-ER-AoG"; */
-"2h7-ER-AoG.title" = "Raise";
-
-/* Class = "NSMenuItem"; title = "Item 2"; ObjectID = "2lZ-7z-K38"; */
-"2lZ-7z-K38.title" = "Item 2";
-
-/* Class = "NSMenuItem"; title = "Transformations"; ObjectID = "2oI-Rn-ZJC"; */
-"2oI-Rn-ZJC.title" = "Transformations";
-
-/* Class = "NSMenu"; title = "Spelling"; ObjectID = "3IN-sU-3Bg"; */
-"3IN-sU-3Bg.title" = "Spelling";
-
-/* Class = "NSMenuItem"; title = "Use Default"; ObjectID = "3Om-Ey-2VK"; */
-"3Om-Ey-2VK.title" = "Use Default";
-
-/* Class = "NSMenu"; title = "Speech"; ObjectID = "3rS-ZA-NoH"; */
-"3rS-ZA-NoH.title" = "Speech";
-
-/* Class = "NSMenuItem"; title = "Tighten"; ObjectID = "46P-cB-AYj"; */
-"46P-cB-AYj.title" = "Tighten";
-
-/* Class = "NSMenuItem"; title = "Find"; ObjectID = "4EN-yA-p0u"; */
-"4EN-yA-p0u.title" = "Find";
+/* Class = "NSWindow"; title = "View Options"; ObjectID = "303-PL-lYK"; */
+"303-PL-lYK.title" = "View Options";
 
 /* Class = "NSMenuItem"; title = "Enter Full Screen"; ObjectID = "4J7-dP-txa"; */
 "4J7-dP-txa.title" = "Enter Full Screen";
 
+/* Class = "NSTextFieldCell"; title = "Hide Folders"; ObjectID = "4JB-JQ-27K"; */
+"4JB-JQ-27K.title" = "Hide Folders";
+
 /* Class = "NSMenuItem"; title = "Quit Hide Folders"; ObjectID = "4sb-4s-VLi"; */
 "4sb-4s-VLi.title" = "Quit Hide Folders";
+
+/* Class = "NSWindow"; title = "Info"; ObjectID = "5Ia-j6-vwg"; */
+"5Ia-j6-vwg.title" = "Info";
 
 /* Class = "NSMenuItem"; title = "Edit"; ObjectID = "5QF-Oa-p0T"; */
 "5QF-Oa-p0T.title" = "Edit";
 
-/* Class = "NSMenuItem"; title = "Copy Style"; ObjectID = "5Vv-lz-BsD"; */
-"5Vv-lz-BsD.title" = "Copy Style";
+/* Class = "NSViewController"; title = "Icons View Options"; ObjectID = "5XE-bg-8xL"; */
+"5XE-bg-8xL.title" = "Icons View Options";
 
 /* Class = "NSMenuItem"; title = "About Hide Folders"; ObjectID = "5kV-Vb-QxS"; */
 "5kV-Vb-QxS.title" = "About Hide Folders";
@@ -65,8 +44,8 @@
 /* Class = "NSMenuItem"; title = "Redo"; ObjectID = "6dh-zS-Vam"; */
 "6dh-zS-Vam.title" = "Redo";
 
-/* Class = "NSMenuItem"; title = "Correct Spelling Automatically"; ObjectID = "78Y-hA-62v"; */
-"78Y-hA-62v.title" = "Correct Spelling Automatically";
+/* Class = "NSMenuItem"; title = "Add Items…"; ObjectID = "6rq-NC-kJ5"; */
+"6rq-NC-kJ5.title" = "Add Items…";
 
 /* Class = "NSButtonCell"; title = "Unregister This Copy"; ObjectID = "7aZ-cL-Hc6"; */
 "7aZ-cL-Hc6.title" = "Unregister This Copy";
@@ -77,35 +56,44 @@
 /* Class = "NSToolbarItem"; paletteLabel = "Password"; ObjectID = "7j1-Av-sez"; */
 "7j1-Av-sez.paletteLabel" = "Password";
 
-/* Class = "NSMenu"; title = "Writing Direction"; ObjectID = "8mr-sm-Yjd"; */
-"8mr-sm-Yjd.title" = "Writing Direction";
+/* Class = "NSTextFieldCell"; title = "Icon Size:"; ObjectID = "7s0-Qa-rrp"; */
+"7s0-Qa-rrp.title" = "Icon Size:";
 
-/* Class = "NSMenuItem"; title = "Substitutions"; ObjectID = "9ic-FL-obx"; */
-"9ic-FL-obx.title" = "Substitutions";
+/* Class = "NSMenuItem"; title = "15"; ObjectID = "84F-bz-oAk"; */
+"84F-bz-oAk.title" = "15";
 
-/* Class = "NSMenuItem"; title = "Smart Copy/Paste"; ObjectID = "9yt-4B-nSM"; */
-"9yt-4B-nSM.title" = "Smart Copy/Paste";
+/* Class = "NSMenuItem"; title = "Open This Item"; ObjectID = "A5m-Tg-FY0"; */
+"A5m-Tg-FY0.title" = "Open This Item";
 
 /* Class = "NSButtonCell"; title = "Automatically check for updates"; ObjectID = "AAV-L7-XQf"; */
 "AAV-L7-XQf.title" = "Automatically check for updates";
 
-/* Class = "NSTabViewItem"; label = "View"; ObjectID = "ALg-ID-Sgm"; */
-"ALg-ID-Sgm.label" = "View";
+/* Class = "NSTabViewItem"; label = "Info"; ObjectID = "ALg-ID-Sgm"; */
+"ALg-ID-Sgm.label" = "Info";
+
+/* Class = "NSTextFieldCell"; title = "Sort by:"; ObjectID = "ASv-pz-fO0"; */
+"ASv-pz-fO0.title" = "Sort by:";
 
 /* Class = "NSMenu"; title = "Main Menu"; ObjectID = "AYu-sK-qS6"; */
 "AYu-sK-qS6.title" = "Main Menu";
 
+/* Class = "NSButtonCell"; title = "Require password"; ObjectID = "AyP-n2-ylW"; */
+"AyP-n2-ylW.title" = "Require password";
+
 /* Class = "NSMenuItem"; title = "Preferences…"; ObjectID = "BOF-NM-1cW"; */
 "BOF-NM-1cW.title" = "Preferences…";
 
-/* Class = "NSMenuItem"; title = "\tLeft to Right"; ObjectID = "BgM-ve-c93"; */
-"BgM-ve-c93.title" = "\tLeft to Right";
-
-/* Class = "NSMenuItem"; title = "Save As…"; ObjectID = "Bw7-FT-i3A"; */
-"Bw7-FT-i3A.title" = "Save As…";
+/* Class = "NSMenuItem"; title = "None"; ObjectID = "C0A-u7-x7F"; */
+"C0A-u7-x7F.title" = "None";
 
 /* Class = "NSButtonCell"; title = "Make visible and open hidden items on double click"; ObjectID = "CEl-ff-pSA"; */
 "CEl-ff-pSA.title" = "Make visible and open hidden items on double click";
+
+/* Class = "NSTextFieldCell"; title = "Text Size:"; ObjectID = "CU5-BE-cf1"; */
+"CU5-BE-cf1.title" = "Text Size:";
+
+/* Class = "NSMenuItem"; title = "Reveal This Item"; ObjectID = "CtQ-kZ-LmD"; */
+"CtQ-kZ-LmD.title" = "Reveal This Item";
 
 /* Class = "NSTextFieldCell"; title = "User Name"; ObjectID = "D2v-yT-3ya"; */
 "D2v-yT-3ya.title" = "User Name";
@@ -113,8 +101,8 @@
 /* Class = "NSMenuItem"; title = "Close"; ObjectID = "DVo-aG-piG"; */
 "DVo-aG-piG.title" = "Close";
 
-/* Class = "NSMenuItem"; title = "Spelling and Grammar"; ObjectID = "Dv1-io-Yv7"; */
-"Dv1-io-Yv7.title" = "Spelling and Grammar";
+/* Class = "NSMenuItem"; title = "Add Items…"; ObjectID = "Dux-Yq-Lvb"; */
+"Dux-Yq-Lvb.title" = "Add Items…";
 
 /* Class = "NSViewController"; title = "Table"; ObjectID = "EM4-Wk-Q0U"; */
 "EM4-Wk-Q0U.title" = "Table";
@@ -125,14 +113,14 @@
 /* Class = "NSMenuItem"; title = "Hide Folders Help"; ObjectID = "FKE-Sm-Kum"; */
 "FKE-Sm-Kum.title" = "Hide Folders Help";
 
-/* Class = "NSMenuItem"; title = "Text"; ObjectID = "Fal-I4-PZk"; */
-"Fal-I4-PZk.title" = "Text";
+/* Class = "NSMenuItem"; title = "Altomac Store"; ObjectID = "FW6-rU-v3K"; */
+"FW6-rU-v3K.title" = "Altomac Store";
 
 /* Class = "NSTabViewItem"; label = "General"; ObjectID = "FdJ-5f-cGE"; */
 "FdJ-5f-cGE.label" = "General";
 
-/* Class = "NSMenu"; title = "Substitutions"; ObjectID = "FeM-D8-WVr"; */
-"FeM-D8-WVr.title" = "Substitutions";
+/* Class = "NSMenuItem"; title = "Show Info"; ObjectID = "FjN-7x-ah9"; */
+"FjN-7x-ah9.title" = "Show Info";
 
 /* Class = "NSToolbarItem"; label = "Show"; ObjectID = "GAh-LG-ceB"; */
 "GAh-LG-ceB.label" = "Show";
@@ -140,65 +128,50 @@
 /* Class = "NSToolbarItem"; paletteLabel = "Show"; ObjectID = "GAh-LG-ceB"; */
 "GAh-LG-ceB.paletteLabel" = "Show";
 
-/* Class = "NSMenuItem"; title = "Bold"; ObjectID = "GB9-OM-e27"; */
-"GB9-OM-e27.title" = "Bold";
-
-/* Class = "NSMenu"; title = "Format"; ObjectID = "GEO-Iw-cKr"; */
-"GEO-Iw-cKr.title" = "Format";
-
-/* Class = "NSMenuItem"; title = "Use Default"; ObjectID = "GUa-eO-cwY"; */
-"GUa-eO-cwY.title" = "Use Default";
-
-/* Class = "NSMenuItem"; title = "Font"; ObjectID = "Gi5-1S-RQB"; */
-"Gi5-1S-RQB.title" = "Font";
-
-/* Class = "NSMenuItem"; title = "Writing Direction"; ObjectID = "H1b-Si-o9J"; */
-"H1b-Si-o9J.title" = "Writing Direction";
+/* Class = "NSMenuItem"; title = "Check for Updates"; ObjectID = "GMN-lo-w3K"; */
+"GMN-lo-w3K.title" = "Check for Updates";
 
 /* Class = "NSMenuItem"; title = "View"; ObjectID = "H8h-7b-M4v"; */
 "H8h-7b-M4v.title" = "View";
 
-/* Class = "NSMenuItem"; title = "Text Replacement"; ObjectID = "HFQ-gK-NFA"; */
-"HFQ-gK-NFA.title" = "Text Replacement";
+/* Class = "CocoaBindingsConnection"; ibShadowedMultipleValuesPlaceholder = "Some Invisible"; ObjectID = "HUH-7x-2d7"; */
+"HUH-7x-2d7.ibShadowedMultipleValuesPlaceholder" = "Some Invisible";
 
-/* Class = "NSMenuItem"; title = "Show Spelling and Grammar"; ObjectID = "HFo-cy-zxI"; */
-"HFo-cy-zxI.title" = "Show Spelling and Grammar";
+/* Class = "CocoaBindingsConnection"; ibShadowedNoSelectionPlaceholder = " "; ObjectID = "HUH-7x-2d7"; */
+"HUH-7x-2d7.ibShadowedNoSelectionPlaceholder" = " ";
 
 /* Class = "NSMenu"; title = "View"; ObjectID = "HyV-fh-RgO"; */
 "HyV-fh-RgO.title" = "View";
 
-/* Class = "NSMenuItem"; title = "Subscript"; ObjectID = "I0S-gh-46l"; */
-"I0S-gh-46l.title" = "Subscript";
+/* Class = "NSWindow"; title = "Hide Folders"; ObjectID = "IQv-IB-iLA"; */
+"IQv-IB-iLA.title" = "Hide Folders";
 
-/* Class = "NSMenuItem"; title = "Open…"; ObjectID = "IAo-SY-fd9"; */
-"IAo-SY-fd9.title" = "Open…";
-
-/* Class = "NSWindow"; title = "Window"; ObjectID = "IQv-IB-iLA"; */
-"IQv-IB-iLA.title" = "Window";
-
-/* Class = "NSButtonCell"; title = "Buy Secret Folder…"; ObjectID = "IpK-CG-LnR"; */
-"IpK-CG-LnR.title" = "Buy Secret Folder…";
+/* Class = "NSButtonCell"; title = "Buy Hide Folders Pro…"; ObjectID = "IpK-CG-LnR"; */
+"IpK-CG-LnR.title" = "Buy Hide Folders Pro…";
 
 /* Class = "NSViewController"; title = "Collection"; ObjectID = "Iv1-Ti-71W"; */
 "Iv1-Ti-71W.title" = "Collection";
 
-/* Class = "NSMenuItem"; title = "Justify"; ObjectID = "J5U-5w-g23"; */
-"J5U-5w-g23.title" = "Justify";
-
 /* Class = "NSTableColumn"; headerCell.title = "Status"; ObjectID = "J7f-sJ-9ak"; */
 "J7f-sJ-9ak.headerCell.title" = "Status";
 
-/* Class = "NSMenuItem"; title = "Use None"; ObjectID = "J7y-lM-qPV"; */
-"J7y-lM-qPV.title" = "Use None";
+/* Class = "NSMenuItem"; title = "Registration…"; ObjectID = "J8J-eC-GVL"; */
+"J8J-eC-GVL.title" = "Registration…";
+
+/* Class = "NSTabViewController"; title = "View Options"; ObjectID = "JNc-AS-7MU"; */
+"JNc-AS-7MU.title" = "View Options";
+
+/* Class = "NSMenuItem"; title = "As Icons"; ObjectID = "JZG-ZT-euQ"; */
+"JZG-ZT-euQ.title" = "As Icons";
 
 /* Class = "NSButtonCell"; title = "OK"; ObjectID = "Jvv-ly-frE"; */
 "Jvv-ly-frE.title" = "OK";
 
-/* Class = "NSMenuItem"; title = "Revert to Saved"; ObjectID = "KaW-ft-85H"; */
-"KaW-ft-85H.title" = "Revert to Saved";
-
 /* Class = "NSTabViewController"; title = "Preferences"; ObjectID = "KbU-Y1-oO6"; */
 "KbU-Y1-oO6.title" = "Preferences";
+
+/* Class = "NSMenuItem"; title = "Show Info"; ObjectID = "Kcd-hr-zXx"; */
+"Kcd-hr-zXx.title" = "Show Info";
 
 /* Class = "NSMenuItem"; title = "Show All"; ObjectID = "Kd2-mp-pUS"; */
 "Kd2-mp-pUS.title" = "Show All";
@@ -209,50 +182,50 @@
 /* Class = "NSMenuItem"; title = "Bring All to Front"; ObjectID = "LE2-aR-0XJ"; */
 "LE2-aR-0XJ.title" = "Bring All to Front";
 
-/* Class = "NSMenuItem"; title = "Paste Ruler"; ObjectID = "LVM-kO-fVI"; */
-"LVM-kO-fVI.title" = "Paste Ruler";
-
-/* Class = "NSMenuItem"; title = "\tLeft to Right"; ObjectID = "Lbh-J2-qVU"; */
-"Lbh-J2-qVU.title" = "\tLeft to Right";
-
-/* Class = "NSButton"; ibShadowedToolTip = "Check now for new versions of Secret Folder"; ObjectID = "M8W-UG-7Vo"; */
-"M8W-UG-7Vo.ibShadowedToolTip" = "Check now for new versions of Secret Folder";
+/* Class = "NSButton"; ibShadowedToolTip = "Check now for new version of Hide Folders"; ObjectID = "M8W-UG-7Vo"; */
+"M8W-UG-7Vo.ibShadowedToolTip" = "Check now for new version of Hide Folders";
 
 /* Class = "NSTextFieldCell"; title = "Label"; ObjectID = "MdR-up-ck4"; */
 "MdR-up-ck4.title" = "Label";
 
-/* Class = "NSMenuItem"; title = "Copy Ruler"; ObjectID = "MkV-Pr-PK5"; */
-"MkV-Pr-PK5.title" = "Copy Ruler";
-
 /* Class = "NSMenuItem"; title = "Services"; ObjectID = "NMo-om-nkz"; */
 "NMo-om-nkz.title" = "Services";
 
-/* Class = "NSMenuItem"; title = "\tDefault"; ObjectID = "Nop-cj-93Q"; */
-"Nop-cj-93Q.title" = "\tDefault";
+/* Class = "NSMenuItem"; title = "15"; ObjectID = "OPE-ti-8ea"; */
+"OPE-ti-8ea.title" = "15";
 
 /* Class = "NSMenuItem"; title = "Minimize"; ObjectID = "OY7-WF-poV"; */
 "OY7-WF-poV.title" = "Minimize";
 
-/* Class = "NSMenuItem"; title = "Baseline"; ObjectID = "OaQ-X3-Vso"; */
-"OaQ-X3-Vso.title" = "Baseline";
+/* Class = "NSMenuItem"; title = "Reveal Selected Item"; ObjectID = "Oji-kN-eJ6"; */
+"Oji-kN-eJ6.title" = "Reveal Selected Item";
 
 /* Class = "NSMenuItem"; title = "Hide Hide Folders"; ObjectID = "Olw-nP-bQN"; */
 "Olw-nP-bQN.title" = "Hide Hide Folders";
 
-/* Class = "NSMenuItem"; title = "Find Previous"; ObjectID = "OwM-mh-QMV"; */
-"OwM-mh-QMV.title" = "Find Previous";
+/* Class = "NSMenuItem"; title = "16"; ObjectID = "P28-ni-EqY"; */
+"P28-ni-EqY.title" = "16";
 
-/* Class = "NSMenuItem"; title = "Stop Speaking"; ObjectID = "Oyz-dy-DGm"; */
-"Oyz-dy-DGm.title" = "Stop Speaking";
+/* Class = "NSMenuItem"; title = "12"; ObjectID = "PWH-RG-nuI"; */
+"PWH-RG-nuI.title" = "12";
+
+/* Class = "NSTabViewItem"; label = "Image"; ObjectID = "PXe-6b-Qzq"; */
+"PXe-6b-Qzq.label" = "Image";
+
+/* Class = "NSMenuItem"; title = "Name"; ObjectID = "PZK-H9-sBW"; */
+"PZK-H9-sBW.title" = "Name";
 
 /* Class = "NSViewController"; title = "Updates"; ObjectID = "Pcc-UZ-bAm"; */
 "Pcc-UZ-bAm.title" = "Updates";
 
-/* Class = "NSMenuItem"; title = "Bigger"; ObjectID = "Ptp-SP-VEL"; */
-"Ptp-SP-VEL.title" = "Bigger";
+/* Class = "NSButtonCell"; title = "Color"; ObjectID = "PeN-b9-bfI"; */
+"PeN-b9-bfI.title" = "Color";
 
-/* Class = "NSMenuItem"; title = "Show Fonts"; ObjectID = "Q5e-8K-NDq"; */
-"Q5e-8K-NDq.title" = "Show Fonts";
+/* Class = "NSMenuItem"; title = "Remove Selected Item"; ObjectID = "Q0h-TS-q7S"; */
+"Q0h-TS-q7S.title" = "Remove Selected Item";
+
+/* Class = "NSMenuItem"; title = "12"; ObjectID = "QKc-rm-Tze"; */
+"QKc-rm-Tze.title" = "12";
 
 /* Class = "NSToolbarItem"; label = "Action"; ObjectID = "QQC-MT-CTt"; */
 "QQC-MT-CTt.label" = "Action";
@@ -260,140 +233,131 @@
 /* Class = "NSToolbarItem"; paletteLabel = "Action"; ObjectID = "QQC-MT-CTt"; */
 "QQC-MT-CTt.paletteLabel" = "Action";
 
+/* Class = "NSTextFieldCell"; title = "Grid Spacing:"; ObjectID = "QiV-lj-nOC"; */
+"QiV-lj-nOC.title" = "Grid Spacing:";
+
 /* Class = "NSMenuItem"; title = "Zoom"; ObjectID = "R4o-n2-Eq4"; */
 "R4o-n2-Eq4.title" = "Zoom";
 
-/* Class = "NSMenuItem"; title = "\tRight to Left"; ObjectID = "RB4-Sm-HuC"; */
-"RB4-Sm-HuC.title" = "\tRight to Left";
+/* Class = "NSToolbarItem"; label = "View Options"; ObjectID = "Rhm-By-7E6"; */
+"Rhm-By-7E6.label" = "View Options";
 
-/* Class = "NSMenuItem"; title = "Superscript"; ObjectID = "Rqc-34-cIF"; */
-"Rqc-34-cIF.title" = "Superscript";
+/* Class = "NSToolbarItem"; paletteLabel = "View Options"; ObjectID = "Rhm-By-7E6"; */
+"Rhm-By-7E6.paletteLabel" = "View Options";
 
 /* Class = "NSMenuItem"; title = "Select All"; ObjectID = "Ruw-6m-B2m"; */
 "Ruw-6m-B2m.title" = "Select All";
 
-/* Class = "NSMenuItem"; title = "Jump to Selection"; ObjectID = "S0p-oC-mLd"; */
-"S0p-oC-mLd.title" = "Jump to Selection";
+/* Class = "NSMenuItem"; title = "Clean Up"; ObjectID = "S5j-il-FML"; */
+"S5j-il-FML.title" = "Clean Up";
 
-/* Class = "NSMenuItem"; title = "Item 3"; ObjectID = "SDQ-Eg-BWP"; */
-"SDQ-Eg-BWP.title" = "Item 3";
+/* Class = "NSTextFieldCell"; title = "Drag Here the Files or Folders You Want to Hide"; ObjectID = "SAq-Ux-HAv"; */
+"SAq-Ux-HAv.title" = "Drag Here the Files or Folders You Want to Hide";
 
 /* Class = "NSTabViewItem"; label = "Registration"; ObjectID = "SSO-F4-t0f"; */
 "SSO-F4-t0f.label" = "Registration";
 
-/* Class = "NSTextFieldCell"; title = "Table View Cell"; ObjectID = "Sn3-LQ-RYl"; */
-"Sn3-LQ-RYl.title" = "Table View Cell";
+/* Class = "NSButtonCell"; title = "Alternate color rows"; ObjectID = "Sz6-in-ha7"; */
+"Sz6-in-ha7.title" = "Alternate color rows";
+
+/* Class = "NSMenuItem"; title = "Show Selected Item"; ObjectID = "TKD-Li-6ZZ"; */
+"TKD-Li-6ZZ.title" = "Show Selected Item";
 
 /* Class = "NSMenu"; title = "Window"; ObjectID = "Td7-aD-5lo"; */
 "Td7-aD-5lo.title" = "Window";
 
-/* Class = "NSButton"; ibShadowedToolTip = "Visit the Apimac store"; ObjectID = "Tm2-uT-3rw"; */
-"Tm2-uT-3rw.ibShadowedToolTip" = "Visit the Apimac store";
+/* Class = "NSButton"; ibShadowedToolTip = "Visit the Altomac store"; ObjectID = "Tm2-uT-3rw"; */
+"Tm2-uT-3rw.ibShadowedToolTip" = "Visit the Altomac store";
+
+/* Class = "NSMenuItem"; title = "16"; ObjectID = "TtS-aH-DjR"; */
+"TtS-aH-DjR.title" = "16";
 
 /* Class = "NSTextFieldCell"; title = "Enter your name:"; ObjectID = "U2W-Lu-0rA"; */
 "U2W-Lu-0rA.title" = "Enter your name:";
 
-/* Class = "NSMenuItem"; title = "Capitalize"; ObjectID = "UEZ-Bs-lqG"; */
-"UEZ-Bs-lqG.title" = "Capitalize";
+/* Class = "NSTextFieldCell"; title = "HIDE FOLDERS PRO"; ObjectID = "U4W-w1-LTd"; */
+"U4W-w1-LTd.title" = "HIDE FOLDERS PRO";
 
-/* Class = "NSMenuItem"; title = "Center"; ObjectID = "VIY-Ag-zcb"; */
-"VIY-Ag-zcb.title" = "Center";
+/* Class = "NSMenuItem"; title = "Open Selected Item"; ObjectID = "U4v-z8-gv0"; */
+"U4v-z8-gv0.title" = "Open Selected Item";
 
 /* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "Vdr-fp-XzO"; */
 "Vdr-fp-XzO.title" = "Hide Others";
 
-/* Class = "NSMenuItem"; title = "Italic"; ObjectID = "Vjx-xi-njq"; */
-"Vjx-xi-njq.title" = "Italic";
-
 /* Class = "NSMenu"; title = "Edit"; ObjectID = "W48-6f-4Dl"; */
 "W48-6f-4Dl.title" = "Edit";
 
-/* Class = "NSMenu"; title = "Action"; ObjectID = "WDp-wq-tPv"; */
-"WDp-wq-tPv.title" = "Action";
+/* Class = "NSTextFieldCell"; title = "Icon Size:"; ObjectID = "WET-RR-rmq"; */
+"WET-RR-rmq.title" = "Icon Size:";
 
-/* Class = "NSMenuItem"; title = "Underline"; ObjectID = "WRG-CD-K1S"; */
-"WRG-CD-K1S.title" = "Underline";
+/* Class = "NSMenuItem"; title = "Remove This Item"; ObjectID = "WKW-Su-2Tx"; */
+"WKW-Su-2Tx.title" = "Remove This Item";
 
-/* Class = "NSMenuItem"; title = "New"; ObjectID = "Was-JA-tGl"; */
-"Was-JA-tGl.title" = "New";
+/* Class = "NSButtonCell"; title = "   Buy Now   "; ObjectID = "WLc-W1-XIu"; */
+"WLc-W1-XIu.title" = "   Buy Now   ";
 
-/* Class = "NSMenuItem"; title = "Paste and Match Style"; ObjectID = "WeT-3V-zwk"; */
-"WeT-3V-zwk.title" = "Paste and Match Style";
+/* Class = "NSMenuItem"; title = "13"; ObjectID = "WR6-f6-rPF"; */
+"WR6-f6-rPF.title" = "13";
+
+/* Class = "NSTextFieldCell"; title = "Upgrade to Hide Folders Pro"; ObjectID = "Wnb-9I-Ad8"; */
+"Wnb-9I-Ad8.title" = "Upgrade to Hide Folders Pro";
 
 /* Class = "NSButtonCell"; title = "Require Password"; ObjectID = "Wyl-2a-YYr"; */
 "Wyl-2a-YYr.title" = "Require Password";
 
+/* Class = "NSMenuItem"; title = "Status"; ObjectID = "XRu-tO-itV"; */
+"XRu-tO-itV.title" = "Status";
+
+/* Class = "NSMenuItem"; title = "Reveal Selected Items"; ObjectID = "XUD-KD-h83"; */
+"XUD-KD-h83.title" = "Reveal Selected Items";
+
+/* Class = "NSViewController"; title = "List View Options"; ObjectID = "XiM-1e-Iox"; */
+"XiM-1e-Iox.title" = "List View Options";
+
 /* Class = "NSButtonCell"; title = "Make visible all the items at launch"; ObjectID = "Xnv-yP-Gja"; */
 "Xnv-yP-Gja.title" = "Make visible all the items at launch";
 
-/* Class = "NSMenuItem"; title = "Find…"; ObjectID = "Xz5-n4-O0W"; */
-"Xz5-n4-O0W.title" = "Find…";
+/* Class = "NSMenuItem"; title = "Hide Selected Items"; ObjectID = "XrM-1v-knF"; */
+"XrM-1v-knF.title" = "Hide Selected Items";
 
-/* Class = "NSMenuItem"; title = "Find and Replace…"; ObjectID = "YEy-JH-Tfz"; */
-"YEy-JH-Tfz.title" = "Find and Replace…";
-
-/* Class = "NSMenuItem"; title = "\tDefault"; ObjectID = "YGs-j5-SAR"; */
-"YGs-j5-SAR.title" = "\tDefault";
-
-/* Class = "NSMenuItem"; title = "Start Speaking"; ObjectID = "Ynk-f8-cLZ"; */
-"Ynk-f8-cLZ.title" = "Start Speaking";
-
-/* Class = "NSMenuItem"; title = "Align Left"; ObjectID = "ZM1-6Q-yy1"; */
-"ZM1-6Q-yy1.title" = "Align Left";
+/* Class = "NSMenuItem"; title = "Show View Options"; ObjectID = "Y6W-uI-HOR"; */
+"Y6W-uI-HOR.title" = "Show View Options";
 
 /* Class = "NSButtonCell"; title = "Hide"; ObjectID = "ZMc-vr-gH6"; */
 "ZMc-vr-gH6.title" = "Hide";
 
-/* Class = "NSMenuItem"; title = "Paragraph"; ObjectID = "ZvO-Gk-QUH"; */
-"ZvO-Gk-QUH.title" = "Paragraph";
+/* Class = "NSButtonCell"; title = "Enter Registration Code…"; ObjectID = "Zxg-jG-Fmm"; */
+"Zxg-jG-Fmm.title" = "Enter Registration Code…";
 
-/* Class = "NSMenuItem"; title = "Print…"; ObjectID = "aTl-1u-JFS"; */
-"aTl-1u-JFS.title" = "Print…";
+/* Class = "NSMenuItem"; title = "Show Selected items"; ObjectID = "a5f-C8-BWz"; */
+"a5f-C8-BWz.title" = "Show Selected items";
 
 /* Class = "NSMenuItem"; title = "Window"; ObjectID = "aUF-d1-5bR"; */
 "aUF-d1-5bR.title" = "Window";
 
-/* Class = "NSMenu"; title = "Font"; ObjectID = "aXa-aM-Jaq"; */
-"aXa-aM-Jaq.title" = "Font";
+/* Class = "NSButtonCell"; title = "Require password"; ObjectID = "adp-KV-0d1"; */
+"adp-KV-0d1.title" = "Require password";
 
-/* Class = "NSMenuItem"; title = "Use Default"; ObjectID = "agt-UL-0e3"; */
-"agt-UL-0e3.title" = "Use Default";
+/* Class = "NSMenuItem"; title = "10"; ObjectID = "agB-tz-jhX"; */
+"agB-tz-jhX.title" = "10";
+
+/* Class = "NSMenuItem"; title = "Hide Selected Item"; ObjectID = "bMV-g2-BeA"; */
+"bMV-g2-BeA.title" = "Hide Selected Item";
 
 /* Class = "NSTextFieldCell"; title = "App Name"; ObjectID = "bTZ-p7-9gt"; */
 "bTZ-p7-9gt.title" = "App Name";
 
-/* Class = "NSMenuItem"; title = "Show Colors"; ObjectID = "bgn-CT-cEk"; */
-"bgn-CT-cEk.title" = "Show Colors";
-
 /* Class = "NSMenu"; title = "File"; ObjectID = "bib-Uj-vzu"; */
 "bib-Uj-vzu.title" = "File";
-
-/* Class = "NSMenuItem"; title = "Use Selection for Find"; ObjectID = "buJ-ug-pKt"; */
-"buJ-ug-pKt.title" = "Use Selection for Find";
 
 /* Class = "NSTextFieldCell"; title = "Visible"; ObjectID = "bwF-BC-FXR"; */
 "bwF-BC-FXR.title" = "Visible";
 
-/* Class = "NSMenu"; title = "Transformations"; ObjectID = "c8a-y6-VQd"; */
-"c8a-y6-VQd.title" = "Transformations";
-
-/* Class = "NSMenuItem"; title = "Use None"; ObjectID = "cDB-IK-hbR"; */
-"cDB-IK-hbR.title" = "Use None";
-
 /* Class = "NSTextField"; ibShadowedToolTip = "enter your name"; ObjectID = "ca1-DH-eJf"; */
 "ca1-DH-eJf.ibShadowedToolTip" = "enter your name";
 
-/* Class = "NSMenuItem"; title = "Selection"; ObjectID = "cqv-fj-IhA"; */
-"cqv-fj-IhA.title" = "Selection";
-
-/* Class = "NSMenuItem"; title = "Smart Links"; ObjectID = "cwL-P1-jid"; */
-"cwL-P1-jid.title" = "Smart Links";
-
-/* Class = "NSMenuItem"; title = "Make Lower Case"; ObjectID = "d9M-CD-aMd"; */
-"d9M-CD-aMd.title" = "Make Lower Case";
-
-/* Class = "NSMenu"; title = "Text"; ObjectID = "d9c-me-L2H"; */
-"d9c-me-L2H.title" = "Text";
+/* Class = "NSMenuItem"; title = "Name"; ObjectID = "ceK-Jj-5fi"; */
+"ceK-Jj-5fi.title" = "Name";
 
 /* Class = "NSButtonCell"; title = "Make invisible all the items on quit"; ObjectID = "dCn-d0-1Vp"; */
 "dCn-d0-1Vp.title" = "Make invisible all the items on quit";
@@ -407,59 +371,92 @@
 /* Class = "NSMenuItem"; title = "Undo"; ObjectID = "dRJ-4n-Yzg"; */
 "dRJ-4n-Yzg.title" = "Undo";
 
+/* Class = "NSMenuItem"; title = "Altomac Site"; ObjectID = "da3-U5-5ed"; */
+"da3-U5-5ed.title" = "Altomac Site";
+
 /* Class = "NSButton"; ibShadowedToolTip = "Reveal in Finder"; ObjectID = "eBH-W1-8xl"; */
 "eBH-W1-8xl.ibShadowedToolTip" = "Reveal in Finder";
 
-/* Class = "NSMenuItem"; title = "Item 3"; ObjectID = "ew8-S6-NKX"; */
-"ew8-S6-NKX.title" = "Item 3";
+/* Class = "NSTabViewItem"; label = "empty"; ObjectID = "egZ-NG-cXS"; */
+"egZ-NG-cXS.label" = "empty";
 
 /* Class = "NSButtonCell"; title = "Cancel"; ObjectID = "fKi-7z-Wem"; */
 "fKi-7z-Wem.title" = "Cancel";
 
+/* Class = "NSTextFieldCell"; title = "Sort by:"; ObjectID = "fOE-RJ-olj"; */
+"fOE-RJ-olj.title" = "Sort by:";
+
+/* Class = "NSMenuItem"; title = "Buy Hide Folders Pro…"; ObjectID = "fOq-RY-Ib4"; */
+"fOq-RY-Ib4.title" = "Buy Hide Folders Pro…";
+
+/* Class = "NSTextFieldCell"; title = "Text Size:"; ObjectID = "fQu-Uj-zmU"; */
+"fQu-Uj-zmU.title" = "Text Size:";
+
 /* Class = "NSButton"; ibShadowedToolTip = "Remove from list"; ObjectID = "gBz-bQ-yLG"; */
 "gBz-bQ-yLG.ibShadowedToolTip" = "Remove from list";
+
+/* Class = "NSButtonCell"; title = "Image"; ObjectID = "gFg-PR-qKd"; */
+"gFg-PR-qKd.title" = "Image";
+
+/* Class = "NSMenuItem"; title = "10"; ObjectID = "gGJ-qI-sZL"; */
+"gGJ-qI-sZL.title" = "10";
+
+/* Class = "NSTabViewItem"; label = "Color"; ObjectID = "gHM-ah-AEm"; */
+"gHM-ah-AEm.label" = "Color";
 
 /* Class = "NSMenuItem"; title = "Paste"; ObjectID = "gVA-U4-sdL"; */
 "gVA-U4-sdL.title" = "Paste";
 
-/* Class = "NSMenuItem"; title = "Smart Quotes"; ObjectID = "hQb-2v-fYv"; */
-"hQb-2v-fYv.title" = "Smart Quotes";
+/* Class = "NSMenuItem"; title = "Align to Grid"; ObjectID = "gXf-40-SfQ"; */
+"gXf-40-SfQ.title" = "Align to Grid";
+
+/* Class = "NSMenuItem"; title = "Show View Options"; ObjectID = "h9L-FC-kvi"; */
+"h9L-FC-kvi.title" = "Show View Options";
+
+/* Class = "NSButtonCell"; title = "White"; ObjectID = "hCR-M9-0qI"; */
+"hCR-M9-0qI.title" = "White";
+
+/* Class = "NSTextFieldCell"; title = "Table View Cell"; ObjectID = "hWM-Rw-Mbd"; */
+"hWM-Rw-Mbd.title" = "Table View Cell";
 
 /* Class = "NSButtonCell"; title = "Show"; ObjectID = "hiW-4d-Ai3"; */
 "hiW-4d-Ai3.title" = "Show";
 
-/* Class = "NSTableColumn"; headerCell.title = "Item"; ObjectID = "hqj-Uw-ubr"; */
-"hqj-Uw-ubr.headerCell.title" = "Item";
-
-/* Class = "NSMenuItem"; title = "Check Document Now"; ObjectID = "hz2-CU-CR7"; */
-"hz2-CU-CR7.title" = "Check Document Now";
-
 /* Class = "NSMenu"; title = "Services"; ObjectID = "hz9-B4-Xy5"; */
 "hz9-B4-Xy5.title" = "Services";
 
-/* Class = "NSMenuItem"; title = "Smaller"; ObjectID = "i1d-Er-qST"; */
-"i1d-Er-qST.title" = "Smaller";
+/* Class = "NSMenuItem"; title = "Hide This Item"; ObjectID = "i9E-JW-h3U"; */
+"i9E-JW-h3U.title" = "Hide This Item";
 
-/* Class = "NSMenu"; title = "Baseline"; ObjectID = "ijk-EB-dga"; */
-"ijk-EB-dga.title" = "Baseline";
-
-/* Class = "NSMenuItem"; title = "Kern"; ObjectID = "jBQ-r6-VK2"; */
-"jBQ-r6-VK2.title" = "Kern";
-
-/* Class = "NSMenuItem"; title = "\tRight to Left"; ObjectID = "jFq-tB-4Kx"; */
-"jFq-tB-4Kx.title" = "\tRight to Left";
+/* Class = "NSTextFieldCell"; title = "Label"; ObjectID = "iYM-hy-PEN"; */
+"iYM-hy-PEN.title" = "Label";
 
 /* Class = "NSTextFieldCell"; title = "Please enter the password:"; ObjectID = "jiO-GI-LEw"; */
 "jiO-GI-LEw.title" = "Please enter the password:";
 
-/* Class = "NSMenuItem"; title = "Format"; ObjectID = "jxT-CU-nIS"; */
-"jxT-CU-nIS.title" = "Format";
-
-/* Class = "NSMenuItem"; title = "Show Sidebar"; ObjectID = "kIP-vf-haE"; */
-"kIP-vf-haE.title" = "Show Sidebar";
+/* Class = "NSMenuItem"; title = "14"; ObjectID = "jtO-QO-8pE"; */
+"jtO-QO-8pE.title" = "14";
 
 /* Class = "NSTabViewItem"; label = "Updates"; ObjectID = "kjj-dc-uH1"; */
 "kjj-dc-uH1.label" = "Updates";
+
+/* Class = "NSTextFieldCell"; title = "Enable Password Protection"; ObjectID = "kvA-AY-94R"; */
+"kvA-AY-94R.title" = "Enable Password Protection";
+
+/* Class = "NSMenuItem"; title = "Open Selected Items"; ObjectID = "lS7-Uz-xfU"; */
+"lS7-Uz-xfU.title" = "Open Selected Items";
+
+/* Class = "NSTextFieldCell"; title = "Drag an image here"; ObjectID = "lYp-Jn-rPJ"; */
+"lYp-Jn-rPJ.title" = "Drag an image here";
+
+/* Class = "NSMenuItem"; title = "Show This Item"; ObjectID = "leC-4T-TRM"; */
+"leC-4T-TRM.title" = "Show This Item";
+
+/* Class = "NSMenuItem"; title = "License Agreement"; ObjectID = "lhN-Cu-gCe"; */
+"lhN-Cu-gCe.title" = "License Agreement";
+
+/* Class = "NSTextFieldCell"; title = "Drag Here the Files or Folders You Want to Hide"; ObjectID = "ltV-QV-hbK"; */
+"ltV-QV-hbK.title" = "Drag Here the Files or Folders You Want to Hide";
 
 /* Class = "NSTextFieldCell"; title = "Text Cell"; ObjectID = "lyp-Mh-0mh"; */
 "lyp-Mh-0mh.title" = "Text Cell";
@@ -467,26 +464,20 @@
 /* Class = "NSTextField"; ibShadowedToolTip = "enter registration code"; ObjectID = "m2b-Bp-PlH"; */
 "m2b-Bp-PlH.ibShadowedToolTip" = "enter registration code";
 
-/* Class = "NSMenuItem"; title = "Check Grammar With Spelling"; ObjectID = "mK6-2p-4JG"; */
-"mK6-2p-4JG.title" = "Check Grammar With Spelling";
+/* Class = "NSTextFieldCell"; title = "Label"; ObjectID = "nCL-k0-Hgg"; */
+"nCL-k0-Hgg.title" = "Label";
 
-/* Class = "NSMenuItem"; title = "Ligatures"; ObjectID = "o6e-r0-MWq"; */
-"o6e-r0-MWq.title" = "Ligatures";
+/* Class = "NSBox"; title = "Background:"; ObjectID = "nCs-tY-wzU"; */
+"nCs-tY-wzU.title" = "Background:";
 
-/* Class = "NSMenu"; title = "Open Recent"; ObjectID = "oas-Oc-fiZ"; */
-"oas-Oc-fiZ.title" = "Open Recent";
+/* Class = "NSMenuItem"; title = "Status"; ObjectID = "oWp-jM-4cr"; */
+"oWp-jM-4cr.title" = "Status";
 
-/* Class = "NSMenuItem"; title = "Loosen"; ObjectID = "ogc-rX-tC1"; */
-"ogc-rX-tC1.title" = "Loosen";
+/* Class = "NSViewController"; title = "License Agreement"; ObjectID = "obx-kA-XR7"; */
+"obx-kA-XR7.title" = "License Agreement";
 
 /* Class = "NSMenuItem"; title = "Delete"; ObjectID = "pa3-QI-u2k"; */
 "pa3-QI-u2k.title" = "Delete";
-
-/* Class = "NSMenuItem"; title = "Save…"; ObjectID = "pxx-59-PXV"; */
-"pxx-59-PXV.title" = "Save…";
-
-/* Class = "NSMenuItem"; title = "Find Next"; ObjectID = "q09-fT-Sye"; */
-"q09-fT-Sye.title" = "Find Next";
 
 /* Class = "NSToolbarItem"; label = "View"; ObjectID = "q9K-Vk-A7J"; */
 "q9K-Vk-A7J.label" = "View";
@@ -494,29 +485,35 @@
 /* Class = "NSToolbarItem"; paletteLabel = "View"; ObjectID = "q9K-Vk-A7J"; */
 "q9K-Vk-A7J.paletteLabel" = "View";
 
-/* Class = "NSMenuItem"; title = "Page Setup…"; ObjectID = "qIS-W8-SiK"; */
-"qIS-W8-SiK.title" = "Page Setup…";
+/* Class = "NSTableColumn"; headerCell.title = "Item"; ObjectID = "qI8-NG-2Ud"; */
+"qI8-NG-2Ud.headerCell.title" = "Item";
 
-/* Class = "NSMenuItem"; title = "Check Spelling While Typing"; ObjectID = "rbD-Rh-wIN"; */
-"rbD-Rh-wIN.title" = "Check Spelling While Typing";
-
-/* Class = "NSMenuItem"; title = "Smart Dashes"; ObjectID = "rgM-f4-ycn"; */
-"rgM-f4-ycn.title" = "Smart Dashes";
+/* Class = "NSTextFieldCell"; title = "Unlock Pro Features"; ObjectID = "rem-tY-MWN"; */
+"rem-tY-MWN.title" = "Unlock Pro Features";
 
 /* Class = "NSTextFieldCell"; title = "Update status:"; ObjectID = "rqN-yk-Ujp"; */
 "rqN-yk-Ujp.title" = "Update status:";
 
-/* Class = "NSMenuItem"; title = "Show Toolbar"; ObjectID = "snW-S8-Cw5"; */
-"snW-S8-Cw5.title" = "Show Toolbar";
+/* Class = "NSMenuItem"; title = "14"; ObjectID = "s45-no-a8g"; */
+"s45-no-a8g.title" = "14";
 
-/* Class = "NSMenuItem"; title = "Data Detectors"; ObjectID = "tRr-pd-1PS"; */
-"tRr-pd-1PS.title" = "Data Detectors";
+/* Class = "NSMenuItem"; title = "Clean Up"; ObjectID = "sGs-ge-cNq"; */
+"sGs-ge-cNq.title" = "Clean Up";
 
-/* Class = "NSMenuItem"; title = "Open Recent"; ObjectID = "tXI-mr-wws"; */
-"tXI-mr-wws.title" = "Open Recent";
+/* Class = "NSMenuItem"; title = "11"; ObjectID = "sXx-Ns-HCr"; */
+"sXx-Ns-HCr.title" = "11";
 
-/* Class = "NSMenu"; title = "Kern"; ObjectID = "tlD-Oa-oAM"; */
-"tlD-Oa-oAM.title" = "Kern";
+/* Class = "NSMenuItem"; title = "11"; ObjectID = "soB-mG-AhH"; */
+"soB-mG-AhH.title" = "11";
+
+/* Class = "NSTextFieldCell"; title = "Text Cell"; ObjectID = "taC-9M-hlT"; */
+"taC-9M-hlT.title" = "Text Cell";
+
+/* Class = "NSTextFieldCell"; title = "Unlimited Number of Files and Folders"; ObjectID = "tzD-ku-Bfe"; */
+"tzD-ku-Bfe.title" = "Unlimited Number of Files and Folders";
+
+/* Class = "NSMenuItem"; title = "Open Selected Items"; ObjectID = "u4R-tC-2Nj"; */
+"u4R-tC-2Nj.title" = "Open Selected Items";
 
 /* Class = "NSMenu"; title = "Hide Folders"; ObjectID = "uQy-DD-JDr"; */
 "uQy-DD-JDr.title" = "Hide Folders";
@@ -524,35 +521,23 @@
 /* Class = "NSMenuItem"; title = "Cut"; ObjectID = "uRl-iY-unG"; */
 "uRl-iY-unG.title" = "Cut";
 
-/* Class = "NSMenuItem"; title = "Paste Style"; ObjectID = "vKC-jM-MkH"; */
-"vKC-jM-MkH.title" = "Paste Style";
+/* Class = "NSButtonCell"; title = "Cancel"; ObjectID = "ud3-A7-eF2"; */
+"ud3-A7-eF2.title" = "Cancel";
 
-/* Class = "NSMenuItem"; title = "Show Ruler"; ObjectID = "vLm-3I-IUL"; */
-"vLm-3I-IUL.title" = "Show Ruler";
+/* Class = "NSMenuItem"; title = "Reveal Selected Items"; ObjectID = "utp-ho-Tx7"; */
+"utp-ho-Tx7.title" = "Reveal Selected Items";
 
-/* Class = "NSMenuItem"; title = "Clear Menu"; ObjectID = "vNY-rz-j42"; */
-"vNY-rz-j42.title" = "Clear Menu";
+/* Class = "NSButtonCell"; title = "Close"; ObjectID = "uvG-wJ-zsQ"; */
+"uvG-wJ-zsQ.title" = "Close";
 
-/* Class = "NSMenuItem"; title = "Make Upper Case"; ObjectID = "vmV-6d-7jI"; */
-"vmV-6d-7jI.title" = "Make Upper Case";
-
-/* Class = "NSMenuItem"; title = "Item 2"; ObjectID = "vtN-2Q-JB7"; */
-"vtN-2Q-JB7.title" = "Item 2";
-
-/* Class = "NSMenu"; title = "Ligatures"; ObjectID = "w0m-vy-SC9"; */
-"w0m-vy-SC9.title" = "Ligatures";
+/* Class = "NSTextFieldCell"; title = "Label"; ObjectID = "vv7-tN-1ff"; */
+"vv7-tN-1ff.title" = "Label";
 
 /* Class = "NSToolbarItem"; label = "Hide"; ObjectID = "w2m-wP-4nd"; */
 "w2m-wP-4nd.label" = "Hide";
 
 /* Class = "NSToolbarItem"; paletteLabel = "Hide"; ObjectID = "w2m-wP-4nd"; */
 "w2m-wP-4nd.paletteLabel" = "Hide";
-
-/* Class = "NSMenuItem"; title = "Align Right"; ObjectID = "wb2-vD-lq4"; */
-"wb2-vD-lq4.title" = "Align Right";
-
-/* Class = "NSMenuItem"; title = "Item 1"; ObjectID = "wid-nT-zgR"; */
-"wid-nT-zgR.title" = "Item 1";
 
 /* Class = "NSButton"; ibShadowedToolTip = "Remove the registration license"; ObjectID = "wmX-cX-1JV"; */
 "wmX-cX-1JV.ibShadowedToolTip" = "Remove the registration license";
@@ -563,17 +548,14 @@
 /* Class = "NSMenuItem"; title = "Copy"; ObjectID = "x3v-GG-iWU"; */
 "x3v-GG-iWU.title" = "Copy";
 
-/* Class = "NSMenuItem"; title = "Use All"; ObjectID = "xQD-1f-W4t"; */
-"xQD-1f-W4t.title" = "Use All";
+/* Class = "NSMenuItem"; title = "13"; ObjectID = "xGA-aC-iPs"; */
+"xGA-aC-iPs.title" = "13";
 
-/* Class = "NSMenuItem"; title = "Speech"; ObjectID = "xrE-MZ-jX0"; */
-"xrE-MZ-jX0.title" = "Speech";
+/* Class = "NSMenuItem"; title = "Remove Selected Items"; ObjectID = "xS8-Cw-Gs9"; */
+"xS8-Cw-Gs9.title" = "Remove Selected Items";
 
-/* Class = "NSTextFieldCell"; title = "Hide Folder Registration"; ObjectID = "yIr-jw-ez9"; */
-"yIr-jw-ez9.title" = "Hide Folder Registration";
+/* Class = "NSTextFieldCell"; title = "Hide Folder Pro"; ObjectID = "yIr-jw-ez9"; */
+"yIr-jw-ez9.title" = "Hide Folder Pro";
 
-/* Class = "NSTabViewItem"; label = "Tab"; ObjectID = "z2Y-BX-QCC"; */
-"z2Y-BX-QCC.label" = "Tab";
-
-/* Class = "NSMenuItem"; title = "Show Substitutions"; ObjectID = "z6F-FW-3nz"; */
-"z6F-FW-3nz.title" = "Show Substitutions";
+/* Class = "NSTabViewItem"; label = "Buy"; ObjectID = "z2Y-BX-QCC"; */
+"z2Y-BX-QCC.label" = "Buy";

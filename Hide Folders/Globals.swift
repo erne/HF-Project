@@ -240,6 +240,10 @@ enum Localizable: LocalizedStringConvertible {
     case visible
     case unknown
     case count (Int)
+    // MARK: Preferences
+    case general
+    case updates
+    case registration
     // MARK: Info
     case kind
     case whereLabel
@@ -312,6 +316,13 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Unknown", comment: "Unknown")
             case let .count(count):
                 return String.localizedStringWithFormat("%d count(s)", count)
+            // MARK: Preferences
+            case .general:
+                return NSLocalizedString("General", comment: "General")
+            case .updates:
+                return NSLocalizedString("Updates", comment: "Updates")
+            case .registration:
+                return NSLocalizedString("Registration", comment: "Registration")
             // MARK: Info
             case .kind:
                 return NSLocalizedString("Kind:", comment: "Kind Label")
@@ -422,7 +433,8 @@ enum Localizable: LocalizedStringConvertible {
                 case .invalidCode:
                     return NSLocalizedString("Check that it is typed exactly as the one that was sent to you in the registration confirmation email.", tableName: "Registration", comment: "Check code typing")
                 case let .removingUnresolvedHidden(objects):
-                    return AlertManager.composeDescription(with: objects.map { SecretFolder.ItemError.unresolvedHiddenGuard(itemName: $0.name, volumeName: $0.availableVolumeName) })
+                    return AlertManager.composeDescription(with: objects.map { SecretFolder.ItemError.unresolvedHiddenGuard(itemName: $0.name, volumeName: $0.availableVolumeName) },
+                    helpTeaser: true)
                 case .removingHidden:
                     return NSLocalizedString("Make them visible and try again.", comment: "Removing hidden info")
                 case let .proFeature(feature):
@@ -465,6 +477,8 @@ enum Pluralizable: CountedLocalizedStringConvertible {
     case could
     case available
     case selected
+    case visible
+    case invisible
     case removeIt
     
     /**
@@ -495,6 +509,10 @@ enum Pluralizable: CountedLocalizedStringConvertible {
                 return (format: "%d Available(s)", comment: "Available(s)")
             case .selected:
                 return (format: "%d Selected(s)", comment: "Selected(s)")
+            case .visible:
+                return (format: "%d Visible(s)", comment: "Visible(s)")
+            case .invisible:
+                return (format: "%d Invisible(s)", comment: "Invisible(s)")
             case .removeIt:
                 return (format: "%d RemoveIt(s)", comment: "RemoveIt(s)")
             }

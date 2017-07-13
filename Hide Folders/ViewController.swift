@@ -683,7 +683,7 @@ class ViewController: NSTabViewController {
                     let issue = AlertManager.Issue.removingUnresolvedHidden(unresolvedHidden)
                     
                     DispatchQueue.main.async {
-                        AlertManager.showAlert(for: issue, in: self.view.window) { result in
+                        AlertManager.showAlert(for: issue, in: self.view.window, delegate: self) { result in
                             if result == NSAlertFirstButtonReturn {
                                 // add the unresolved hidden to remove
                                 objectsToRemove.append(contentsOf: unresolvedHidden)
@@ -1772,7 +1772,7 @@ extension CollectionViewController: CollectionViewDelegate {
 extension CollectionViewController: NSCollectionViewDataSource {
 
     func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int {
-        guard section == 0 else { return 0 }
+        guard viewController.fetched else { return 0 }
         return objects.count
     }
     

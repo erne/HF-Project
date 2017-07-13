@@ -180,7 +180,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     /**
      Who is our user?
      */
-    var userName = ""
+    dynamic var userName = ""
     
     /**
      The hidden file holding registration info.
@@ -569,7 +569,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     /**
-     verigy validity of the registration file at the passed location.
+     verify validity of the registration file at the passed location.
      - parameter url
      The URL where the registration file is located.
      - returns

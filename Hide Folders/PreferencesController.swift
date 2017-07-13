@@ -146,6 +146,8 @@ class PreferencesController: NSTabViewController {
     }
     
     override func addTabViewItem(_ tabViewItem: NSTabViewItem) {
+        // must localize labels here since appkit fails to do so :-/
+        tabViewItem.label = NSLocalizedString(tabViewItem.label, comment: tabViewItem.label)
         super.addTabViewItem(tabViewItem)
         // inject ourself as the represented object into the tab view controller
         tabViewItem.viewController?.representedObject = self

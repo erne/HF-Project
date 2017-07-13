@@ -83,6 +83,12 @@
 /* New version description */
 "New version is %@, you have %@." = "New version is %@, you have %@.";
 
+/* You're up-to-date */
+"You're up-to-date." = "You're up-to-date.";
+
+/* This is currently the newest version available */
+"%@ is currently the newest version available." = "%@ is currently the newest version available.";
+
 /* Disable Version checking */
 "Disable Checking" = "Disable Checking";
 
