@@ -17,6 +17,8 @@ let x = (0..<tabViewItems.count).first {
     (tabViewItems[$0].identifier as? String) == identifier
     } ?? 0
 
+"È".lowercased()
+
 //class Cool {
 //    
 //    var cool = 0

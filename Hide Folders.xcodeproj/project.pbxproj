@@ -44,6 +44,8 @@
 		1097954D1EF6E25600A18382 /* FadingCap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1097954C1EF6E25600A18382 /* FadingCap.swift */; };
 		1097954F1EF6EE7900A18382 /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1097954E1EF6EE7900A18382 /* AboutViewController.swift */; };
 		109795511EF6F05600A18382 /* AboutText.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 109795501EF6F05600A18382 /* AboutText.rtf */; };
+		10A107581F161D9600B494E9 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 10A1075A1F161D9600B494E9 /* Localizable.strings */; };
+		10A1075D1F16333F00B494E9 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 10A1075F1F16333F00B494E9 /* Localizable.stringsdict */; };
 		10A1B9701E5D93E200C6BB0E /* ObjectView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 10A1B96F1E5D93E200C6BB0E /* ObjectView.xib */; };
 		10A4BCF81E86DB5900F740D5 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A4BCF71E86DB5900F740D5 /* WindowController.swift */; };
 		10A8F4171E94E4E30060328D /* FileWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A8F4161E94E4E30060328D /* FileWatcher.swift */; };
@@ -51,8 +53,6 @@
 		10C8C2201EBF1F1D0086D855 /* CollectionViewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C8C21F1EBF1F1D0086D855 /* CollectionViewManager.swift */; };
 		10CD1EE81EED462600733EDE /* VersionCheckWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CD1EE61EED462600733EDE /* VersionCheckWindowController.swift */; };
 		10CD1EE91EED462600733EDE /* VersionCheckWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 10CD1EE71EED462600733EDE /* VersionCheckWindow.xib */; };
-		10CEB9851EE40E83001B66FD /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 10CEB9841EE40E83001B66FD /* Localizable.strings */; };
-		10CEB9871EE40F5C001B66FD /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 10CEB9861EE40F5C001B66FD /* Localizable.stringsdict */; };
 		10CEB9891EE446C7001B66FD /* MenuManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CEB9881EE446C7001B66FD /* MenuManager.swift */; };
 		10CEB98B1EE44B89001B66FD /* AlertManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CEB98A1EE44B89001B66FD /* AlertManager.swift */; };
 		10DFFCCE1EBA27D800A00703 /* ViewOptionsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DFFCCD1EBA27D800A00703 /* ViewOptionsController.swift */; };
@@ -109,6 +109,12 @@
 		1097954C1EF6E25600A18382 /* FadingCap.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FadingCap.swift; sourceTree = "<group>"; };
 		1097954E1EF6EE7900A18382 /* AboutViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
 		109795501EF6F05600A18382 /* AboutText.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = AboutText.rtf; sourceTree = "<group>"; };
+		10A107591F161D9600B494E9 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Base; path = Base.lproj/Localizable.strings; sourceTree = "<group>"; };
+		10A1075B1F161D9F00B494E9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		10A1075C1F161DA000B494E9 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		10A1075E1F16333F00B494E9 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = Base; path = Base.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		10A107601F16334100B494E9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		10A107611F16334200B494E9 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = it; path = it.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		10A1B96F1E5D93E200C6BB0E /* ObjectView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ObjectView.xib; sourceTree = "<group>"; };
 		10A4BCF71E86DB5900F740D5 /* WindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
 		10A8F4161E94E4E30060328D /* FileWatcher.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileWatcher.swift; sourceTree = "<group>"; };
@@ -116,8 +122,6 @@
 		10C8C21F1EBF1F1D0086D855 /* CollectionViewManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionViewManager.swift; sourceTree = "<group>"; };
 		10CD1EE61EED462600733EDE /* VersionCheckWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VersionCheckWindowController.swift; sourceTree = "<group>"; };
 		10CD1EE71EED462600733EDE /* VersionCheckWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VersionCheckWindow.xib; sourceTree = "<group>"; };
-		10CEB9841EE40E83001B66FD /* Localizable.strings */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
-		10CEB9861EE40F5C001B66FD /* Localizable.stringsdict */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; path = Localizable.stringsdict; sourceTree = "<group>"; };
 		10CEB9881EE446C7001B66FD /* MenuManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MenuManager.swift; sourceTree = "<group>"; };
 		10CEB98A1EE44B89001B66FD /* AlertManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AlertManager.swift; sourceTree = "<group>"; };
 		10DFFCCD1EBA27D800A00703 /* ViewOptionsController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewOptionsController.swift; sourceTree = "<group>"; };
@@ -256,8 +260,8 @@
 				10F9121B1EED9D1200642B87 /* Credits.rtf */,
 				10F9121C1EED9D1200642B87 /* LicenseAgreement.rtf */,
 				107C71841EFD833300DAB6DC /* BackgroundMessage.rtf */,
-				10CEB9841EE40E83001B66FD /* Localizable.strings */,
-				10CEB9861EE40F5C001B66FD /* Localizable.stringsdict */,
+				10A1075A1F161D9600B494E9 /* Localizable.strings */,
+				10A1075F1F16333F00B494E9 /* Localizable.stringsdict */,
 				106A62211E5B6DBF00E870F7 /* Info.plist */,
 			);
 			path = "Hide Folders";
@@ -395,9 +399,9 @@
 				1069F5721EFD1AE700B9DFC1 /* Main.storyboard in Resources */,
 				109795511EF6F05600A18382 /* AboutText.rtf in Resources */,
 				106707731EB6567C00B304B0 /* Registration.strings in Resources */,
-				10CEB9851EE40E83001B66FD /* Localizable.strings in Resources */,
+				10A107581F161D9600B494E9 /* Localizable.strings in Resources */,
 				10F9121E1EED9D1200642B87 /* Credits.rtf in Resources */,
-				10CEB9871EE40F5C001B66FD /* Localizable.stringsdict in Resources */,
+				10A1075D1F16333F00B494E9 /* Localizable.stringsdict in Resources */,
 				10F9121F1EED9D1200642B87 /* LicenseAgreement.rtf in Resources */,
 				10F9121D1EED9D1200642B87 /* Acknowledgments.rtf in Resources */,
 				100F588B1E8EC3230059BF08 /* UKKQueue Readme.txt in Resources */,
@@ -466,6 +470,26 @@
 				106707761EB6568100B304B0 /* it */,
 			);
 			name = Registration.strings;
+			sourceTree = "<group>";
+		};
+		10A1075A1F161D9600B494E9 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				10A107591F161D9600B494E9 /* Base */,
+				10A1075B1F161D9F00B494E9 /* en */,
+				10A1075C1F161DA000B494E9 /* it */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		10A1075F1F16333F00B494E9 /* Localizable.stringsdict */ = {
+			isa = PBXVariantGroup;
+			children = (
+				10A1075E1F16333F00B494E9 /* Base */,
+				10A107601F16334100B494E9 /* en */,
+				10A107611F16334200B494E9 /* it */,
+			);
+			name = Localizable.stringsdict;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

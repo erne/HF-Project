@@ -1,0 +1,213 @@
+/* 
+  Localizable.strings
+  Hide Folders
+
+  Created by Ernesto Giannotta on 04-06-17.
+  Copyright © 2017 Altomac. All rights reserved.
+*/
+
+/* Actions */
+
+/* Hide */
+"Hide" = "Hide";
+
+/* Show */
+"Show" = "Show";
+
+/* Open */
+"Open" = "Open";
+
+/* Reveal */
+"Reveal" = "Reveal";
+
+/* Add */
+"Add" = "Add";
+
+/* Remove */
+"Remove" = "Remove";
+
+/* Clean Up */
+"Clean Up" = "Clean Up";
+
+/* Interface */
+
+/* Of */
+"Of" = "Of";
+
+/* Selection */
+"Selection" = "Selection";
+
+/* Invisible */
+"Invisible" = "Invisible";
+
+/* Visible */
+"Visible" = "Visible";
+
+/* Unknown */
+"Unknown" = "Unknown";
+
+/* Info */
+
+/* Kind Label */
+"Kind:" = "Kind:";
+
+/* Where Label */
+"Where:" = "Where:";
+
+/* Created Label */
+"Created:" = "Created:";
+
+/* Modified Label */
+"Modified:" = "Modified:";
+
+/* Enclosed Items Label */
+"Enclosed Items:" = "Enclosed Items:";
+
+/* Enclosed Items details */
+"including nested" = "including nested";
+
+/* Size Label */
+"Size:" = "Size:";
+
+/* Size details */
+"on disk" = "on disk";
+
+/* Version Check */
+
+/* Last checked */
+"Last checked" = "Last checked";
+
+/* Password */
+
+/* Enter Password Caption */
+"Please enter the password:" = "Please enter the password:";
+
+/* Re-enter Password Caption */
+"Please re-enter the password:" = "Please re-enter the password:";
+
+/* Enter New Password Caption */
+"Please enter the new password:" = "Please enter the new password:";
+
+/* Windows */
+
+/* Password Window Title */
+"Hide Folders Password" = "Hide Folders Password";
+
+/* License Agreement Window Title */
+"License Agreement" = "License Agreement";
+
+/* About Window Title */
+"About Hide Folders" = "About Hide Folders";
+
+/* Issues */
+
+/* Unable to commit changes */
+"Unable to commit changes." = "Unable to commit changes.";
+
+/* Quit without saves error question message */
+"Could not save changes while quitting. Quit anyway?" = "Could not save changes while quitting. Quit anyway?";
+
+/* Incorrect password */
+"Sorry, the password you entered is incorrect." = "Sorry, the password you entered is incorrect.";
+
+/* Incorrect password info */
+"The application will now quit." = "The application will now quit.";
+
+/* <These> <items> <isHidden> but not <available>. <remove it> anyway?" */
+"%@ %@ %@ but not currently %@. %@ anyway?" = "%@ %@ %@ but not currently %@. %@ anyway?";
+
+/* Removing hidden */
+"Hidden items can't be removed." = "Hidden Items Can't Be Removed";
+
+/* Removing hidden info */
+"Make them visible and try again." = "Make them visible and try again.";
+
+/* Quit canceled */
+"Quit canceled, try again later." = "Quit canceled, try again later.";
+
+/* Quit without saves error question info */
+"Quitting now will lose any changes you have made since the last successful save." = "Quitting now will lose any changes you have made since the last successful save.";
+
+/* Support teaser */
+"If you need support, please click on the question mark button." = "If you need support, please click on the question mark button.";
+
+/* <These> <items> <could> not be <action> */
+"%@ %@ %@ not be %@." = "%@ %@ %@ not be %@.";
+
+/* Buttons */
+
+/* Quit anyway button */
+"Quit Anyway" = "Quit Anyway";
+
+/* Cancel Button */
+"Cancel" = "Cancel";
+
+/* OK Button */
+"OK" = "OK";
+
+/* Menus */
+
+/* <Action> <Selected> <Items> */
+"%1$@ %2$@ %3$@" = "%1$@ %2$@ %3$@";
+
+/* Show Info */
+"Show Info" = "Show Info";
+
+/* Show Info */
+"Hide Info" = "Hide Info";
+
+/* Item Errors */
+
+/* Invalid Entity */
+"Invalid Entity." = "Invalid Entity.";
+
+/* Item is Volume */
+"The item “%@” is a volume, you can't hide a volume. Please add folders or files." = "The item “%@” is a volume, you can't hide a volume. Please add folders or files.";
+
+/* Item not Writable */
+"The item “%@” can't be modified." = "The item “%@” can't be modified.";
+
+/* Invalid data*/
+"Invalid data" = "Invalid data";
+
+/* Item already included */
+"The item “%@” is already included" = "The item “%@” is already included";
+
+/* Item contains App Message */
+"The folder “%@” contains the “%@” application" = "The folder “%@” contains the “%@” application";
+
+/* Item can't be created */
+"The item “%@” can't be created" = "The item “%@” can't be created";
+
+/* Item can't be accessed */
+"The item “%@” can't be accessed" = "The item “%@” can't be accessed";
+
+/* Item can't be found */
+"The item “%@” can't be found" = "The item “%@” can't be found";
+
+/* Item is hidden */
+"The item “%@” is hidden" = "The item “%@” is hidden";
+
+/* Hidden item  can't be accessed */
+"The item “%@” is hidden but can't be accessed" = "The item “%@” is hidden but can't be accessed";
+
+/* Hidden item can't be found */
+"The item “%@” is hidden but can't be found" = "The item “%@” is hidden but can't be found";
+
+/* corrupted data suggestion */
+"this item data is corrupted and can't be read, please remove it and try to add it again." = "this item data is corrupted and can't be read, please remove it and try to add it again.";
+
+/* mount volume suggestion */
+"please mount the “%@” volume and try again." = "please mount the “%@” volume and try again.";
+
+/* item maybe deleted */
+"it may not be available anymore." = "it may not be available anymore.";
+
+/* may be locked */
+"it may be locked." = "it may be locked.";
+
+/* make it visible suggestion */
+"please make it visible and try again." = "please make it visible and try again.";
+
+
+

@@ -49,10 +49,10 @@ var applicationDocumentsDirectory: Foundation.URL = {
 // MARK: - Links
 
 struct Link {
-    static let kAltomacSiteUrl = "http://www.altomac.com/"
-    static let kHelpUrl = "http://www.apimac.com/help/hidefolders/"
-    static let kSecureOrderFormUrl = "http://www.apimac.com/store/hide_folders"
-    static let kAltomacStoreUrl = "http://www.apimac.com/store/hide_folders"
+    static let kAltomacSiteUrl = "https://www.altomac.com/"
+    static let kHelpUrl = "https://www.apimac.com/help/hidefolders/"
+    static let kSecureOrderFormUrl = "https://www.apimac.com/store/hide_folders"
+    static let kAltomacStoreUrl = "https://www.apimac.com/store/hide_folders"
 
     enum UrlTag: Int {
         case altomacSite
@@ -233,11 +233,23 @@ enum Action: LocalizedStringConvertible, CountedLocalizedStringConvertible {
  Enum representing useful nouns, verbs and phrases.
  */
 enum Localizable: LocalizedStringConvertible {
+    // MARK: Interface
     case of
     case selection
     case invisible
     case visible
     case unknown
+    case count (Int)
+    // MARK: Info
+    case kind
+    case whereLabel
+    case created
+    case modified
+    case enclosedItems
+    case enclosedItemsDetails
+    case size
+    case sizeDetails
+    case itemsCount (Int)
     // MARK: - Version Check
     case lastChecked
     case newVersionAvailable (version: String)
@@ -287,6 +299,7 @@ enum Localizable: LocalizedStringConvertible {
     func localizedString(lowercased: Bool = false) -> String {
         let string: String = {
             switch self {
+            // MARK: Interface
             case .of:
                 return NSLocalizedString("Of", comment: "Of")
             case .selection:
@@ -297,6 +310,29 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Visible", comment: "Visible")
             case .unknown:
                 return NSLocalizedString("Unknown", comment: "Unknown")
+            case let .count(count):
+                return String.localizedStringWithFormat("%d count(s)", count)
+            // MARK: Info
+            case .kind:
+                return NSLocalizedString("Kind:", comment: "Kind Label")
+            case .whereLabel:
+                return NSLocalizedString("Where:", comment: "Where Label")
+            case .created:
+                return NSLocalizedString("Created:", comment: "Created Label")
+            case .modified:
+                return NSLocalizedString("Modified:", comment: "Modified Label")
+            case .enclosedItems:
+                return NSLocalizedString("Enclosed Items:", comment: "Enclosed Items Label")
+            case .enclosedItemsDetails:
+                return NSLocalizedString("including nested", comment: "Enclosed Items details")
+            case .size:
+                return NSLocalizedString("Size:", comment: "Enclosed Items Label")
+            case .sizeDetails:
+                return NSLocalizedString("on disk", comment: "Size details")
+            case let .itemsCount(count):
+                let countString = Localizable.count(count).localizedString()
+                let itemString = Pluralizable.item.countedLocalizedString(count: count, lowercased: true)
+                return "\(countString) \(itemString)"
             // MARK: - Version Check
             case .lastChecked:
                 return NSLocalizedString("Last checked", comment: "Last checked")
@@ -405,12 +441,11 @@ enum Localizable: LocalizedStringConvertible {
                 return NSLocalizedString("Upgrade", tableName: "Registration", comment: "Upgrade Button")
             // MARK: Menus
             case let .actionOnSelected(action, selected, item):
-            return String.localizedStringWithFormat(NSLocalizedString("%1@ %2@ %3@", comment: "<Action> <Selected> <Items>"), action, selected, item)
+                return String.localizedStringWithFormat(NSLocalizedString("%1$@ %2$@ %3$@", comment: "<Action> <Selected> <Items>"), action, selected, item)
             case .showInfo:
                 return NSLocalizedString("Show Info", comment: "Show Info")
             case .hideInfo:
                 return NSLocalizedString("Hide Info", comment: "Hide Info")
-
             }
         }()
         return lowercased ? string.lowercased() : string

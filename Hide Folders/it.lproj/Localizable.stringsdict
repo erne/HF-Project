@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%d This(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@This@</string>
+		<key>This</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Questo</string>
+			<key>zero</key>
+			<string>Nessun</string>
+			<key>other</key>
+			<string>Questi</string>
+		</dict>
+	</dict>
+	<key>%d Is(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Is@</string>
+		<key>Is</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>È</string>
+			<key>zero</key>
+			<string>È</string>
+			<key>other</key>
+			<string>Sono</string>
+		</dict>
+	</dict>
+	<key>%d It(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@It@</string>
+		<key>It</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Lo</string>
+			<key>zero</key>
+			<string>Lo</string>
+			<key>other</key>
+			<string>Li</string>
+		</dict>
+	</dict>
+	<key>%d Following(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Following@</string>
+		<key>Following</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Il seguente</string>
+			<key>zero</key>
+			<string>Nessun</string>
+			<key>other</key>
+			<string>I seguenti</string>
+		</dict>
+	</dict>
+	<key>%d Could(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Could@</string>
+		<key>Could</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Può</string>
+			<key>zero</key>
+			<string>Può</string>
+			<key>other</key>
+			<string>Possono</string>
+		</dict>
+	</dict>
+	<key>%d Hidden(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Hidden@</string>
+		<key>Hidden</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Nascosto</string>
+			<key>zero</key>
+			<string>Nascosto</string>
+			<key>other</key>
+			<string>Nascosti</string>
+		</dict>
+	</dict>
+	<key>%d Shown(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Shown@</string>
+		<key>Shown</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Reso visibile</string>
+			<key>zero</key>
+			<string>Reso visibile</string>
+			<key>other</key>
+			<string>Resi visibili</string>
+		</dict>
+	</dict>
+	<key>%d Opened(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Opened@</string>
+		<key>Opened</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Aperto</string>
+			<key>zero</key>
+			<string>Aperto</string>
+			<key>other</key>
+			<string>Aperti</string>
+		</dict>
+	</dict>
+	<key>%d Revealed(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Revealed@</string>
+		<key>Revealed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Rivelato</string>
+			<key>zero</key>
+			<string>Rivelato</string>
+			<key>other</key>
+			<string>Rivelati</string>
+		</dict>
+	</dict>
+	<key>%d Added(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Added@</string>
+		<key>Added</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Aggiunto</string>
+			<key>zero</key>
+			<string>Aggiunto</string>
+			<key>other</key>
+			<string>Aggiunti</string>
+		</dict>
+	</dict>
+	<key>%d Removed(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Removed@</string>
+		<key>Removed</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Rimosso</string>
+			<key>zero</key>
+			<string>Rimosso</string>
+			<key>other</key>
+			<string>Rimossi</string>
+		</dict>
+	</dict>
+	<key>%d Cleaned Up(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Cleaned Up@</string>
+		<key>Cleaned Up</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Allineato</string>
+			<key>zero</key>
+			<string>Allineato</string>
+			<key>other</key>
+			<string>Allineati</string>
+		</dict>
+	</dict>
+	<key>%d Item(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Items@</string>
+		<key>Items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Elemento</string>
+			<key>zero</key>
+			<string>Elemento</string>
+			<key>other</key>
+			<string>Elementi</string>
+		</dict>
+	</dict>
+	<key>%d Selected(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Selected@</string>
+		<key>Selected</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Selezionato</string>
+			<key>zero</key>
+			<string>Selezionato</string>
+			<key>other</key>
+			<string>Selezionati</string>
+		</dict>
+	</dict>
+	<key>%d Available(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Available@</string>
+		<key>Available</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Disponibile</string>
+			<key>zero</key>
+			<string>Disponibile</string>
+			<key>other</key>
+			<string>Disponibili</string>
+		</dict>
+	</dict>
+	<key>%d Remove It(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@Remove It@</string>
+		<key>Remove It</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Rimuoverlo</string>
+			<key>zero</key>
+			<string>Rimuoverlo</string>
+			<key>other</key>
+			<string>Rimuoverli</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -716,7 +716,8 @@ extension SecretFolder {
      Secret Folder represents a folder but NOT a bundle.
      */
     var isDirectory: Bool {
-        guard let isDirectory = fileInfo?[.isDirectoryKey] as? Bool else { return false }
+        guard let isDirectory = fileInfo?[.isDirectoryKey] as? Bool,
+            isDirectory else { return false }
         guard let isPackage = fileInfo?[.isPackageKey] as? Bool else { return isDirectory }
         return !isPackage
     }
@@ -849,7 +850,7 @@ extension SecretFolder {
             
             // create the info
             if let kind = fileInfo[.localizedTypeDescriptionKey] as? String {
-                let label = NSLocalizedString("Kind:", comment: "Kind Label")
+                let label = Localizable.kind.localizedString() // NSLocalizedString("Kind:", comment: "Kind Label")
                 let labelSize = label.size(withAttributes: labelAttributes)
                 labelOffset = labelSize.width
                 infoString.append(NSAttributedString(string: "\t\(label)", attributes: labelAttributes))
@@ -857,7 +858,7 @@ extension SecretFolder {
             }
             
             if let path = fileInfo[.pathKey] as? NSString {
-                let label = NSLocalizedString("Where:", comment: "Where Label")
+                let label = Localizable.whereLabel.localizedString() // NSLocalizedString("Where:", comment: "Where Label")
                 let labelSize = label.size(withAttributes: labelAttributes)
                 labelOffset = max(labelOffset, labelSize.width)
                 infoString.append(NSAttributedString(string: "\t\(label)", attributes: labelAttributes))
@@ -865,7 +866,7 @@ extension SecretFolder {
             }
             
             if let created = fileInfo[.creationDateKey] as? Date {
-                let label = NSLocalizedString("Created:", comment: "Created Label")
+                let label = Localizable.created.localizedString() // NSLocalizedString("Created:", comment: "Created Label")
                 let labelSize = label.size(withAttributes: labelAttributes)
                 labelOffset = max(labelOffset, labelSize.width)
                 infoString.append(NSAttributedString(string: "\t\(label)", attributes: labelAttributes))
@@ -873,7 +874,7 @@ extension SecretFolder {
             }
             
             if let modified = fileInfo[.contentModificationDateKey] as? Date {
-                let label = NSLocalizedString("Modified:", comment: "Modified Label")
+                let label = Localizable.modified.localizedString() // NSLocalizedString("Modified:", comment: "Modified Label")
                 let labelSize = label.size(withAttributes: labelAttributes)
                 labelOffset = max(labelOffset, labelSize.width)
                 infoString.append(NSAttributedString(string: "\t\(label)", attributes: labelAttributes))
@@ -884,12 +885,12 @@ extension SecretFolder {
                 // create folder specific info
                 if let contentsCount = fileInfo[.folderContentsCount] as? NSNumber,
                     let totalContentsCount = fileInfo[.totalFolderContentsCount] as? NSNumber {
-                    let label = NSLocalizedString("Enclosed Items:", comment: "Enclosed Items Label")
+                    let label = Localizable.enclosedItems.localizedString() // NSLocalizedString("Enclosed Items:", comment: "Enclosed Items Label")
                     let labelSize = label.size(withAttributes: labelAttributes)
                     labelOffset = max(labelOffset, labelSize.width)
-                    let contentsCountString = NumberFormatter.localizedString(from: contentsCount, number: .decimal)
-                    let totalContentsCountString = NumberFormatter.localizedString(from: totalContentsCount, number: .decimal)
-                    let includingString = NSLocalizedString("including nested", comment: "Enclosed Items details")
+                    let contentsCountString = NumberFormatter.localizedString(from: contentsCount, number: .none)
+                    let totalContentsCountString = NumberFormatter.localizedString(from: totalContentsCount, number: .none)
+                    let includingString = Localizable.enclosedItemsDetails.localizedString() // NSLocalizedString("including nested", comment: "Enclosed Items details")
                     infoString.append(NSAttributedString(string: "\t\(label)", attributes: labelAttributes))
                     infoString.append(NSAttributedString(string: "\t\(contentsCountString) (\(totalContentsCountString) \(includingString))\n\n", attributes: infoAttributes))
                 }
@@ -897,12 +898,12 @@ extension SecretFolder {
                 // create file specific info
                 if let fileSize = fileInfo[.fileSizeKey] as? Int64,
                     let onDiskSize = fileInfo[.totalFileAllocatedSizeKey] as? Int64 {
-                    let label = NSLocalizedString("Size:", comment: "Enclosed Items Label")
+                    let label = Localizable.size.localizedString() // NSLocalizedString("Size:", comment: "Enclosed Items Label")
                     let labelSize = label.size(withAttributes: labelAttributes)
                     labelOffset = max(labelOffset, labelSize.width)
                     let sizeString = ByteCountFormatter.string(fromByteCount:fileSize, countStyle: .file)
                     let onDiskSizeString = ByteCountFormatter.string(fromByteCount:onDiskSize, countStyle: .file)
-                    let onDiskString = NSLocalizedString("on disk", comment: "Size details")
+                    let onDiskString = Localizable.sizeDetails.localizedString() // NSLocalizedString("on disk", comment: "Size details")
                     infoString.append(NSAttributedString(string: "\t\(label)", attributes: labelAttributes))
                     infoString.append(NSAttributedString(string: "\t\(sizeString) (\(onDiskSizeString) \(onDiskString))\n\n", attributes: infoAttributes))
                 }
@@ -934,24 +935,29 @@ extension SecretFolder {
     }
     
     var itemsCountString: String {
-        // init an empty string
-        var countString = ""
+        guard isDirectory else { return "" }
         
-        if isDirectory {
-            // for directories we should have a count entry in our file info
-            let itemCount = (fileInfo?[.folderContentsCount] as? Int) ?? 0
-            if (itemCount == 0) {
-                countString = NSLocalizedString("No items", comment: "No items")
-            } else {
-                countString = (itemCount == 1 ?
-                    NSLocalizedString("item", comment: "item") :
-                    NSLocalizedString("items", comment: "items"));
-                countString = "\(itemCount) \(countString)"
-            }
-            
-        }
+        let itemCount = (fileInfo?[.folderContentsCount] as? Int) ?? 0
+        return Localizable.itemsCount(itemCount).localizedString()
         
-        return countString;
+//        // init an empty string
+//        var countString = ""
+//        
+//        if isDirectory {
+//            // for directories we should have a count entry in our file info
+//            let itemCount = (fileInfo?[.folderContentsCount] as? Int) ?? 0
+//            if (itemCount == 0) {
+//                countString = NSLocalizedString("No items", comment: "No items")
+//            } else {
+//                countString = (itemCount == 1 ?
+//                    NSLocalizedString("item", comment: "item") :
+//                    NSLocalizedString("items", comment: "items"));
+//                countString = "\(itemCount) \(countString)"
+//            }
+//            
+//        }
+//        
+//        return countString;
     }
     
     // MARK: methods
@@ -1120,7 +1126,7 @@ extension SecretFolder {
             var localizedDescription: String {
                 switch self {
                 case .entity:
-                    return NSLocalizedString("Invalid Entity", comment: "Invalid Entity")
+                    return NSLocalizedString("Invalid Entity.", comment: "Invalid Entity")
                 case let .isVolume(itemName):
                     return String.localizedStringWithFormat(NSLocalizedString("The item “%@” is a volume, you can't hide a volume. Please add folders or files.", comment: "Item is Volume"), itemName)
                 case let .permissions(itemName):
@@ -1165,22 +1171,22 @@ extension SecretFolder {
         var localizedRecoverySuggestion: String? {
             switch self {
             case .invalidData:
-                return NSLocalizedString("this item data is corrupted and can't be read, please remove it and try to add it again", comment: "corrupted data suggestion")
+                return NSLocalizedString("this item data is corrupted and can't be read, please remove it and try to add it again.", comment: "corrupted data suggestion")
             case let .cantBeResolved(_, volumeName):
                 if let volumeName = volumeName {
-                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again", comment: "mount volume suggestion"), volumeName)
+                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again.", comment: "mount volume suggestion"), volumeName)
                 } else {
-                    return NSLocalizedString("it may not be available anymore", comment: "item maybe deleted")
+                    return NSLocalizedString("it may not be available anymore.", comment: "item maybe deleted")
                 }
             case .cantBeAccessed:
-                return NSLocalizedString("it may be locked", comment: "may be locked")
+                return NSLocalizedString("it may be locked.", comment: "may be locked")
             case .hiddenGuard:
-                return NSLocalizedString("please make it visible and try again", comment: "make it visible suggestion")
+                return NSLocalizedString("please make it visible and try again.", comment: "make it visible suggestion")
             case let .unresolvedHiddenGuard(_, volumeName):
                 if let volumeName = volumeName {
-                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again", comment: "mount volume suggestion"), volumeName)
+                    return String.localizedStringWithFormat(NSLocalizedString("please mount the “%@” volume and try again.", comment: "mount volume suggestion"), volumeName)
                 } else {
-                    return NSLocalizedString("it may not be available anymore", comment: "item maybe deleted")
+                    return NSLocalizedString("it may not be available anymore.", comment: "item maybe deleted")
                 }
             case let .other(error):
                 return (error as NSError).localizedRecoverySuggestion

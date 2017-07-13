@@ -20,6 +20,24 @@
 			<string>These</string>
 		</dict>
 	</dict>
+	<key>%d The(s)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@The@</string>
+		<key>The</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string></string>
+			<key>zero</key>
+			<string></string>
+			<key>other</key>
+			<string></string>
+		</dict>
+	</dict>
 	<key>%d Is(s)</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -275,8 +293,8 @@
 	<key>%d Remove It(s)</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@ Remove It@</string>
-		<key>Removed</key>
+		<string>%#@Remove It@</string>
+		<key>Remove It</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
 			<string>NSStringPluralRuleType</string>

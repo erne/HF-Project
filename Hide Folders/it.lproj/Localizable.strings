@@ -1,0 +1,212 @@
+/* 
+  Localizable.strings
+  Hide Folders
+
+  Created by Ernesto Giannotta on 04-06-17.
+  Copyright © 2017 Altomac. All rights reserved.
+*/
+
+/* Actions */
+
+/* Hide */
+"Hide" = "Nascondi";
+
+/* Show */
+"Show" = "Mostra";
+
+/* Open */
+"Open" = "Apri";
+
+/* Reveal */
+"Reveal" = "Rivela";
+
+/* Add */
+"Add" = "Aggiungi";
+
+/* Remove */
+"Remove" = "Rimuovi";
+
+/* Clean Up */
+"Clean Up" = "Allinea";
+
+/* Interface */
+
+/* Of */
+"Of" = "Di";
+
+/* Selection */
+"Selection" = "Selezione";
+
+/* Invisible */
+"Invisible" = "Invisibile";
+
+/* Visible */
+"Visible" = "Visibile";
+
+/* Unknown */
+"Unknown" = "Sconosciuto";
+
+/* Info */
+
+/* Kind Label */
+"Kind:" = "Tipo:";
+
+/* Where Label */
+"Where:" = "Situato in:";
+
+/* Created Label */
+"Created:" = "Creato:";
+
+/* Modified Label */
+"Modified:" = "Modificato:";
+
+/* Enclosed Items Label */
+"Enclosed Items:" = "Elementi contenuti:";
+
+/* Enclosed Items details */
+"including nested" = "inclusi nidificati";
+
+/* Size Label */
+"Size:" = "Dimensioni:";
+
+/* Size details */
+"on disk" = "sul disco";
+
+/* Version Check */
+
+/* Last checked */
+"Last checked" = "Ultima verifica";
+
+/* Password */
+
+/* Enter Password Caption */
+"Please enter the password:" = "Inserisci la password:";
+
+/* Re-enter Password Caption */
+"Please re-enter the password:" = "Reinserisci la password:";
+
+/* Enter New Password Caption */
+"Please enter the new password:" = "Inserisci la nuova password:";
+
+/* Windows */
+
+/* Password Window Title */
+"Hide Folders Password" = "Password di Hide Folders";
+
+/* License Agreement Window Title */
+"License Agreement" = "Accordo di licenza";
+
+/* About Window Title */
+"About Hide Folders" = "Informazioni su Hide Folders";
+
+/* Issues */
+
+/* Unable to commit changes */
+"Unable to commit changes." = "Non è stato possibile confermare le modifiche.";
+
+/* Quit without saves error question message */
+"Could not save changes while quitting. Quit anyway?" = "Non è stato possibile registrare le modifiche alla chiusura. Esco ugualmente?";
+
+/* Incorrect password */
+"Sorry, the password you entered is incorrect." = "Mi dispiace, la password inserita non è corretta.";
+
+/* Incorrect password info */
+"The application will now quit." = "Adesso l'applicazione si chiuderà.";
+
+/* <These> <items> <isHidden> but not <available>. <remove it> anyway?" */
+"%@ %@ %@ but not currently %@. %@ anyway?" = "%@ %@ %@ ma attualmente non %@. Vuoi %@ comunque?";
+
+/* Removing hidden */
+"Hidden items can't be removed." = "Gli elementi nascosti non possono essere rimossi.";
+
+/* Removing hidden info */
+"Make them visible and try again." = "Rendili visibili e riprova.";
+
+/* Quit canceled */
+"Quit canceled, try again later." = "Chiusura annullata, riprova tra poco.";
+
+/* Quit without saves error question info */
+"Quitting now will lose any changes you have made since the last successful save." = "Uscendo adesso verranno perse tutte le modifiche effettuate sin dall'ultimo salvataggio riuscito";
+
+/* Support teaser */
+"If you need support, please click on the question mark button." = "Se hai bisogno d'assistenza, fai clic sul pulsante col punto di domanda.";
+
+/* <These> <items> <could> not be <action> */
+"%@ %@ %@ not be %@." = "%@ %@ non %@ essere %@.";
+
+/* Buttons */
+
+/* Quit anyway button */
+"Quit Anyway" = "Esci comunque";
+
+/* Cancel Button */
+"Cancel" = "Annulla";
+
+/* OK Button */
+"OK" = "OK";
+
+/* Menus */
+
+/* <Action> <Selected> <Items> */
+"%1$@ %2$@ %3$@" = "%1$@ %3$@ %2$@";
+
+/* Show Info */
+"Show Info" = "Mostra Info";
+
+/* Show Info */
+"Hide Info" = "Nascondi Info";
+
+/* Item Errors */
+
+/* Invalid Entity */
+"Invalid Entity." = "Entità non valida.";
+
+/* Item is Volume */
+"The item “%@” is a volume, you can't hide a volume. Please add folders or files." = "L'elemento “%@” è un volume, non è possibile nascondere un volume. Aggiungi cartelle o documenti.";
+
+/* Item not Writable */
+"The item “%@” can't be modified." = "L'elemento “%@” non può essere modificato.";
+
+/* Invalid data*/
+"Invalid data" = "Dati non validi";
+
+/* Item already included */
+"The item “%@” is already included" = "L'elemento “%@” è già incluso";
+
+/* Item contains App Message */
+"The folder “%@” contains the “%@” application" = "La cartella “%@” contiene l'applicazione “%@”";
+
+/* Item can't be created */
+"The item “%@” can't be created" = "L'elemento “%@” non può essere creato";
+
+/* Item can't be accessed */
+"The item “%@” can't be accessed" = "L'elemento “%@” è al momento inaccessibile";
+
+/* Item can't be found */
+"The item “%@” can't be found" = "L'elemento “%@” non si trova";
+
+/* Item is hidden */
+"The item “%@” is hidden" = "L'elemento “%@” è nascosto";
+
+/* Hidden item  can't be accessed */
+"The item “%@” is hidden but can't be accessed" = "L'elemento “%@” è nascosto ma non è accessibile";
+
+/* Hidden item can't be found */
+"The item “%@” is hidden but can't be found" = "L'elemento “%@” è nascosto ma non si trova";
+
+/* corrupted data suggestion */
+"this item data is corrupted and can't be read, please remove it and try to add it again." = "i dati di questo elemento sono corrotti e non leggibili, rimuovilo e prova ad aggiungerlo nuovamente.";
+
+/* mount volume suggestion */
+"please mount the “%@” volume and try again." = "attiva il volume “%@” e riprova.";
+
+/* item maybe deleted */
+"it may not be available anymore." = "potrebbe non essere più disponibile.";
+
+/* may be locked */
+"it may be locked." = "potrebbe essere protetto.";
+
+/* make it visible suggestion */
+"please make it visible and try again." = "rendilo visibile e riprova.";
+
+
