@@ -48,7 +48,47 @@ class ObjectItem: NSCollectionViewItem {
 //    var objectIconOffset: CGFloat {
 //        return (LayoutGeo.objectIconInset * 2) + objectLabelHeight + 4
 //    }
+    
+    var itemHiddenContext = 0
 
+    override var representedObject: Any? {
+        willSet {
+            guard let hideFolder = newValue as? HideFolder else { return }
+            
+            if hideFolder.hidden {
+                // update alpha
+                imageView?.alphaValue = SecretFolder.invisibleAlpha
+            }
+            
+        }
+        didSet {
+            guard let hideFolder = representedObject as? HideFolder else { return }
+            
+            // observe hidden prop
+            hideFolder.addObserver(self,
+                                   forKeyPath: HideFolder.Key.hidden,
+                                   options: .new,
+                                   context: &itemHiddenContext)
+        }
+    }
+    
+    func animateViewAlpha(_ hidden: Bool) {
+        imageView?.animator().alphaValue = hidden ? SecretFolder.invisibleAlpha : 1.0
+    }
+    
+    deinit {
+        // remove hidden prop observing
+        (representedObject as AnyObject).removeObserver(self,
+                                                         forKeyPath: HideFolder.Key.hidden)
+    }
+    
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        if context == &itemHiddenContext,
+            let hidden = change?[.newKey] as? Bool {
+            animateViewAlpha(hidden)
+        }
+    }
+    
     /**
      Name space for useful keys.
      */
@@ -126,6 +166,51 @@ class ObjectItem: NSCollectionViewItem {
         }
     }
     
+    override var draggingImageComponents: [NSDraggingImageComponent] {
+        // get default drgging compnents
+        let components = super .draggingImageComponents
+        // make sure we got all necessary stuff (i.e. an objectItem view, a label component, a label image)
+        guard let objectItemView = view as? ObjectItemView,
+            let labelComponent = components.first(where: { $0.key == NSDraggingImageComponentLabelKey }),
+            let labelImage = labelComponent.contents as? NSImage else { return components }
+        
+        // get a selection background
+        let image = objectItemView.labelBackgroundImage
+        // get a center point for the label
+        let origin = NSPoint(x: (image.size.width - labelImage.size.width) / 2,
+                             y: (image.size.height - labelImage.size.height) / 2)
+        
+        // draw label over background
+        image.lockFocus()
+        labelImage.draw(in: NSRect(origin: origin, size: labelImage.size))
+        image.unlockFocus()
+        
+        // update label component content and frame
+        labelComponent.contents = image
+        labelComponent.frame = objectItemView.labelRect
+
+        // return updated components
+        return components
+        
+    }
+    
+    
+    var isDragging = false {
+        didSet {
+            guard isSelected != oldValue else { return }
+            // update the selected state of our views
+            if let view = view as? ObjectItemView {
+                view.isSelected = isSelected
+            }
+            if let imageView = imageView as? ObjectItemImageView {
+                imageView.isSelected = isSelected
+            }
+            if let textField = textField as? ObjectItemTextField {
+                textField.isSelected = isSelected
+            }
+        }
+    }
+    
     /**
      The cached attributed string used in our label.
      */
@@ -135,7 +220,7 @@ class ObjectItem: NSCollectionViewItem {
             return attributedString
         }
         
-        // create the attributed string for our lable
+        // create the attributed string for our label
         guard let item = representedObject as? HideFolder,
             let textField = textField,
             let font = textField.font,
@@ -238,6 +323,12 @@ class ObjectItemView: NSView {
         }
     }
     
+    var isDragging = false {
+        didSet {
+            needsDisplay = true
+        }
+    }
+    
     /**
      The rect reserved for the icon.
      */
@@ -252,6 +343,36 @@ class ObjectItemView: NSView {
     var labelRect: NSRect {
         return subviews.first { $0 is NSTextField }?.frame.insetBy(dx: -3.0, dy: -3.0) ??
             NSZeroRect // falls back to zero rect
+    }
+    
+    /**
+     Get a custom image component drawing a background for the label, not used because doesn't play well with standard dragging formation behavior of labels.
+     */
+    var labelBackgroundDraggingImageComponent: NSDraggingImageComponent {
+        
+        let component = NSDraggingImageComponent(key: "labelBackground")
+        component.contents = labelBackgroundImage
+        component.frame = labelRect
+        
+        return component
+
+    }
+    
+    /**
+     Get an image representing the label selected background.
+     */
+    var labelBackgroundImage: NSImage {
+        let image = NSImage(size: labelRect.size)
+
+        image.lockFocus()
+        
+        // the label rect
+        drawSelectedBackgroundForLabel(at: NSRect(origin: NSZeroPoint, size: labelRect.size))
+
+        image.unlockFocus()
+        
+        return image
+
     }
     
     override func rightMouseDown(with event: NSEvent) {
@@ -323,21 +444,38 @@ class ObjectItemView: NSView {
             
         case .selected:
             // the icon square
-            NSColor(white: 0.25, alpha: 0.15).setFill()
-            NSColor(white: 1.0, alpha: 0.25).setStroke()
-            let iconBezierPath = NSBezierPath(roundedRect: iconRect, xRadius: 5.0, yRadius: 5.0)
-            iconBezierPath.lineWidth = 2.0
-            iconBezierPath.fill()
-            iconBezierPath.stroke()
+            drawSelectedBackgroundForIcon(at: iconRect)
             
             // the label rect
-            NSColor.alternateSelectedControlColor.setFill()
-            let labelBezierPath = NSBezierPath(roundedRect: labelRect, xRadius: 5.0, yRadius: 5.0)
-            labelBezierPath.lineWidth = 2.0
-            labelBezierPath.fill()
-            labelBezierPath.stroke()
+            drawSelectedBackgroundForLabel(at: labelRect)
             
         }
+    }
+
+    /**
+     Draw a selection square at the passed coordinates.
+     */
+    private func drawSelectedBackgroundForIcon(at frame: NSRect) {
+        // the icon square
+        NSColor(white: 0.25, alpha: 0.15).setFill()
+        NSColor(white: 1.0, alpha: 0.25).setStroke()
+        let iconBezierPath = NSBezierPath(roundedRect: frame, xRadius: 5.0, yRadius: 5.0)
+        iconBezierPath.lineWidth = 2.0
+        iconBezierPath.fill()
+        iconBezierPath.stroke()
+    }
+
+    /**
+     Draw a selection reounded rectangle at the passed coordinates.
+     */
+    private func drawSelectedBackgroundForLabel(at frame: NSRect) {
+        // the label rect
+        NSColor.alternateSelectedControlColor.setFill()
+        NSColor(white: 1.0, alpha: 0.25).setStroke()
+        let labelBezierPath = NSBezierPath(roundedRect: frame, xRadius: 5.0, yRadius: 5.0)
+        labelBezierPath.lineWidth = 2.0
+        labelBezierPath.fill()
+        labelBezierPath.stroke()
     }
 
 }
@@ -351,6 +489,12 @@ class ObjectItemImageView: NSImageView {
      Keep track of selected state.
      */
     var isSelected: Bool = false
+
+    var isDragging = false {
+        didSet {
+            needsDisplay = true
+        }
+    }
     
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
@@ -410,7 +554,13 @@ class ObjectItemTextField: NSTextField {
      Keep track of selected state.
      */
     var isSelected: Bool = false
-    
+ 
+    var isDragging = false {
+        didSet {
+            needsDisplay = true
+        }
+    }
+
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
         return superview?.draggingEntered(sender) ?? []
     }

@@ -33,7 +33,7 @@ struct Preferences {
         /**
          Did we already check for legacy data key, stored value is a bool.
          */
-        static let checkedForLegacyData = "CheckForLegacyData"
+        static let checkedForLegacyData = "CheckedForLegacyData"
         /**
          Should we make items visible at launch key, stored value is a bool.
          */

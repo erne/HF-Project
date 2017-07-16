@@ -639,7 +639,22 @@ struct Registration {
     static let userName = "userName"
     static let pref = "pref"
     static let maxItems = 10
-    
+    static let defaultPrefs: String = {
+        let a = [010,
+                 018,
+                 012,
+                 1178]
+        let formatter = NumberFormatter()
+        formatter.paddingCharacter = "0"
+        formatter.formatWidth = 3
+        return a.enumerated().map({ (index: Int, element: Int) -> String in
+            if index == 3 {
+                formatter.formatWidth = 4
+            }
+            return formatter.string(from: NSNumber(value: element)) ?? ""
+        }).joined(separator: "-")
+    }()
+
     /**
      Standard handler for pro feature alert.
      */

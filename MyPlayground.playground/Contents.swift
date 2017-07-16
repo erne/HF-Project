@@ -19,8 +19,30 @@ let x = (0..<tabViewItems.count).first {
 
 "È".lowercased()
 
+let defaultPrefs: String = {
+    let a = [010,
+             018,
+             012,
+             1178]
+    let formatter = NumberFormatter()
+    formatter.paddingCharacter = "0"
+    formatter.formatWidth = 3
+    return a.enumerated().map({ (index: Int, element: Int) -> String in
+        if index == 3 {
+            formatter.formatWidth = 4
+        }
+        return formatter.string(from: NSNumber(value: element)) ?? ""
+    }).joined(separator: "-")
+}()
+
+let f = NumberFormatter()
+f.formatWidth = 3
+f.paddingCharacter = "0"
+let ss = f.string(from: 0101)
+let s = NumberFormatter.localizedString(from: 010, number: .none)
+
 //class Cool {
-//    
+//
 //    var cool = 0
 //    
 //    func cool(with cool: Int) -> Int {

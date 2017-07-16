@@ -103,7 +103,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
             return nil
         }
-
+        
     }
     
     /**
@@ -154,7 +154,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let controller = storyboard.instantiateController(withIdentifier: StoryboardId.sharewareReminderController) as! SharewareReminderController
         return controller
     }
-
+    
     /**
      Getter for the password controller, will die as soon as dismissed.
      */
@@ -198,7 +198,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
      A timer for checking version automatically.
      */
     fileprivate var versionCheckTimer: Timer?
-
+    
     // MARK: - Life cycle
     
     override init() {
@@ -219,13 +219,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         ValueTransformer.setValueTransformer(BoolToVisibleStringValueTransformer(), forName: NSValueTransformerName("BoolToVisibleStringValueTransformer"))
         
         // fancy class instantiation seems to be a swift 3.1 thing
-//        [SizeToDoubleTransformer.self,
-//        PointToStringValueTransformer.self,
-//        BoolToVisibleStringValueTransformer.self].forEach {
-//            if let className = $0.className().components(separatedBy: ".").last {
-//                ValueTransformer.setValueTransformer($0.init(), forName: NSValueTransformerName(className))
-//            }
-//        }
+        //        [SizeToDoubleTransformer.self,
+        //        PointToStringValueTransformer.self,
+        //        BoolToVisibleStringValueTransformer.self].forEach {
+        //            if let className = $0.className().components(separatedBy: ".").last {
+        //                ValueTransformer.setValueTransformer($0.init(), forName: NSValueTransformerName(className))
+        //            }
+        //        }
         
     }
     
@@ -236,7 +236,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         isCool = checkPreferences(at: coolFileUrl)
         
         // then check for legacy data, this could overwrite the isCool var
-//        defaults.set(false, forKey: Preferences.Key.checkedForLegacyData) // TEST!
+        //        defaults.set(false, forKey: Preferences.Key.checkedForLegacyData) // TEST!
         if !defaults.bool(forKey: Preferences.Key.checkedForLegacyData) {
             // this is a one time check so set the flag
             defaults.set(true, forKey: Preferences.Key.checkedForLegacyData)
@@ -250,7 +250,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             // shareware
             showSharewareReminder()
         }
-
+        
         // version check prefs
         
         if defaults.bool(forKey: Preferences.Key.autoCheckForUpdates) {
@@ -265,7 +265,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         setupAndCheckPassword()
         
     }
-
+    
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         // Time to show our main window
         controller.showWindow(nil)
@@ -303,7 +303,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     // return here
                     return .terminateLater
                 }
-             }
+            }
         }
         
         // no delay needed, save & quit right away
@@ -315,7 +315,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return .terminateLater
         
     }
-
+    
     // MARK: - Observation
     
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
@@ -339,7 +339,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     @IBAction func openUrl(_ sender: Any) {
         // the sender tag will determine which URL
-        Link.openUrl(forTag: (sender as AnyObject).tag)        
+        Link.openUrl(forTag: (sender as AnyObject).tag)
     }
     
     /**
@@ -443,13 +443,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             requirePassword = value
         }
     }
-
+    
     /**
      Set up password and request it if required.
      */
     private func setupAndCheckPassword() {
         passwordRequired = requirePassword
-
+        
         if !passwordRequired && legacyPassword != nil {
             // if password required for legacy data set it here
             updatePassword(newPassword: legacyPassword)
@@ -477,9 +477,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         }
-
+        
     }
-
+    
     // MARK: - Core Data stack
     
     /**
@@ -492,12 +492,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var managedObjectContext: NSManagedObjectContext = {
         return self.coreDataManager.managedObjectContext
     }()
-
+    
     func windowWillReturnUndoManager(window: NSWindow) -> UndoManager? {
         // Returns the NSUndoManager for the application. In this case, the manager returned is that of the managed object context for the application.
         return managedObjectContext.undoManager
     }
-
+    
     /**
      This private function will handle saving and quitting the app.
      */
@@ -525,9 +525,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             
             
         }
-
+        
     }
-
+    
     // MARK: Registration
     
     private func unCool() {
@@ -541,9 +541,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
         // remove the registration file
         removePrefsInfo()
-
+        
     }
-
+    
     /**
      Remove the registration file.
      */
@@ -551,7 +551,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // ignore error, if any
         try? FileManager().removeItem(at: coolFileUrl)
     }
-
+    
     /**
      Attempt to register the app with the data in the passed dictionary.
      - parameter dictionary
@@ -584,9 +584,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             userName = ""
             return false
         }
-
+        
     }
-
+    
 }
 
 // MARK: - Version Check
@@ -645,11 +645,11 @@ extension AppDelegate: VersionCheckDelegate {
     }
     
     // MARK: - Version Check delegate
-
+    
     func versionCheckCompleteNotification(_ notification: Notification) {
         // get the version dictionary
         guard let versionDictionary = notification.userInfo as? [String: Any] else { return }
-     
+        
         // look for an error object in it
         if let error = versionDictionary[VersionCheck.Key.error] as? VersionCheckError {
             // error found, display it in an alert
@@ -695,9 +695,9 @@ extension AppDelegate {
         // get user name
         if !isCool,
             let legacyUserName = LegacySupport.legacyUserName() {
-            // legacy registration detected, let's register the user with a default serial
+            // legacy Aquatic registration detected, let's register the user with a default serial
             isCool = cool(with: [Registration.userName: legacyUserName,
-                                 Registration.pref: "010-018-012-1178"])
+                                 Registration.pref: Registration.defaultPrefs])
         }
         
         // get legacy data
@@ -707,8 +707,12 @@ extension AppDelegate {
         if let password = legacyData[kPassword] as? String,
             !password.isEmpty {
             // Legacy HF was password protected, use it for updated app.
-//            print("Legacy password detected")
-            //            requirePassword = true
+            // assume it is registered if older version before Aquating license is being updated
+            if !isCool {
+                isCool = cool(with: [Registration.userName: "",
+                                     Registration.pref: Registration.defaultPrefs])
+            }
+            // print("Legacy password detected")
             legacyPassword = password
         }
         
@@ -769,7 +773,7 @@ extension AppDelegate {
         }
         
     }
-
+    
 }
 
 struct LegacySupport {
@@ -855,7 +859,7 @@ struct LegacySupport {
             .replacingOccurrences(of: "</file>", with: "</data>")
             .replacingOccurrences(of: "<real>", with: "<string>")
             .replacingOccurrences(of: "</real>", with: "</string>").replacingOccurrences(of: "<null/>", with: "<false/>")
-
+        
         return xmlString.data(using: .utf8)
     }
     

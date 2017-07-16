@@ -1011,7 +1011,7 @@ extension ViewController: HideFoldersControllerDelegate {
             })
             else { return}
         
-        DispatchQueue.main.async {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             self.setHidden(false, hideFolders: objects)
         }
     }
@@ -1435,6 +1435,19 @@ class ContentViewController: NSViewController, DeleteDelegate {
         
     }
     
+    // MARK: - Toolbar
+    
+    override func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
+        switch item.itemIdentifier {
+        case WindowController.ToolbarIdentifier.hideButton,
+             WindowController.ToolbarIdentifier.showButton:
+            // just call the view controller implementation
+            return viewController.validateToolbarItem(item)
+        default:
+            return true
+        }
+    }
+
 }
 
 // MARK: - Alert delegate
@@ -1710,18 +1723,18 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
         self.performSegue(withIdentifier: SegueIdentifier.viewOptionsCollectionPopoverSegue, sender: self)
     }
 
-    // MARK: - Toolbar
-    
-    override func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
-        switch item.itemIdentifier {
-        case WindowController.ToolbarIdentifier.hideButton,
-             WindowController.ToolbarIdentifier.showButton:
-            // just call the view controller implementation
-            return viewController.validateToolbarItem(item)
-        default:
-            return true
-        }
-    }
+//    // MARK: - Toolbar
+//    
+//    override func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
+//        switch item.itemIdentifier {
+//        case WindowController.ToolbarIdentifier.hideButton,
+//             WindowController.ToolbarIdentifier.showButton:
+//            // just call the view controller implementation
+//            return viewController.validateToolbarItem(item)
+//        default:
+//            return true
+//        }
+//    }
     
     // MARK: - Menus
     
@@ -2002,13 +2015,14 @@ extension CollectionViewController: NSCollectionViewDelegate {
 extension CollectionViewController: CollectionViewLayoutDelegate {
     
     func layoutAttributesForCollectionView(_ collectionView: CollectionView, layout: ItemsHolder) -> [NSCollectionViewLayoutAttributes] {
+        guard viewController.fetched else { return [] }
         
         return objects.enumerated().map { (index: Int, hideFolder: HideFolder) -> NSCollectionViewLayoutAttributes in
             let layoutAttributes = NSCollectionViewLayoutAttributes(forItemWith: IndexPath(item: index, section: 0))
             // safety net, fix eventual negative values of origin
             layoutAttributes.frame = NSMakeRect(max(0.0, hideFolder.origin.x), max(0.0, hideFolder.origin.y), layout.itemSize.width, layout.itemSize.height)
             layoutAttributes.zIndex = hideFolder.zIndex
-
+            
             return layoutAttributes
         }
         
@@ -2023,11 +2037,11 @@ extension CollectionViewController: CollectionViewLayoutDelegate {
         objects.forEach {
             $0.origin.x += offsetRatioX
             $0.origin.y += offsetRatioY
-        
+            
         }
         
     }
-
+    
 }
 
 /**

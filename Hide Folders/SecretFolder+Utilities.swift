@@ -123,7 +123,7 @@ extension SecretFolder {
     // MARK: - class constants
     
     static fileprivate let missingFileIcon = NSImage(named: "MissingFile")
-    static fileprivate let invisibleAlpha = CGFloat(0.50)
+    static let invisibleAlpha = CGFloat(0.50)
     
     public typealias Info = [URLResourceKey : Any]
     
@@ -136,16 +136,23 @@ extension SecretFolder {
     // MARK: - class methods
     
     // Separate paths declaration since overriding is not supported on extensions
+    class func keyPathsForValuesAffectingHidden() -> Set<String> {
+        // the hidden and fileInfo properties can trigger a change to the canDelete property
+        return Set([#keyPath(fileInfo)])
+    }
+
     class func keyPathsForValuesAffectingCanDelete() -> Set<String> {
         // the hidden and fileInfo properties can trigger a change to the canDelete property
-        return Set([#keyPath(hidden),
-                    #keyPath(fileInfo)])
+        return Set([#keyPath(fileInfo)])
+//        return Set([#keyPath(hidden),
+//                    #keyPath(fileInfo)])
     }
     
     class func keyPathsForValuesAffectingListIcon() -> Set<String> {
         // the hidden and fileInfo properties can trigger a change to the listIcon property
-        return Set([#keyPath(hidden),
-                    #keyPath(fileInfo)])
+        return Set([#keyPath(fileInfo)])
+//        return Set([#keyPath(hidden),
+//                    #keyPath(fileInfo)])
     }
     
     class func keyPathsForValuesAffectingName() -> Set<String> {
@@ -1063,7 +1070,7 @@ extension SecretFolder: FileWatcherDelegate {
      The URL for which the event was dtetected.
      */
     func fileWatcher(_ fileWatcher: FileWatcher, detected event: DispatchSource.FileSystemEvent, for url: URL) {
-        print(event)
+//        print(event)
         
         if event.contains(.delete) {
             // deletion could happen while some application is writing safely to URL, so check for its existence
