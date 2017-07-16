@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="12118" systemVersion="16F73" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="11762" systemVersion="15G1510" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="12118"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="11762"/>
         <capability name="Alignment constraints to the first baseline" minToolsVersion="6.0"/>
         <capability name="Alignment constraints with different attributes" minToolsVersion="5.1"/>
         <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
@@ -339,7 +339,7 @@ CA
                                     <userDefinedRuntimeAttribute type="boolean" keyPath="bottomCap" value="YES"/>
                                 </userDefinedRuntimeAttributes>
                             </customView>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5mH-4w-DHI">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5mH-4w-DHI">
                                 <rect key="frame" x="298" y="183" width="182" height="34"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="178" id="xKp-wg-jFn"/>
@@ -530,7 +530,7 @@ CA
                                     </binding>
                                 </connections>
                             </imageView>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="751" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RSG-vm-JXZ">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="751" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="RSG-vm-JXZ">
                                 <rect key="frame" x="60" y="247" width="168" height="17"/>
                                 <textFieldCell key="cell" truncatesLastVisibleLine="YES" sendsActionOnEndEditing="YES" title="Label" id="iYM-hy-PEN">
                                     <font key="font" metaFont="systemBold"/>
@@ -583,7 +583,7 @@ CA
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                             </scrollView>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="751" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wEf-RB-qsB">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="wEf-RB-qsB">
                                 <rect key="frame" x="60" y="225" width="168" height="14"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Label" id="vv7-tN-1ff">
                                     <font key="font" metaFont="smallSystem"/>
@@ -645,7 +645,7 @@ IA
                                 </constraints>
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" image="NSApplicationIcon" id="Ptk-oj-xcC"/>
                             </imageView>
-                            <textField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NrO-0e-nML">
+                            <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="NrO-0e-nML">
                                 <rect key="frame" x="296" y="223" width="108" height="17"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Hide Folder Pro" id="yIr-jw-ez9">
                                     <font key="font" metaFont="systemBold"/>
@@ -687,7 +687,7 @@ IA
                                                         <action selector="buy:" target="00l-QX-jVh" id="pUU-iO-tS8"/>
                                                     </connections>
                                                 </button>
-                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bzZ-7j-asa">
+                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bzZ-7j-asa">
                                                     <rect key="frame" x="75" y="101" width="107" height="17"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Enter your name:" id="U2W-Lu-0rA">
                                                         <font key="font" metaFont="system"/>
@@ -695,7 +695,7 @@ IA
                                                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                     </textFieldCell>
                                                 </textField>
-                                                <textField toolTip="enter your name" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ca1-DH-eJf">
+                                                <textField toolTip="enter your name" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ca1-DH-eJf">
                                                     <rect key="frame" x="73" y="71" width="231" height="22"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="cvD-li-8E7">
                                                         <font key="font" metaFont="system"/>
@@ -706,7 +706,7 @@ IA
                                                         <outlet property="delegate" destination="00l-QX-jVh" id="fxo-iW-hvq"/>
                                                     </connections>
                                                 </textField>
-                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YnP-Jm-Puz">
+                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="YnP-Jm-Puz">
                                                     <rect key="frame" x="75" y="48" width="174" height="17"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Enter your registraton code:" id="0YC-5R-AXs">
                                                         <font key="font" metaFont="system"/>
@@ -714,7 +714,7 @@ IA
                                                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                     </textFieldCell>
                                                 </textField>
-                                                <textField toolTip="enter registration code" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="m2b-Bp-PlH">
+                                                <textField toolTip="enter registration code" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="m2b-Bp-PlH">
                                                     <rect key="frame" x="73" y="18" width="231" height="22"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="r0G-3G-X9T">
                                                         <font key="font" metaFont="system"/>
@@ -751,7 +751,7 @@ IA
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="169"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
-                                                <textField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="LlP-T1-CjU">
+                                                <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="LlP-T1-CjU">
                                                     <rect key="frame" x="122" y="132" width="76" height="17"/>
                                                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="User Name" id="D2v-yT-3ya">
                                                         <font key="font" metaFont="system"/>
@@ -762,7 +762,7 @@ IA
                                                         <binding destination="00l-QX-jVh" name="value" keyPath="appDelegate.userName" id="4Es-Md-4c6"/>
                                                     </connections>
                                                 </textField>
-                                                <textField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="p2V-Gv-dJj">
+                                                <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="p2V-Gv-dJj">
                                                     <rect key="frame" x="129" y="86" width="63" height="14"/>
                                                     <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="App Name" id="bTZ-p7-9gt">
                                                         <font key="font" metaFont="smallSystem"/>
@@ -858,7 +858,7 @@ IA
                                                     <binding destination="eb3-Qy-Oa9" name="value" keyPath="values.AutoCheckForUpdates" id="B5D-sp-rLs"/>
                                                 </connections>
                                             </button>
-                                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="pNW-Hl-lFY">
+                                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="pNW-Hl-lFY">
                                                 <rect key="frame" x="15" y="0.0" width="82" height="14"/>
                                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Update status:" id="rqN-yk-Ujp">
                                                     <font key="font" metaFont="smallSystem"/>
@@ -920,7 +920,7 @@ IA
                                             <real value="3.4028234663852886e+38"/>
                                         </customSpacing>
                                     </stackView>
-                                    <textField verticalHuggingPriority="750" setsMaxLayoutWidthAtFirstLayout="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="W5i-2u-KDq">
+                                    <textField verticalHuggingPriority="750" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="W5i-2u-KDq">
                                         <rect key="frame" x="15" y="0.0" width="211" height="28"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="28" id="ebs-nC-lK8"/>
@@ -1081,14 +1081,14 @@ IA
                                         <action selector="showSelection:" target="Oky-zY-oP4" id="4HN-Dz-Jga"/>
                                     </connections>
                                 </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="E28B820E-6FC2-45F8-B17A-7E34F5367A1E" explicitItemIdentifier="com.altomac.passwordToolbarCheckButton" label="Password" paletteLabel="Password" image="toolbarItem:7j1-Av-sez:image" id="7j1-Av-sez" customClass="ControlToolbarItem" customModule="Hide_Folders" customModuleProvider="target">
+                                <toolbarItem implicitItemIdentifier="E28B820E-6FC2-45F8-B17A-7E34F5367A1E" explicitItemIdentifier="com.altomac.passwordToolbarCheckButton" label="Password" paletteLabel="Password" image="7941353F-B0DF-465D-A419-8AF5CEB42837" id="7j1-Av-sez" customClass="ControlToolbarItem" customModule="Hide_Folders" customModuleProvider="target">
                                     <nil key="toolTip"/>
                                     <size key="minSize" width="135" height="18"/>
                                     <size key="maxSize" width="135" height="18"/>
                                     <button key="view" id="RKK-do-EyE">
                                         <rect key="frame" x="0.0" y="14" width="135" height="18"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                        <buttonCell key="cell" type="bevel" title="Require Password" bezelStyle="regularSquare" image="toolbarItem:7j1-Av-sez:image" imagePosition="left" state="on" inset="2" id="Wyl-2a-YYr">
+                                        <buttonCell key="cell" type="bevel" title="Require Password" bezelStyle="regularSquare" image="7941353F-B0DF-465D-A419-8AF5CEB42837" imagePosition="left" state="on" inset="2" id="Wyl-2a-YYr">
                                             <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                             <font key="font" metaFont="system"/>
                                         </buttonCell>
@@ -1198,7 +1198,7 @@ IA
                         <rect key="frame" x="0.0" y="0.0" width="260" height="313"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cyT-1u-8EK">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cyT-1u-8EK">
                                 <rect key="frame" x="15" y="244" width="59" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Icon Size:" id="WET-RR-rmq">
@@ -1213,14 +1213,14 @@ IA
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="FolderSmall" id="eDn-f5-x57"/>
                             </imageView>
                             <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nEc-Dx-A3m">
-                                <rect key="frame" x="40" y="216" width="174" height="18"/>
+                                <rect key="frame" x="40" y="216" width="174" height="20"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" minValue="16" maxValue="512" doubleValue="50" tickMarkPosition="below" numberOfTickMarks="9" sliderType="linear" id="3zI-h4-p7g"/>
                                 <connections>
                                     <binding destination="5XE-bg-8xL" name="value" keyPath="self.representedObject.iconSize" id="5KQ-D4-UPw"/>
                                 </connections>
                             </slider>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="t65-iB-Z7m">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="t65-iB-Z7m">
                                 <rect key="frame" x="15" y="190" width="75" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Grid Spacing:" id="QiV-lj-nOC">
@@ -1240,7 +1240,7 @@ IA
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" image="GridLargeTemplate" id="EeN-wl-dtn"/>
                             </imageView>
                             <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XYf-Up-u3a">
-                                <rect key="frame" x="40" y="162" width="174" height="18"/>
+                                <rect key="frame" x="40" y="162" width="174" height="20"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="below" numberOfTickMarks="9" sliderType="linear" id="NJd-2a-Rp2"/>
                                 <connections>
@@ -1255,7 +1255,7 @@ IA
                                 <rect key="frame" x="17" y="121" width="110" height="18"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="igV-2Q-1Ft">
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="igV-2Q-1Ft">
                                         <rect key="frame" x="-2" y="2" width="55" height="14"/>
                                         <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Text Size:" id="fQu-Uj-zmU">
                                             <font key="font" metaFont="smallSystem"/>
@@ -1294,7 +1294,7 @@ IA
                                     <real value="3.4028234663852886e+38"/>
                                 </customSpacing>
                             </stackView>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kvx-O9-Uak">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kvx-O9-Uak">
                                 <rect key="frame" x="15" y="277" width="59" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Sort by:" id="ASv-pz-fO0">
@@ -1401,7 +1401,7 @@ IA
                                                         <action selector="backgroundImageAction:" target="5XE-bg-8xL" id="pwy-y9-zop"/>
                                                     </connections>
                                                 </imageView>
-                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5jZ-iQ-QU4">
+                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5jZ-iQ-QU4">
                                                     <rect key="frame" x="18" y="2" width="94" height="11"/>
                                                     <textFieldCell key="cell" controlSize="mini" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Drag an image here" id="lYp-Jn-rPJ">
                                                         <font key="font" metaFont="miniSystem"/>
@@ -1510,7 +1510,7 @@ IA
                         <rect key="frame" x="0.0" y="0.0" width="260" height="234"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MwB-Um-JF8">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MwB-Um-JF8">
                                 <rect key="frame" x="15" y="198" width="59" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Sort by:" id="fOE-RJ-olj">
@@ -1545,7 +1545,7 @@ IA
                                 <rect key="frame" x="10" y="185" width="243" height="5"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             </box>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Ws-Rv-OZL">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Ws-Rv-OZL">
                                 <rect key="frame" x="15" y="138" width="59" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Icon Size:" id="7s0-Qa-rrp">
@@ -1581,7 +1581,7 @@ IA
                                     <action selector="iconSizeRadioAction:" target="XiM-1e-Iox" id="FD5-0O-NW8"/>
                                 </connections>
                             </button>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="07d-Qc-zYA">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="07d-Qc-zYA">
                                 <rect key="frame" x="15" y="66" width="59" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Text Size:" id="CU5-BE-cf1">
@@ -1675,7 +1675,7 @@ IA
                                                     <sortDescriptor key="sortDescriptorPrototype" selector="localizedCaseInsensitiveCompare" sortKey="name"/>
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                     <prototypeCellViews>
-                                                        <tableCellView id="C9f-fE-CEH">
+                                                        <tableCellView id="C9f-fE-CEH" customClass="HideFolderTableCellView" customModule="Hide_Folders" customModuleProvider="target">
                                                             <rect key="frame" x="1" y="1" width="355" height="45"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
@@ -1686,10 +1686,10 @@ IA
                                                                     </constraints>
                                                                     <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="NSActionTemplate" id="DjT-Da-3BK"/>
                                                                     <connections>
-                                                                        <binding destination="C9f-fE-CEH" name="value" keyPath="objectValue.listIcon" id="eyP-mA-fmN"/>
+                                                                        <binding destination="C9f-fE-CEH" name="value" keyPath="objectValue.icon" id="v8d-Lq-Wbd"/>
                                                                     </connections>
                                                                 </imageView>
-                                                                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" placeholderIntrinsicWidth="272" placeholderIntrinsicHeight="39" allowsExpansionToolTips="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZeO-23-I8n">
+                                                                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" placeholderIntrinsicWidth="272" placeholderIntrinsicHeight="39" allowsExpansionToolTips="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZeO-23-I8n">
                                                                     <rect key="frame" x="48" y="3" width="306" height="39"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="hWM-Rw-Mbd" customClass="VerticalCenterTextFieldCell" customModule="Hide_Folders" customModuleProvider="target">
                                                                         <font key="font" metaFont="system"/>
@@ -1735,7 +1735,7 @@ IA
                                                             <rect key="frame" x="359" y="1" width="120" height="45"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
-                                                                <textField identifier="Status" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="asM-pm-o7s">
+                                                                <textField identifier="Status" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="asM-pm-o7s">
                                                                     <rect key="frame" x="1" y="14" width="45" height="17"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Visible" id="bwF-BC-FXR">
                                                                         <font key="font" metaFont="system"/>
@@ -1812,7 +1812,7 @@ IA
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableHeaderView>
                             </scrollView>
-                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Gu2-2q-uUp" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
+                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gu2-2q-uUp" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
                                 <rect key="frame" x="65" y="49" width="354" height="240"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="350" id="6Ob-0T-jLf"/>
@@ -1830,7 +1830,7 @@ IA
                             <customView translatesAutoresizingMaskIntoConstraints="NO" id="0xx-fC-TO0">
                                 <rect key="frame" x="0.0" y="0.0" width="483" height="30"/>
                                 <subviews>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RI6-Y3-iCE">
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="RI6-Y3-iCE">
                                         <rect key="frame" x="221" y="7" width="41" height="17"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Label" id="nCL-k0-Hgg">
                                             <font key="font" metaFont="system"/>
@@ -2101,7 +2101,7 @@ Gw
                                 </constraints>
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="NSApplicationIcon" id="PB2-9e-BkJ"/>
                             </imageView>
-                            <secureTextField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="a9g-Ge-wBU">
+                            <secureTextField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="a9g-Ge-wBU">
                                 <rect key="frame" x="116" y="61" width="308" height="22"/>
                                 <secureTextFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="CO3-Hl-jj8">
                                     <font key="font" metaFont="system"/>
@@ -2112,7 +2112,7 @@ Gw
                                     </allowedInputSourceLocales>
                                 </secureTextFieldCell>
                             </secureTextField>
-                            <textField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="UCn-nl-h22">
+                            <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="UCn-nl-h22">
                                 <rect key="frame" x="114" y="91" width="168" height="17"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Please enter the password:" id="jiO-GI-LEw">
                                     <font key="font" metaFont="system"/>
@@ -2196,7 +2196,7 @@ Gw
                                 <rect key="frame" x="0.0" y="0.0" width="485" height="30"/>
                                 <subviews>
                                     <slider verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ZE1-ga-bO3">
-                                        <rect key="frame" x="339" y="7" width="92" height="15"/>
+                                        <rect key="frame" x="339" y="6" width="92" height="17"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="92" id="XEF-xD-zfE"/>
                                         </constraints>
@@ -2205,7 +2205,7 @@ Gw
                                             <binding destination="Iv1-Ti-71W" name="value" keyPath="collectionViewManager.iconSize" id="NPe-Uk-QCH"/>
                                         </connections>
                                     </slider>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="n0m-Aq-OZf">
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="n0m-Aq-OZf">
                                         <rect key="frame" x="222" y="7" width="41" height="17"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Label" id="MdR-up-ck4">
                                             <font key="font" metaFont="system"/>
@@ -2254,7 +2254,7 @@ Gw
                                     <constraint firstItem="n0m-Aq-OZf" firstAttribute="centerX" secondItem="S8y-Ag-fDa" secondAttribute="centerX" id="sFI-qi-qke"/>
                                 </constraints>
                             </customView>
-                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Mqo-6z-sNk" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
+                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Mqo-6z-sNk" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
                                 <rect key="frame" x="66" y="49" width="354" height="240"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="350" id="mef-yb-bjV"/>
@@ -2362,7 +2362,7 @@ Gw
                                             <constraint firstAttribute="height" constant="1" id="gEP-aw-uaw"/>
                                         </constraints>
                                     </box>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ou7-eF-cl1">
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Ou7-eF-cl1">
                                         <rect key="frame" x="85" y="106" width="135" height="18"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Unlock Pro Features" id="rem-tY-MWN">
                                             <font key="font" metaFont="system" size="14"/>
@@ -2370,7 +2370,7 @@ Gw
                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lrO-Cr-Yac">
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="lrO-Cr-Yac">
                                         <rect key="frame" x="85" y="68" width="184" height="18"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Enable Password Protection" id="kvA-AY-94R">
                                             <font key="font" metaFont="system" size="14"/>
@@ -2378,7 +2378,7 @@ Gw
                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DGp-eu-dxO">
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="DGp-eu-dxO">
                                         <rect key="frame" x="85" y="26" width="251" height="18"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Unlimited Number of Files and Folders" id="tzD-ku-Bfe">
                                             <font key="font" metaFont="system" size="14"/>
@@ -2481,7 +2481,7 @@ DQ
                                     <action selector="registerAction:" target="t1Q-9n-jnC" id="1ln-iT-AgU"/>
                                 </connections>
                             </button>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cIp-eU-eX2">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cIp-eU-eX2">
                                 <rect key="frame" x="162" y="208" width="258" height="24"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Upgrade to Hide Folders Pro" id="Wnb-9I-Ad8">
                                     <font key="font" metaFont="system" size="20"/>
@@ -2497,7 +2497,7 @@ DQ
                                 <rect key="frame" x="537" y="147" width="110" height="110"/>
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="blueBadge" id="bk0-Zg-8JA"/>
                             </imageView>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" setsMaxLayoutWidthAtFirstLayout="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NV0-na-Afz">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NV0-na-Afz">
                                 <rect key="frame" x="559" y="176" width="67" height="51"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="center" title="HIDE FOLDERS PRO" id="U4W-w1-LTd">
                                     <font key="font" metaFont="system"/>
@@ -2537,6 +2537,25 @@ DQ
         </scene>
     </scenes>
     <resources>
+        <image name="7941353F-B0DF-465D-A419-8AF5CEB42837" width="18" height="18">
+            <mutableData key="keyedArchiveRepresentation">
+YnBsaXN0MDDUAQIDBAUGW1xYJHZlcnNpb25YJG9iamVjdHNZJGFyY2hpdmVyVCR0b3ASAAGGoK8QFwcI
+ERYbHCc0NTY3ODk6O0JDRElMT1VYVSRudWxs1AkKCwwNDg8QViRjbGFzc1xOU0ltYWdlRmxhZ3NWTlNS
+ZXBzV05TQ29sb3KAFhIAwwAAgAKAFNISCRMVWk5TLm9iamVjdHOhFIADgBPSEgkXGqIYGYAEgAWAEhAA
+1h0eHwkgISIbIyQlJlZOU1NpemVfEA9OU0JpdHNQZXJTYW1wbGVfEBBOU0NvbG9yU3BhY2VOYW1lWk5T
+SGFzQWxwaGFfEBROU0NvcmVVSUltYWdlT3B0aW9uc4APgBCAEQmABtMoEgkpLjNXTlMua2V5c6QqKywt
+gAeACIAJgAqkLxgxMoALgASADIANgA5Uc2l6ZVV2YWx1ZVVzdGF0ZVZ3aWRnZXRXcmVndWxhclZub3Jt
+YWxYY2hlY2tib3jSPD0+P1okY2xhc3NuYW1lWCRjbGFzc2VzXxATTlNNdXRhYmxlRGljdGlvbmFyeaM+
+QEFcTlNEaWN0aW9uYXJ5WE5TT2JqZWN0WHsxOCwgMTh9XxAZTlNDYWxpYnJhdGVkUkdCQ29sb3JTcGFj
+ZdI8PUVGXxAQTlNDb3JlVUlJbWFnZVJlcKNHSEFfEBBOU0NvcmVVSUltYWdlUmVwWk5TSW1hZ2VSZXDS
+PD1KS1dOU0FycmF5okpB0jw9TU5eTlNNdXRhYmxlQXJyYXmjTUpB01BRCVJTVFdOU1doaXRlXE5TQ29s
+b3JTcGFjZUQwIDAAEAOAFdI8PVZXV05TQ29sb3KiVkHSPD1ZWldOU0ltYWdlollBXxAPTlNLZXllZEFy
+Y2hpdmVy0V1eVHJvb3SAAQAIABEAGgAjAC0AMgA3AFEAVwBgAGcAdAB7AIMAhQCKAIwAjgCTAJ4AoACi
+AKQAqQCsAK4AsACyALQAwQDIANoA7QD4AQ8BEQETARUBFgEYAR8BJwEsAS4BMAEyATQBOQE7AT0BPwFB
+AUMBSAFOAVQBWwFjAWoBcwF4AYMBjAGiAaYBswG8AcUB4QHmAfkB/QIQAhsCIAIoAisCMAI/AkMCSgJS
+Al8CZAJmAmgCbQJ1AngCfQKFAogCmgKdAqIAAAAAAAACAQAAAAAAAABfAAAAAAAAAAAAAAAAAAACpA
+</mutableData>
+        </image>
         <image name="Altomac" width="252" height="40"/>
         <image name="BigUpdatesIcon" width="128" height="128"/>
         <image name="FolderLarge" width="21" height="21"/>
@@ -2559,27 +2578,6 @@ DQ
         <image name="icon_license" width="32" height="32"/>
         <image name="icon_step_01" width="33" height="33"/>
         <image name="icon_step_02" width="33" height="33"/>
-        <image name="toolbarItem:7j1-Av-sez:image" width="18" height="18">
-            <mutableData key="keyedArchiveRepresentation">
-YnBsaXN0MDDUAQIDBAUGZWZYJHZlcnNpb25YJG9iamVjdHNZJGFyY2hpdmVyVCR0b3ASAAGGoK8QGQcI
-ERYbHCo3ODk6Ozw9PkVGR0tPVFdaX2JVJG51bGzUCQoLDA0ODxBWJGNsYXNzXE5TSW1hZ2VGbGFnc1ZO
-U1JlcHNXTlNDb2xvcoAYEgDDAACAAoAW0hIJExVaTlMub2JqZWN0c6EUgAOAFdISCRcaohgZgASABYAU
-EADYHQkeHyAhIiMkJSYbGycoKVZOU1NpemVfEBBOU0NvbG9yU3BhY2VOYW1lXxAZTlNJbnRlcm5hbExh
-eW91dERpcmVjdGlvbl8QD05TQml0c1BlclNhbXBsZVxOU0NvbG9yU3BhY2VaTlNIYXNBbHBoYV8QFE5T
-Q29yZVVJSW1hZ2VPcHRpb25zgA+AE4AQgBEJgAbTKxIJLDE2V05TLmtleXOkLS4vMIAHgAiACYAKpDIY
-NDWAC4AEgAyADYAOVHNpemVVdmFsdWVVc3RhdGVWd2lkZ2V0V3JlZ3VsYXJWbm9ybWFsWGNoZWNrYm94
-0j9AQUJaJGNsYXNzbmFtZVgkY2xhc3Nlc18QE05TTXV0YWJsZURpY3Rpb25hcnmjQUNEXE5TRGljdGlv
-bmFyeVhOU09iamVjdFh7MTgsIDE4fV8QGU5TQ2FsaWJyYXRlZFJHQkNvbG9yU3BhY2XSSAlJSlROU0lE
-EAGAEtI/QExNXE5TQ29sb3JTcGFjZaJORFxOU0NvbG9yU3BhY2XSP0BQUV8QEE5TQ29yZVVJSW1hZ2VS
-ZXCjUlNEXxAQTlNDb3JlVUlJbWFnZVJlcFpOU0ltYWdlUmVw0j9AVVZXTlNBcnJheaJVRNI/QFhZXk5T
-TXV0YWJsZUFycmF5o1hVRNNbIQlcXV5XTlNXaGl0ZUQwIDAAEAOAF9I/QGBhV05TQ29sb3KiYETSP0Bj
-ZFdOU0ltYWdlomNEXxAPTlNLZXllZEFyY2hpdmVy0WdoVHJvb3SAAQAIABEAGgAjAC0AMgA3AFMAWQBi
-AGkAdgB9AIUAhwCMAI4AkACVAKAAogCkAKYAqwCuALAAsgC0ALYAxwDOAOEA/QEPARwBJwE+AUABQgFE
-AUYBRwFJAVABWAFdAV8BYQFjAWUBagFsAW4BcAFyAXQBeQF/AYUBjAGUAZsBpAGpAbQBvQHTAdcB5AHt
-AfYCEgIXAhwCHgIgAiUCMgI1AkICRwJaAl4CcQJ8AoECiQKMApECoAKkAqsCswK4AroCvALBAskCzALR
-AtkC3ALuAvEC9gAAAAAAAAIBAAAAAAAAAGkAAAAAAAAAAAAAAAAAAAL4A
-</mutableData>
-        </image>
     </resources>
     <inferredMetricsTieBreakers>
         <segue reference="kNN-pZ-VHX"/>

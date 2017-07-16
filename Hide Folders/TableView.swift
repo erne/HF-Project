@@ -115,6 +115,56 @@ class TableView: NSTableView, KeydownDeleteHandler {
     
 }
 
+class HideFolderTableCellView: NSTableCellView {
+
+    /**
+     An observer watching for the hidden state of the represented Hide Folder object
+     */
+    var hiddenObserver: HiddenObserver?
+    
+    override var objectValue: Any? {
+        willSet {
+            guard let hideFolder = newValue as? HideFolder else { return }
+            
+            // update alpha
+            updateViewAlpha(hideFolder.hidden)
+        }
+        didSet {
+            // observe the hidden prop of new object, if any
+            if let hideFolder = objectValue as? HideFolder {
+                // set up an observer
+                hiddenObserver = HiddenObserver(hideFolder) { hidden in
+                    self.updateViewAlpha(hidden, animate: true)
+                }
+            } else {
+                // destroy the observer thus clearing any previous observation
+                hiddenObserver = nil
+            }
+        }
+    }
+    
+//    /**
+//     Set the appropriate alpha value for the icon.
+//     - parameter hidden
+//     The hidden state of the represented Hide Folder object.
+//     - parameter animate
+//     Animate the alpha setting if true.
+//     */
+//    func updateViewAlpha(_ hidden: Bool, animate: Bool = false) {
+//        let alpha = hidden ? SecretFolder.invisibleAlpha : 1.0
+//        if animate {
+//        imageView?.animator().alphaValue = hidden ? SecretFolder.invisibleAlpha : 1.0
+//        } else {
+//            imageView?.alphaValue = alpha
+//        }
+//    }
+    
+}
+
+extension HideFolderTableCellView: DimmableViewHolder {
+    // just conform to the DimmableViewHolder protocol
+}
+
 class SizableTextTableRowView: NSTableRowView {
     
     var textSize = CGFloat(12.0)

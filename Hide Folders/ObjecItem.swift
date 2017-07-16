@@ -38,54 +38,30 @@ class SizeToDoubleTransformer: ValueTransformer {
  The object that represents an item in our collection view.
  */
 class ObjectItem: NSCollectionViewItem {
-    
-//    public static var objectLabelHeight = CGFloat(44.0)
 
-//    var objectLabelHeight: CGFloat {
-//        guard let textField = textField else { return CGFloat(44.0) }
-//        return floor(textField.bounds.height)
-//    }
-//    var objectIconOffset: CGFloat {
-//        return (LayoutGeo.objectIconInset * 2) + objectLabelHeight + 4
-//    }
+    /**
+     An observer watching for the hidden state of the represented Hide Folder object
+     */
+    var hiddenObserver: HiddenObserver?
     
-    var itemHiddenContext = 0
-
     override var representedObject: Any? {
         willSet {
             guard let hideFolder = newValue as? HideFolder else { return }
             
-            if hideFolder.hidden {
-                // update alpha
-                imageView?.alphaValue = SecretFolder.invisibleAlpha
-            }
-            
+            // update alpha
+            updateViewAlpha(hideFolder.hidden)
         }
         didSet {
-            guard let hideFolder = representedObject as? HideFolder else { return }
-            
-            // observe hidden prop
-            hideFolder.addObserver(self,
-                                   forKeyPath: HideFolder.Key.hidden,
-                                   options: .new,
-                                   context: &itemHiddenContext)
-        }
-    }
-    
-    func animateViewAlpha(_ hidden: Bool) {
-        imageView?.animator().alphaValue = hidden ? SecretFolder.invisibleAlpha : 1.0
-    }
-    
-    deinit {
-        // remove hidden prop observing
-        (representedObject as AnyObject).removeObserver(self,
-                                                         forKeyPath: HideFolder.Key.hidden)
-    }
-    
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        if context == &itemHiddenContext,
-            let hidden = change?[.newKey] as? Bool {
-            animateViewAlpha(hidden)
+            // observe the hidden prop of new object, if any
+            if let hideFolder = representedObject as? HideFolder {
+                // set up an observer
+                hiddenObserver = HiddenObserver(hideFolder) { hidden in
+                    self.updateViewAlpha(hidden, animate: true)
+                }
+            } else {
+                // destroy the observer thus clearing any previous observation
+                hiddenObserver = nil
+            }
         }
     }
     
@@ -168,7 +144,7 @@ class ObjectItem: NSCollectionViewItem {
     
     override var draggingImageComponents: [NSDraggingImageComponent] {
         // get default drgging compnents
-        let components = super .draggingImageComponents
+        let components = super.draggingImageComponents
         // make sure we got all necessary stuff (i.e. an objectItem view, a label component, a label image)
         guard let objectItemView = view as? ObjectItemView,
             let labelComponent = components.first(where: { $0.key == NSDraggingImageComponentLabelKey }),
@@ -283,6 +259,10 @@ class ObjectItem: NSCollectionViewItem {
         didChangeValue(forKey: #keyPath(attributedString))
     }
     
+}
+
+extension ObjectItem: DimmableViewHolder {
+    // just conform to the DimmableViewHolder protocol
 }
 
 /**

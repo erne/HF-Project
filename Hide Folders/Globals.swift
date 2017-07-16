@@ -805,7 +805,7 @@ struct CheckPreferences {
 // MARK: - Protocols
 
 /**
- pPotocol for a window controller delegate
+ Protocol for a window controller delegate
  */
 protocol WindowControllerDelegate {
     /**
@@ -813,3 +813,34 @@ protocol WindowControllerDelegate {
      */
     func windowControllerWillCloseWindow(_ windowController: NSWindowController)
 }
+
+protocol DimmableViewHolder {
+    var imageView: NSImageView? { get }
+    /**
+     Set the appropriate alpha value for the view.
+     - parameter dimmed
+     The hidden state of the represented Hide Folder object.
+     - parameter animate
+     Animate the alpha setting if true.
+     */
+    func updateViewAlpha(_ dimmed: Bool, animate: Bool)
+}
+
+extension DimmableViewHolder {
+    func updateViewAlpha(_ dimmed: Bool, animate: Bool = false) {
+        // make sure we got an image view
+        guard let imageView = imageView else { return }
+        // compute appropriate alpha
+        let alphaValue = dimmed ? SecretFolder.invisibleAlpha : 1.0
+        // make sure to avoid unnecessary work 
+        guard imageView.alphaValue != alphaValue else { return }
+        
+        if animate {
+            imageView.animator().alphaValue = alphaValue
+        } else {
+            imageView.alphaValue = alphaValue
+        }
+    }
+}
+
+
