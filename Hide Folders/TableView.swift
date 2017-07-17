@@ -119,6 +119,7 @@ class HideFolderTableCellView: NSTableCellView {
 
     /**
      An observer watching for the hidden state of the represented Hide Folder object
+     Tricky since it retains any reference stored to its handler.
      */
     var hiddenObserver: HiddenObserver?
     
@@ -133,29 +134,23 @@ class HideFolderTableCellView: NSTableCellView {
             // observe the hidden prop of new object, if any
             if let hideFolder = objectValue as? HideFolder {
                 // set up an observer
+                // tricky because we're storing a reference to self into its handler, must nil it to let HideFolderTableCellView be deallocated
                 hiddenObserver = HiddenObserver(hideFolder) { hidden in
                     self.updateViewAlpha(hidden, animate: true)
                 }
             } else {
-                // destroy the observer thus clearing any previous observation
+                // destroy the observer thus clearing any previous observation and ensuring HideFolderTableCellView can be deallocated
                 hiddenObserver = nil
             }
         }
     }
     
-//    /**
-//     Set the appropriate alpha value for the icon.
-//     - parameter hidden
-//     The hidden state of the represented Hide Folder object.
-//     - parameter animate
-//     Animate the alpha setting if true.
-//     */
-//    func updateViewAlpha(_ hidden: Bool, animate: Bool = false) {
-//        let alpha = hidden ? SecretFolder.invisibleAlpha : 1.0
-//        if animate {
-//        imageView?.animator().alphaValue = hidden ? SecretFolder.invisibleAlpha : 1.0
-//        } else {
-//            imageView?.alphaValue = alpha
+    // Safety net, should not be necessary since the objectValue mechanism ensures that observer is properly nulled.
+//    override func viewDidMoveToWindow() {
+//        super.viewDidMoveToWindow()
+//        if window == nil {
+//            // destroy the observer thus clearing any previous observation and ensuring HideFolderTableCellView can be deallocated
+//            hiddenObserver = nil
 //        }
 //    }
     
@@ -354,6 +349,8 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         for trackingArea in trackingAreas {
             if let _ = trackingArea.userInfo?[Identifier.invisibleButtonsCellTrackingArea] {
                 removeTrackingArea(trackingArea)
+                // call the exit event
+                invisibleButtonsCells?.forEach { $0.mouseExited() }
                 // we know we may have created just one tracking area, so no need to go on
                 break
             }

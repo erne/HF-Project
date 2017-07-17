@@ -82,24 +82,50 @@ extension URL {
         if let resources = secretFolderResources {
             do {
                 var fileInfo = resources.allValues
-                if resources.isDirectoryButNotPackage {
-                    // for folders we want some additional info to store in the dictionary
-                    
-                    // get the visible items contained at the first level of the folder into an array
-                    let fileManager = FileManager()
-                    let directoryContents = try fileManager.contentsOfDirectory(at: self, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
-                    // store the count of objects in the array in the dictionary using our custom key
-                    fileInfo[.folderContentsCount] = directoryContents.count
-                    
-                    // get an enumerator for all visible items contained in the folder AND all its nested subfolders, ignoring package bundles contents
-                    let enumerator = fileManager.enumerator(at: self, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles, .skipsPackageDescendants], errorHandler: nil)
-                    // count them
-                    var count = 0
-                    while let _ = enumerator?.nextObject() {
-                        count += 1
+                if let isDirectory = resources.isDirectory,
+                    isDirectory {
+                    // a directory, check for packages
+                    if let isPackage = resources.isPackage,
+                        isPackage {
+                        // calculate size of package
+                        let fileManager = FileManager()
+                        if let enumerator = fileManager.enumerator(at: self,
+                                                                   includingPropertiesForKeys: [.fileSizeKey,
+                                                                                                .totalFileAllocatedSizeKey]) {
+                            var totSize = Int64(0)
+                            var totAllocatedSize = Int64(0)
+                            try enumerator.forEach { element in
+                                guard let url = element as? URL else { return }
+                                let resourceValues = try url.resourceValues(forKeys: [.fileSizeKey,
+                                                                                      .totalFileAllocatedSizeKey])
+                                if let size = resourceValues.fileSize,
+                                    let allocatedSize = resourceValues.totalFileAllocatedSize {
+                                    totSize += size
+                                    totAllocatedSize += allocatedSize
+                                }
+                            }
+                            fileInfo[.fileSizeKey] = totSize
+                            fileInfo[.totalFileAllocatedSizeKey] = totAllocatedSize
+                        }
+                    } else {
+                        // for folders we want some additional info to store in the dictionary
+                        
+                        // get the visible items contained at the first level of the folder into an array
+                        let fileManager = FileManager()
+                        let directoryContents = try fileManager.contentsOfDirectory(at: self, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
+                        // store the count of objects in the array in the dictionary using our custom key
+                        fileInfo[.folderContentsCount] = directoryContents.count
+                        
+                        // get an enumerator for all visible items contained in the folder AND all its nested subfolders, ignoring package bundles contents
+                        let enumerator = fileManager.enumerator(at: self, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles, .skipsPackageDescendants], errorHandler: nil)
+                        // count them
+                        var count = 0
+                        while let _ = enumerator?.nextObject() {
+                            count += 1
+                        }
+                        // store the count in the dictionary using our custom key
+                        fileInfo[.totalFolderContentsCount] = count
                     }
-                    // store the count in the dictionary using our custom key
-                    fileInfo[.totalFolderContentsCount] = count
                 }
                 
                 return fileInfo
@@ -1074,7 +1100,6 @@ extension SecretFolder: FileWatcherDelegate {
         
         if event.contains(.delete) {
             // deletion could happen while some application is writing safely to URL, so check for its existence
-//            if let fileUrl = fileUrl,
             if FileManager().fileExists(atPath: url.path) {
                 // file still there, bail out
                 return

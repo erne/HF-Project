@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		10097D001F1BCFB700F93C50 /* HiddenObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10097CFF1F1BCFB700F93C50 /* HiddenObserver.swift */; };
+		10097D021F1CC50600F93C50 /* Observer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10097D011F1CC50600F93C50 /* Observer.swift */; };
 		100F58801E8E63450059BF08 /* FileTreeWatcherThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100F587F1E8E63450059BF08 /* FileTreeWatcherThread.swift */; };
 		100F58891E8EC3230059BF08 /* UKKQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 100F58821E8EC3230059BF08 /* UKKQueue.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		100F588A1E8EC3230059BF08 /* UKMainThreadProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 100F58831E8EC3230059BF08 /* UKMainThreadProxy.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
@@ -66,6 +67,7 @@
 
 /* Begin PBXFileReference section */
 		10097CFF1F1BCFB700F93C50 /* HiddenObserver.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HiddenObserver.swift; sourceTree = "<group>"; };
+		10097D011F1CC50600F93C50 /* Observer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Observer.swift; sourceTree = "<group>"; };
 		100F587F1E8E63450059BF08 /* FileTreeWatcherThread.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileTreeWatcherThread.swift; sourceTree = "<group>"; };
 		100F58811E8EC3230059BF08 /* Hide Folders-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Hide Folders-Bridging-Header.h"; sourceTree = "<group>"; };
 		100F58821E8EC3230059BF08 /* UKKQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UKKQueue.m; sourceTree = "<group>"; };
@@ -176,6 +178,7 @@
 			isa = PBXGroup;
 			children = (
 				10B95BA11E9D1BB0003EB94C /* File Watcher */,
+				10097D011F1CC50600F93C50 /* Observer.swift */,
 				10097CFF1F1BCFB700F93C50 /* HiddenObserver.swift */,
 				1044376E1EE300CE00CA55B8 /* Extensions.swift */,
 				1051BE9F1E79909D0049B9A6 /* Globals.swift */,
@@ -425,6 +428,7 @@
 			files = (
 				100F588C1E8EC3230059BF08 /* UKFileWatcher.m in Sources */,
 				1016F4E31EC8A9E600D018D1 /* HideFoldersController.swift in Sources */,
+				10097D021F1CC50600F93C50 /* Observer.swift in Sources */,
 				105C07671EB345DE00557CB1 /* VersionCheck.swift in Sources */,
 				10A8F4171E94E4E30060328D /* FileWatcher.swift in Sources */,
 				106A62281E5B6DDA00E870F7 /* DraggableObject.swift in Sources */,

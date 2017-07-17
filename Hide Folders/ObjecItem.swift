@@ -40,7 +40,8 @@ class SizeToDoubleTransformer: ValueTransformer {
 class ObjectItem: NSCollectionViewItem {
 
     /**
-     An observer watching for the hidden state of the represented Hide Folder object
+     An observer watching for the hidden state of the represented Hide Folder object.
+     Tricky since it retains any reference stored to its handler.
      */
     var hiddenObserver: HiddenObserver?
     
@@ -55,15 +56,23 @@ class ObjectItem: NSCollectionViewItem {
             // observe the hidden prop of new object, if any
             if let hideFolder = representedObject as? HideFolder {
                 // set up an observer
+                // tricky because we're storing a reference to self into its handler, must nil it to let ObjectItem be deallocated
                 hiddenObserver = HiddenObserver(hideFolder) { hidden in
                     self.updateViewAlpha(hidden, animate: true)
                 }
             } else {
-                // destroy the observer thus clearing any previous observation
+                // destroy the observer thus clearing any previous observation and ensuring ObjectItem can be deallocated
                 hiddenObserver = nil
             }
         }
     }
+    
+    // Safety net, should not be necessary since the represented object mechanism ensures that observer is properly nulled.
+//    override func viewDidDisappear() {
+//        super.viewDidDisappear()
+//        // destroy the observer thus clearing any previous observation and ensuring ObjectItem can be deallocated
+//        hiddenObserver = nil
+//    }
     
     /**
      Name space for useful keys.
