@@ -212,7 +212,7 @@ class IconsViewOptionsController: NSViewController {
             sender.state = NSMixedState
             // set the style representing mixed color + image background
             collectionViewManager.backgroundStyle = .colorImage
-        } else if let style = CollectionView.BackgroundStyle(rawValue: sender.tag) {
+        } else if let style = CollectionView.CollectionBackgroundStyle(rawValue: sender.tag) {
             // just set the background style
             collectionViewManager.backgroundStyle = style
         }
@@ -251,7 +251,7 @@ class IconsViewOptionsController: NSViewController {
  */
 class BackgroundStyleOptionsBox: NSBox {
     
-    var backgroundOptionRadio: [CollectionView.BackgroundStyle : NSButton] = [:]
+    var backgroundOptionRadio: [CollectionView.CollectionBackgroundStyle : NSButton] = [:]
     
     override func awakeFromNib() {
         guard let radioButtons = contentView?.subviews else {
@@ -259,7 +259,7 @@ class BackgroundStyleOptionsBox: NSBox {
         }
         radioButtons.forEach {
             if let radioButton = $0 as? NSButton {
-                if let backgroundStyle = CollectionView.BackgroundStyle(rawValue: radioButton.tag) {
+                if let backgroundStyle = CollectionView.CollectionBackgroundStyle(rawValue: radioButton.tag) {
                     backgroundOptionRadio[backgroundStyle] = radioButton
                 }
             }

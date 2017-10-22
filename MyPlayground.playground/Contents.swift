@@ -4,97 +4,96 @@ import Cocoa
 
 var str = "Hello, playground"
 
-struct TabViewItem {
-    var identifier: Any?
-}
-
-let tabViewItems = [TabViewItem(identifier: "A"),
-                    TabViewItem(identifier: "B")]
-
-let identifier = "C"
-
-let x = (0..<tabViewItems.count).first {
-    (tabViewItems[$0].identifier as? String) == identifier
-    } ?? 0
-
-"È".lowercased()
-
-let defaultPrefs: String = {
-    let a = [010,
-             018,
-             012,
-             1178]
-    let formatter = NumberFormatter()
-    formatter.paddingCharacter = "0"
-    formatter.formatWidth = 3
-    return a.enumerated().map({ (index: Int, element: Int) -> String in
-        if index == 3 {
-            formatter.formatWidth = 4
-        }
-        return formatter.string(from: NSNumber(value: element)) ?? ""
-    }).joined(separator: "-")
-}()
-
-let f = NumberFormatter()
-f.formatWidth = 3
-f.paddingCharacter = "0"
-let ss = f.string(from: 0101)
-let s = NumberFormatter.localizedString(from: 010, number: .none)
-
-class Doer: NSObject {
-    let doit: (String) -> ()
-    
-    init(_ toDo: @escaping (String) -> ()) {
-        doit = toDo
-    }
-    
-    func letsDoIt(_ string: String) {
-        doit(string)
-    }
-    
-    deinit {
-        print("doer gone")
-    }
-    
-}
-
-class Caller: NSObject {
-    var doer: Doer?
-    
-    var some: Int? {
-        willSet {
-            doer?.letsDoIt("old")
-        }
-        didSet {
-            if let _ = some {
-                doer = Doer { string in
-                    weak var weakSelf = self
-                    weakSelf?.doThis(string)
-                }
-            } else {
-                doer = nil
-            }
-            doer?.letsDoIt("new")
-        }
-    }
-    
-    func doThis(_ string: String) {
-        print("\(string) \(some)")
-    }
-    
-    deinit {
-        print("caller gone")
-    }
-    
-}
-
-var caller: Caller? = Caller()
-
-caller?.some = 2
-caller?.some = 4
-//caller?.some = nil
-
-caller = nil
+//struct TabViewItem {
+//    var identifier: Any?
+//}
+//
+//let tabViewItems = [TabViewItem(identifier: "A"),
+//                    TabViewItem(identifier: "B")]
+//
+//let identifier = "C"
+//
+//let x = (0..<tabViewItems.count).first {
+//    (tabViewItems[$0].identifier as? String) == identifier
+//    } ?? 0
+//
+//"È".lowercased()
+//
+//let defaultPrefs: String = {
+//    let a = [010,
+//             018,
+//             012,
+//             1178]
+//    let formatter = NumberFormatter()
+//    formatter.paddingCharacter = "0"
+//    formatter.formatWidth = 3
+//    return a.enumerated().map({ (index: Int, element: Int) -> String in
+//        if index == 3 {
+//            formatter.formatWidth = 4
+//        }
+//        return formatter.string(from: NSNumber(value: element)) ?? ""
+//    }).joined(separator: "-")
+//}()
+//
+//let f = NumberFormatter()
+//f.formatWidth = 3
+//f.paddingCharacter = "0"
+//let ss = f.string(from: 0101)
+//let s = NumberFormatter.localizedString(from: 010, number: .none)
+//
+//class Doer: NSObject {
+//    let doit: (String) -> ()
+//
+//    init(_ toDo: @escaping (String) -> ()) {
+//        doit = toDo
+//    }
+//
+//    func letsDoIt(_ string: String) {
+//        doit(string)
+//    }
+//
+//    deinit {
+//        print("doer gone")
+//    }
+//
+//}
+//
+//class Caller: NSObject {
+//    var doer: Doer?
+//
+//    var some: Int? {
+//        willSet {
+//            doer?.letsDoIt("old")
+//        }
+//        didSet {
+//            if let _ = some {
+//                doer = Doer { [weak self] string in
+//                    self?.doThis(string)
+//                }
+//            } else {
+//                doer = nil
+//            }
+//            doer?.letsDoIt("new")
+//        }
+//    }
+//
+//    func doThis(_ string: String) {
+//        print("\(string) \(some)")
+//    }
+//
+//    deinit {
+//        print("caller gone")
+//    }
+//
+//}
+//
+//var caller: Caller? = Caller()
+//
+//caller?.some = 2
+//caller?.some = 4
+////caller?.some = nil
+//
+//caller = nil
 
 //class Cool {
 //

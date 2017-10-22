@@ -107,7 +107,7 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
     /**
      Enum to represent the background style.
      */
-    enum BackgroundStyle: Int {
+    enum CollectionBackgroundStyle: Int {
         case white
         case color
         case image
@@ -146,7 +146,7 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
             return collectionBackgroundView?.focusRing
         }
         set {
-            collectionBackgroundView?.focusRing = focusRing
+            collectionBackgroundView?.focusRing = newValue
         }
     }
     
@@ -187,7 +187,7 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
     /**
      The background style.
      */
-    var backgroundStyle = BackgroundStyle.white {
+    var backgroundStyle = CollectionBackgroundStyle.white {
         didSet {
             guard let collectionBackgroundView = collectionBackgroundView else { return }
             switch backgroundStyle {

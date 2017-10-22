@@ -15,7 +15,11 @@ func synchronized<T>(_ lock: AnyObject, _ body: () throws -> T) rethrows -> T {
     return try body()
 }
 
-func FileTreeWatcherEventStreamCallback(streamRef: ConstFSEventStreamRef, clientCallBackInfo: UnsafeMutableRawPointer?, numEvents: size_t, eventPaths: UnsafeMutableRawPointer, eventFlags: UnsafePointer<FSEventStreamEventFlags>?, eventIds: UnsafePointer<FSEventStreamEventId>?) {
+//C function pointer signature '(ConstFSEventStreamRef, UnsafeMutableRawPointer?, size_t, UnsafeMutableRawPointer, UnsafePointer<FSEventStreamEventFlags>?, UnsafePointer<FSEventStreamEventId>?) -> ()' (aka '(OpaquePointer, Optional<UnsafeMutableRawPointer>, Int, UnsafeMutableRawPointer, Optional<UnsafePointer<UInt32>>, Optional<UnsafePointer<UInt64>>) -> ()') is not compatible with expected type 'FSEventStreamCallback' (aka '@convention(c) (OpaquePointer, Optional<UnsafeMutableRawPointer>, Int, UnsafeMutableRawPointer, UnsafePointer<UInt32>, UnsafePointer<UInt64>) -> ()')
+
+//func FileTreeWatcherEventStreamCallback(streamRef: OpaquePointer, clientCallBackInfo: UnsafeMutableRawPointer?, numEvents: size_t, eventPaths: UnsafeMutableRawPointer, eventFlags: UnsafePointer<FSEventStreamEventFlags>?, eventIds: UnsafePointer<FSEventStreamEventId>?) {
+//
+func FileTreeWatcherEventStreamCallback(streamRef: ConstFSEventStreamRef, clientCallBackInfo: UnsafeMutableRawPointer?, numEvents: size_t, eventPaths: UnsafeMutableRawPointer, eventFlags: UnsafePointer<FSEventStreamEventFlags>, eventIds: UnsafePointer<FSEventStreamEventId>) {
     if numEvents > 0,
         let clientCallBackInfo = clientCallBackInfo,
         let thread = Unmanaged<AnyObject>.fromOpaque(clientCallBackInfo).takeUnretainedValue() as? FileWatcherThread {

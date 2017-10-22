@@ -177,7 +177,7 @@ class CollectionViewManager: NSObject {
      Colored + Image
      
      */
-    var backgroundStyle: CollectionView.BackgroundStyle {
+    var backgroundStyle: CollectionView.CollectionBackgroundStyle {
         get { return collectionView.backgroundStyle }
         set { collectionView.backgroundStyle = newValue }
     }
@@ -277,7 +277,7 @@ class CollectionViewManager: NSObject {
             backgroundImage = image
         }
         
-        if let style = CollectionView.BackgroundStyle(rawValue: userDefaults.integer(forKey: Key.backgroundStyle)) {
+        if let style = CollectionView.CollectionBackgroundStyle(rawValue: userDefaults.integer(forKey: Key.backgroundStyle)) {
             backgroundStyle = style
         }
         

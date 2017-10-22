@@ -72,7 +72,7 @@
 "ALg-ID-Sgm.label" = "Info";
 
 /* Class = "NSTextFieldCell"; title = "Sort by:"; ObjectID = "ASv-pz-fO0"; */
-"ASv-pz-fO0.title" = "Ordine per:";
+"ASv-pz-fO0.title" = "Ordina per:";
 
 /* Class = "NSMenu"; title = "Main Menu"; ObjectID = "AYu-sK-qS6"; */
 "AYu-sK-qS6.title" = "Main Menu";

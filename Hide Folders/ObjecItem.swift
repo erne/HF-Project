@@ -41,7 +41,6 @@ class ObjectItem: NSCollectionViewItem {
 
     /**
      An observer watching for the hidden state of the represented Hide Folder object.
-     Tricky since it retains any reference stored to its handler.
      */
     var hiddenObserver: HiddenObserver?
     
@@ -55,13 +54,12 @@ class ObjectItem: NSCollectionViewItem {
         didSet {
             // observe the hidden prop of new object, if any
             if let hideFolder = representedObject as? HideFolder {
-                // set up an observer
-                // tricky because we're storing a reference to self into its handler, must nil it to let ObjectItem be deallocated
-                hiddenObserver = HiddenObserver(hideFolder) { hidden in
-                    self.updateViewAlpha(hidden, animate: true)
+                // set up an observer, make sure we pass a weak self to avoid retain cycles
+                hiddenObserver = HiddenObserver(hideFolder) { [weak self] (hidden) in
+                    self?.updateViewAlpha(hidden, animate: true)
                 }
             } else {
-                // destroy the observer thus clearing any previous observation and ensuring ObjectItem can be deallocated
+                // destroy the observer thus clearing any previous observation
                 hiddenObserver = nil
             }
         }
@@ -367,15 +365,16 @@ class ObjectItemView: NSView {
     override func rightMouseDown(with event: NSEvent) {
         if let item = nextResponder as? NSCollectionViewItem,
             !item.isSelected,
-            let indexPath = item.collectionView.indexPath(for: item) {
+            let collectionView = item.collectionView,
+            let indexPath = collectionView.indexPath(for: item) {
             /* mimic Finder behavoiur for right click,
              if clicked item is not selected deselect any previously selected item
              and select only the clicked one
              */
-            let previousSelectedIndexPaths = item.collectionView.selectionIndexPaths
-            item.collectionView.selectionIndexPaths = [indexPath]
-            item.collectionView.delegate?.collectionView?(item.collectionView, didDeselectItemsAt: previousSelectedIndexPaths)
-            item.collectionView.delegate?.collectionView?(item.collectionView, didSelectItemsAt: [indexPath])
+            let previousSelectedIndexPaths = collectionView.selectionIndexPaths
+            collectionView.selectionIndexPaths = [indexPath]
+            collectionView.delegate?.collectionView?(collectionView, didDeselectItemsAt: previousSelectedIndexPaths)
+            collectionView.delegate?.collectionView?(collectionView, didSelectItemsAt: [indexPath])
         }
         super.rightMouseDown(with: event)
     }

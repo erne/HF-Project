@@ -526,17 +526,18 @@ class ViewController: NSTabViewController {
         }
         
         // let the Core Data manager perform the action passed as closure here
-        coreDataManager.performUndoableAction(actionName: Action.add.localizedString()) {
+        coreDataManager.performUndoableAction(actionName: Action.add.localizedString()) { [weak self] in
+            guard let myself = self else { return }
             
             // init an array to hold created objects
             var hideFolders = [HideFolder]()
             
-            var zIndex = self.objects.count
+            var zIndex = myself.objects.count
             
             var location = location //alignToGrid ? self.preferredItemLocation(preferredOrigin: location) : location
             for url in allowedUrls {
                 do {
-                    let hideFolder = try HideFolder(with: url, insertInto: self.managedObjectContext)  //(in: self.managedObjectContext, with: url, preventDuplicates: false)
+                    let hideFolder = try HideFolder(with: url, insertInto: myself.managedObjectContext)  //(in: self.managedObjectContext, with: url, preventDuplicates: false)
                     hideFolder.origin = location
                     hideFolder.zIndex = zIndex
                     // offset the location
@@ -551,7 +552,7 @@ class ViewController: NSTabViewController {
                 }
             }
 
-            self.handleErrors(errors, for: .add, with: errorHandler)
+            myself.handleErrors(errors, for: .add, with: errorHandler)
             
             completionHandler?(hideFolders)
             
@@ -726,10 +727,9 @@ class ViewController: NSTabViewController {
      */
     func removeObjects(_ objects: [HideFolder], completionHandler: (([HideFolder]?) -> ())? = nil) {
 
-        coreDataManager.performUndoableAction(actionName: Action.remove.localizedString()) {
-//            // call handler if any
-//            completionHandler?(self.indexPathsFromObjects(objects))
-            self.hideFoldersController.remove(contentsOf: objects)
+        coreDataManager.performUndoableAction(actionName: Action.remove.localizedString()) { [weak self] in
+            guard let mySelf = self else { return }
+            mySelf.hideFoldersController.remove(contentsOf: objects)
             // call handler if any
             completionHandler?(objects)
         }

@@ -83,7 +83,7 @@
 		103153DF1EEAF16000A03561 /* SharewareReminderController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SharewareReminderController.swift; sourceTree = "<group>"; };
 		10397C9C1EDDDDD1008AE89D /* InfoWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoWindowController.swift; sourceTree = "<group>"; };
 		10397C9E1EDDE32C008AE89D /* InfoViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoViewController.swift; sourceTree = "<group>"; };
-		103C39131E5CA94000A64708 /* MyPlayground.playground */ = {isa = PBXFileReference; lastKnownFileType = file.playground; path = MyPlayground.playground; sourceTree = "<group>"; };
+		103C39131E5CA94000A64708 /* MyPlayground.playground */ = {isa = PBXFileReference; lastKnownFileType = file.playground; path = MyPlayground.playground; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		1043F92E1EB0A993000CD070 /* PreferencesController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PreferencesController.swift; sourceTree = "<group>"; };
 		1044376A1EE3007200CA55B8 /* SecretFolder+Utilities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SecretFolder+Utilities.swift"; path = "Hide Folders/SecretFolder+Utilities.swift"; sourceTree = "<group>"; };
 		1044376C1EE300A800CA55B8 /* CoreDataManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CoreDataManager.swift; path = "Hide Folders/CoreDataManager.swift"; sourceTree = "<group>"; };

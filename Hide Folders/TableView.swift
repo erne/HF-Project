@@ -119,7 +119,6 @@ class HideFolderTableCellView: NSTableCellView {
 
     /**
      An observer watching for the hidden state of the represented Hide Folder object
-     Tricky since it retains any reference stored to its handler.
      */
     var hiddenObserver: HiddenObserver?
     
@@ -133,13 +132,12 @@ class HideFolderTableCellView: NSTableCellView {
         didSet {
             // observe the hidden prop of new object, if any
             if let hideFolder = objectValue as? HideFolder {
-                // set up an observer
-                // tricky because we're storing a reference to self into its handler, must nil it to let HideFolderTableCellView be deallocated
-                hiddenObserver = HiddenObserver(hideFolder) { hidden in
-                    self.updateViewAlpha(hidden, animate: true)
+                // set up an observer, make sure we pass a weak self to avoid retain cycles
+                hiddenObserver = HiddenObserver(hideFolder) { [weak self] hidden in
+                    self?.updateViewAlpha(hidden, animate: true)
                 }
             } else {
-                // destroy the observer thus clearing any previous observation and ensuring HideFolderTableCellView can be deallocated
+                // destroy the observer thus clearing any previous observation
                 hiddenObserver = nil
             }
         }

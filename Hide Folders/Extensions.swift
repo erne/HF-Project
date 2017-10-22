@@ -102,12 +102,19 @@ extension String {
      Get a string index range from an NSRange.
      */
     func range(from nsRange: NSRange) -> Range<Index>? {
-        guard let range = nsRange.toRange() else { return nil }
+//        guard let range = nsRange.toRange() else { return nil }
         
-        if let start = UTF16Index(range.lowerBound).samePosition(in: self),
-            let end = UTF16Index(range.upperBound).samePosition(in: self) {
+        if let start = utf16.index(utf16.startIndex, offsetBy: nsRange.location, limitedBy: utf16.endIndex)?
+            .samePosition(in: self),
+            let end = utf16.index(utf16.startIndex, offsetBy: nsRange.location + nsRange.length, limitedBy: utf16.endIndex)?
+                .samePosition(in: self) {
             return start..<end
         }
+        
+//        if let start = UTF16Index(range.lowerBound).samePosition(in: self),
+//            let end = UTF16Index(range.upperBound).samePosition(in: self) {
+//            return start..<end
+//        }
         
         return nil
     }
@@ -146,7 +153,7 @@ extension CGFloat {
 
 // MARK: - Collection extensions
 
-extension Collection where Indices.Iterator.Element == Index {
+extension Collection { //} where Indices.Iterator.Element == Index {
     /**
      Check if an index is within the range of the receiver.
      */

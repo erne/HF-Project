@@ -100,8 +100,8 @@ extension URL {
                                                                                       .totalFileAllocatedSizeKey])
                                 if let size = resourceValues.fileSize,
                                     let allocatedSize = resourceValues.totalFileAllocatedSize {
-                                    totSize += size
-                                    totAllocatedSize += allocatedSize
+                                    totSize += Int64(size)
+                                    totAllocatedSize += Int64(allocatedSize)
                                 }
                             }
                             fileInfo[.fileSizeKey] = totSize
