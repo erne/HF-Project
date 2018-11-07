@@ -89,9 +89,9 @@ class PasswordViewController: NSViewController {
      */
     private func lockIcon(_ value: Bool) {
         if value {
-            lockIconView.image = NSImage(named: NSImageNameLockLockedTemplate)
+            lockIconView.image = NSImage(named: NSImage.Name.lockLockedTemplate)
         } else {
-            lockIconView.image = NSImage(named: NSImageNameLockUnlockedTemplate)
+            lockIconView.image = NSImage(named: NSImage.Name.lockUnlockedTemplate)
         }
     }
     
@@ -107,15 +107,15 @@ class PasswordViewController: NSViewController {
         let rightFrame = NSRect(x: startFrame.origin.x + 10, y: startFrame.origin.y, width: startFrame.width, height: startFrame.height)
         
         // build vibrate animations dictionaries
-        let leftAnimation = [NSViewAnimationTargetKey: lockIconView,
-                             NSViewAnimationStartFrameKey: startFrame,
-                             NSViewAnimationEndFrameKey: leftFrame] as [String : Any]
-        let rightAnimation = [NSViewAnimationTargetKey: lockIconView,
-                              NSViewAnimationStartFrameKey: leftFrame,
-                              NSViewAnimationEndFrameKey: rightFrame] as [String : Any]
-        let endAnimation = [NSViewAnimationTargetKey: lockIconView,
-                            NSViewAnimationStartFrameKey: rightFrame,
-                            NSViewAnimationEndFrameKey: startFrame] as [String : Any]
+        let leftAnimation = [NSViewAnimation.Key.target: lockIconView,
+                             NSViewAnimation.Key.startFrame: startFrame,
+                             NSViewAnimation.Key.endFrame: leftFrame] as [NSViewAnimation.Key : Any]
+        let rightAnimation = [NSViewAnimation.Key.target: lockIconView,
+                              NSViewAnimation.Key.startFrame: leftFrame,
+                              NSViewAnimation.Key.endFrame: rightFrame] as [NSViewAnimation.Key : Any]
+        let endAnimation = [NSViewAnimation.Key.target: lockIconView,
+                            NSViewAnimation.Key.startFrame: rightFrame,
+                            NSViewAnimation.Key.endFrame: startFrame] as [NSViewAnimation.Key : Any]
         
         // group them in the animation array
         let animations = [leftAnimation, rightAnimation, endAnimation]
@@ -159,12 +159,12 @@ class PasswordViewController: NSViewController {
                 // password match, pass it to the delegate
                 delegate?.passwordSet(password)
                 // dismiss the view
-                close(with: NSModalResponseOK)
+                close(with: NSApplication.ModalResponse.OK)
                 // execute the completion handler, if any
                 completionHandler?(password)
             } else {
                 // the entered passwords do not match, keep asking
-                NSBeep()
+                NSSound.beep()
                 // animate the lock
                 vibrate()
                 // clear password field
@@ -181,18 +181,18 @@ class PasswordViewController: NSViewController {
             // user entered correct password, end the modal session with OK code
             lockIcon(false)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                self.close(with: NSModalResponseOK)
+                self.close(with: NSApplication.ModalResponse.OK)
             }
         } else {
             // user entered incorrect password
             if attempts == 3 {
                 // 3 attempts is the max allowed, end the modal session with Cancel code
-                close(with: NSModalResponseStop)
+                close(with: NSApplication.ModalResponse.stop)
             } else {
                 // increment the attempts count
                 attempts += 1
                 // complain aurally
-                NSBeep()
+                NSSound.beep()
                 // complain visually
                 vibrate()
             }
@@ -204,12 +204,13 @@ class PasswordViewController: NSViewController {
      - parameter response
      The password operation result.
      */
-    func close(with response: NSModalResponse) {
+    func close(with response: NSApplication.ModalResponse) {
         if let presenting = presenting {
             // some controller is presenting us, defer to it the dismissing task
             presenting.dismissViewController(self)
         } else {
             // stop modal and pass the response
+            self.view.window?.close()
             NSApp.stopModal(withCode: response)
         }
     }
@@ -263,7 +264,7 @@ class PasswordViewController: NSViewController {
      - parameter password
      The password that the user input must match.
      */
-    open func askPassword(_ password: String) -> NSModalResponse {
+    open func askPassword(_ password: String) -> NSApplication.ModalResponse {
         
         // reset props
         // attempts = 0 // shouldn't be needed
@@ -296,7 +297,7 @@ class PasswordViewController: NSViewController {
     
     @IBAction func cancelAction(_ sender: NSButton) {
         // dismiss the password view
-        close(with: NSModalResponseCancel)
+        close(with: NSApplication.ModalResponse.cancel)
         // call the completion handler, if any
         completionHandler?(nil)
     }

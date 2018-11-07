@@ -45,7 +45,7 @@ class ControlToolbarItem: NSToolbarItem {
      Create an item from a description dictionary
      */
     convenience init(with description: Description) {
-        self.init(itemIdentifier: description[Key.identifier] as? String ?? "")
+        self.init(itemIdentifier: description[Key.identifier] as? NSToolbarItem.Identifier ?? NSToolbarItem.Identifier(rawValue: ""))
         view = description[Key.view] as? NSView
         label = description[Key.label] as? String ?? ""
         paletteLabel = description[Key.paletteLabel] as? String ?? ""

@@ -7,25 +7,27 @@
 //
 
 import Cocoa
+import Paddle
 
 /**
  Namespace for storyboard identifiers constants.
  */
 struct StoryboardId {
-    static let mainStoryboard = "Main"
-    static let mainWindowController = "Main"
-    static let sharewareReminderController = "SharewareReminderController"
-    static let preferencesController = "PreferencesController"
-    static let passwordViewController = "PasswordViewController"
-    static let infoWindowController = "InfoWindowController"
-    static let viewOptionsWindowController = "ViewOptionsWindowController"
-    static let viewOptionsPopoverSegue = "ViewOptionsPopoverSegue"
+    static let mainStoryboard = NSStoryboard.Name(rawValue: "Main")
+    static let mainWindowController = NSStoryboard.SceneIdentifier(rawValue: "Main")
+    static let sharewareReminderController = NSStoryboard.SceneIdentifier(rawValue: "SharewareReminderController")
+    static let preferencesController = NSStoryboard.SceneIdentifier(rawValue: "PreferencesController")
+    static let passwordViewController = NSStoryboard.SceneIdentifier(rawValue: "PasswordViewController")
+    static let infoWindowController = NSStoryboard.SceneIdentifier(rawValue: "InfoWindowController")
+    static let viewOptionsWindowController = NSStoryboard.SceneIdentifier(rawValue: "ViewOptionsWindowController")
+    static let viewOptionsPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsPopoverSegue")
 }
 
 /**
  The root class managing basic app functionalities.
  */
 @NSApplicationMain
+
 class AppDelegate: NSObject, NSApplicationDelegate {
     
     /**
@@ -142,7 +144,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
      */
     lazy var preferencesWindowController: NSWindowController = {
         let storyboard = NSStoryboard(name: StoryboardId.mainStoryboard, bundle: nil)
-        let preferencesController = storyboard.instantiateController(withIdentifier: "PreferencesController") as! PreferencesController
+        let preferencesController = storyboard.instantiateController(withIdentifier: StoryboardId.preferencesController) as! PreferencesController
         return NSWindowController(window: NSWindow(contentViewController: preferencesController))
     }()
     
@@ -167,12 +169,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     /**
      Are we cool?
      */
-    dynamic var isCool = false
+    @objc dynamic var isCool = false
     
     /**
      The application name.
      */
-    var appName: String {
+    @objc var appName: String {
         // get it from the global constants
         return Hide_Folders.appName
     }
@@ -180,13 +182,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     /**
      Who is our user?
      */
-    dynamic var userName = ""
+    @objc dynamic var userName = ""
     
     /**
      The hidden file holding registration info.
      */
     private var coolFileUrl: URL {
         return applicationDocumentsDirectory.appendingPathComponent(Registration.coolFileName)
+    }
+    
+    private var paddleFileUrl: URL {
+        return applicationSupportUrl.appendingPathComponent(appName).appendingPathComponent(Registration.paddleFileName)
     }
     
     /**
@@ -231,9 +237,25 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     func applicationWillFinishLaunching(_ notification: Notification) {
         let defaults = UserDefaults.standard
-        
+ 
         // first of all are we cool?
         isCool = checkPreferences(at: coolFileUrl)
+
+//        #if USE_PADDLE
+//            // Paddle implementation
+//            let paddle = Paddle.sharedInstance()
+//            paddle.setVendorId("29718")
+//            paddle.setApiKey("08cc242b39fbbf5f31a6cff7f84b635c")
+//            paddle.setProductId("525210")
+//            // crack safeguard
+//            paddle.shouldRemoveAmbiguousLicenses = true
+//            paddle.delegate = self
+//
+//            paddle.setCustomProductHeading(NSLocalizedString("Upgrade to Hide Folders Pro", tableName: "Registration", comment: "Upgrade to Hide Folders Pro"))
+//            paddle.setCustomProductTrialText(NSLocalizedString("Unlock Pro Features", tableName: "Registration", comment: "Unlock Pro Features"))
+//
+//            PaddleAnalyticsKit.disableTracking()
+//        #endif
         
         // then check for legacy data, this could overwrite the isCool var
         //        defaults.set(false, forKey: Preferences.Key.checkedForLegacyData) // TEST!
@@ -245,10 +267,48 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         
         if !isCool {
-            // not cool, make sure to disable pro feature
-            defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
-            // shareware
-            showSharewareReminder()
+            // check if we're already registered with paddle
+            // Paddle implementation
+            let paddle = Paddle.sharedInstance()
+            paddle.setVendorId("29718")
+            paddle.setApiKey("08cc242b39fbbf5f31a6cff7f84b635c")
+            paddle.setProductId("525210")
+            // crack safeguard
+            paddle.shouldRemoveAmbiguousLicenses = true
+//            paddle.delegate = self
+            
+            paddle.setCustomProductHeading(NSLocalizedString("Upgrade to Hide Folders Pro", tableName: "Registration", comment: "Upgrade to Hide Folders Pro"))
+            paddle.setCustomProductTrialText(NSLocalizedString("Unlock Pro Features", tableName: "Registration", comment: "Unlock Pro Features"))
+            
+            PaddleAnalyticsKit.disableTracking()
+
+            let productInfo = [kPADCurrentPrice: "24.95",
+                               kPADDevName: "Altomac",
+                               kPADCurrency: "USD",
+                               kPADImage: "https://altomac.com/wp-content/uploads/2017/01/Hide_Folders-Icon90.png",
+                               kPADProductName: appName,
+                               kPADTrialText: "Thanks for downloading \(appName) Pro",
+                               kPADProductImage: "HideFoldersIcon"
+            ]
+            
+            paddle.startLicensingSilently(productInfo, timeTrial: false) //, with: nil)
+            
+            if paddle.productActivated() {
+                self.userName = paddle.activatedEmail() ?? ""
+                self.isCool = true
+                paddle.verifyLicence { verified, error in
+                    if verified {
+                        print("Verified")
+                    } else {
+                        print("Not Verified")
+                    }
+                }
+            } else {
+                // still not cool, make sure to disable pro feature
+                defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+            // show the reminder 
+                showSharewareReminder()
+            }
         }
         
         // version check prefs
@@ -272,7 +332,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     
-    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplicationTerminateReply {
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         
         // Try to commit any change
         
@@ -288,7 +348,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             // user wants to hide all items on quit
             if let controller = self.controller.contentViewController as? ViewController {
                 // extract only visible items
-                let objects = controller.objects.flatMap { return $0.hidden ? nil : $0 }
+                let objects = controller.objects.compactMap { return $0.hidden ? nil : $0 }
                 if !objects.isEmpty {
                     // some work to do
                     DispatchQueue.main.async {
@@ -340,6 +400,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @IBAction func openUrl(_ sender: Any) {
         // the sender tag will determine which URL
         Link.openUrl(forTag: (sender as AnyObject).tag)
+    }
+    
+    @IBAction func buy(_ sender: Any) {
+        #if USE_PADDLE
+            buyWithWindow(nil)
+        #else
+            openUrl(sender)
+        #endif
     }
     
     /**
@@ -395,7 +463,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
      
      This stored var will be used for bindings and cannot be set by others, it is mantained by the requirePassword var.
      */
-    public dynamic var passwordRequired = false
+    @objc public dynamic var passwordRequired = false
     
     /**
      The password protecting the document.
@@ -465,9 +533,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 // ask for the password
                 let result = passwordController.askPassword(password)
                 
-                if result != NSModalResponseOK {
+                if result != NSApplication.ModalResponse.OK {
                     
-                    if result == NSModalResponseStop {
+                    if result == NSApplication.ModalResponse.stop {
                         // the user entered an incorrect password, notify him
                         AlertManager.showAlert(for: .incorrectPassword)
                     }
@@ -514,7 +582,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     // run the alert on the main thread
                     let answer = AlertManager.runModalAlert(for: .saveError)
                     // tell the app how to behave
-                    sender.reply(toApplicationShouldTerminate: (answer == NSAlertFirstButtonReturn))
+                    sender.reply(toApplicationShouldTerminate: (answer == .alertFirstButtonReturn))
                 }
                 
             } else {
@@ -535,13 +603,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // update our properties
         isCool = false
         userName = ""
+        // remove the registration file
+        removePrefsInfo()
         // disable lock features
         requirePassword = false
         // disable make items visible at launch feature
         UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
-        // remove the registration file
-        removePrefsInfo()
-        
+
+        Paddle.sharedInstance().deactivateLicence() {_,_ in
+            // do nothing
+        }
     }
     
     /**
@@ -568,6 +639,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
     
+    #if USE_PADDLE
+    func cool(with dictionary: [String: String], in window: NSWindow?) {
+        guard let license = dictionary[Registration.pref],
+            let email = dictionary[Registration.userName] else { return }
+        
+        Paddle.sharedInstance().activateLicence(license, email: email) { (activated, error) in
+            if !activated {
+                // registration failed, alert the user
+                AlertManager.showAlert(for: .invalidCode, in: window)
+            }
+        }
+    }
+    #endif
+    
     /**
      verify validity of the registration file at the passed location.
      - parameter url
@@ -588,6 +673,60 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
 }
+
+// MARK: - Paddle delgate
+
+#if USE_PADDLE
+    extension AppDelegate: PaddleDelegate {
+        
+        // coupon: F62A63F7
+        // reg: 85151525-FA87B611-8E85FAD8-6A4DE305-2823BAA5
+        
+        func failedAttemptsBeforeLicenceDestruction() -> Int32 {
+            return 10
+        }
+        
+        func licenceActivated() {
+            // make sure to set these on main thread since they can have effect on the UI
+            DispatchQueue.main.async {
+                self.userName = Paddle.sharedInstance().activatedEmail() ?? ""
+                self.isCool = true
+                
+                AlertManager.showAlert(message: NSLocalizedString("Activated", tableName: "Registration", comment: "Activated"),
+                                       info: "\(NSLocalizedString("Thank you for registering", tableName: "Registration", comment: "Thank You Message")) \(self.appName).")
+                
+            }
+        }
+        
+        func licenceDeactivated(_ deactivated: Bool, message deactivateMessage: String?, productId: String) {
+            // do nothing, just override default deactivate implementation
+            
+            try? FileManager().removeItem(at: paddleFileUrl)
+
+        }
+        
+        func buyWithWindow(_ window: NSWindow?) {
+            let paddle = Paddle.sharedInstance()
+            if let window = window {
+                paddle.startPurchase(with: window, completionBlock: { (email, licenseCode, activate, checkoutData) in
+                    if activate {
+                        if let licenseCode = licenseCode {
+                            self.cool(with: [Registration.pref: licenseCode,
+                                             Registration.userName: email ?? ""],
+                                      in: window)
+                        } else {
+                            paddle.showActivateLicence(with: window)
+                        }
+                    }
+                })
+            } else {
+                paddle.startPurchase()
+            }
+
+        }
+
+    }
+#endif
 
 // MARK: - Version Check
 
@@ -651,9 +790,12 @@ extension AppDelegate: VersionCheckDelegate {
         guard let versionDictionary = notification.userInfo as? [String: Any] else { return }
         
         // look for an error object in it
-        if let error = versionDictionary[VersionCheck.Key.error] as? VersionCheckError {
+        if let error = versionDictionary[VersionCheck.Key.error] as? NSError {
             // error found, display it in an alert
-            AlertManager.showAlert(for: .error(error))
+            // make sure to run alert on the main thread
+            DispatchQueue.main.async {
+                AlertManager.showAlert(for: .error(error))
+            }
         }
         
         // job done, make sure to remove us as delegate of the kCheckVersion shared instance
@@ -668,10 +810,10 @@ extension AppDelegate {
         let result = sharewareReminderController.showWindow()
         
         switch result {
-        case NSAlertFirstButtonReturn:
+        case .alertFirstButtonReturn:
             // buy
             Link.openUrl(forTag: .secureOrderForm) //(forTag: Link.Tag.secureOrderForm.rawValue)
-        case NSAlertThirdButtonReturn:
+        case .alertThirdButtonReturn:
             // register
             DispatchQueue.main.async {
                 self.showPreferences(self)
@@ -727,7 +869,7 @@ extension AppDelegate {
                 let dragObject = reference[kDragObject] as? DataDictionary,
                 let folderStatus = dragObject[kFolderStatus] as? DataDictionary,
                 let aliasRecordData = folderStatus[kFolderAliasRecord] as? Data,
-                let bookmarkRef = CFURLCreateBookmarkDataFromAliasRecord(kCFAllocatorDefault, aliasRecordData as CFData!)
+                let bookmarkRef = CFURLCreateBookmarkDataFromAliasRecord(kCFAllocatorDefault, aliasRecordData as CFData?)
                 else { return }
             
             // get the bookmark as a Data object
@@ -803,7 +945,7 @@ struct LegacySupport {
     static func convertLegacyPath(_ path: String) -> String {
         var path = path
         if let index = path.range(of: "Users:")?.lowerBound {
-            path = ":\(path.substring(from: index))"
+            path = ":\(path[index..<path.endIndex])"
         }
         return path.swapping(string: ":", with: "/")
     }
@@ -913,3 +1055,4 @@ struct LegacySupport {
         }
     }
 }
+

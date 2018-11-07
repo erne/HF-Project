@@ -19,7 +19,7 @@ class SharewareReminderController: NSViewController {
      NSAlertSecondButtonReturn = cancel
      NSAlertThirdButtonReturn = register
      */
-    func showWindow() -> Int {
+    func showWindow() -> NSApplication.ModalResponse {
         // use a modal window
         let window = NSWindow(contentViewController: self)
         window.title = ""
@@ -27,7 +27,7 @@ class SharewareReminderController: NSViewController {
         
         let result = NSApp.runModal(for: window)
         
-        dismiss(nil)
+        window.close()
         
         return result
         
@@ -35,16 +35,16 @@ class SharewareReminderController: NSViewController {
     
     @IBAction func buyAction(_ sender: NSButton) {
         // NSAlertFirstButtonReturn = buy
-        NSApp.stopModal(withCode: NSAlertFirstButtonReturn)
+        NSApp.stopModal(withCode: .alertFirstButtonReturn)
     }
     
     @IBAction func cancelAction(_ sender: NSButton) {
         // NSAlertSecondButtonReturn = cancel
-        NSApp.stopModal(withCode: NSAlertSecondButtonReturn)
+        NSApp.stopModal(withCode: .alertSecondButtonReturn)
     }
     
     @IBAction func registerAction(_ sender: NSButton) {
         // NSAlertThirdButtonReturn = register
-        NSApp.stopModal(withCode: NSAlertThirdButtonReturn)
+        NSApp.stopModal(withCode: .alertThirdButtonReturn)
     }
 }

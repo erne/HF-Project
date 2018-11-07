@@ -115,7 +115,7 @@ struct AlertManager {
      */
     @discardableResult static func runModalAlert(message: String,
                               info: String,
-                              buttons: [String] = []) -> NSModalResponse {
+                              buttons: [String] = []) -> NSApplication.ModalResponse {
         let alert = NSAlert()
         alert.messageText = message
         alert.informativeText = info
@@ -145,7 +145,7 @@ struct AlertManager {
                           buttons: [String] = [],
                           in window: NSWindow? = nil,
                           delegate: NSAlertDelegate? = nil,
-                          completionHandler: ((NSModalResponse) -> Void)? = nil) {
+                          completionHandler: ((NSApplication.ModalResponse) -> Void)? = nil) {
         let alert = NSAlert()
         alert.messageText = message
         alert.informativeText = info
@@ -172,7 +172,7 @@ struct AlertManager {
      - parameter issue
      The issue requiring the user attention.
      */
-    @discardableResult static func runModalAlert(for issue: Issue) -> NSModalResponse {
+    @discardableResult static func runModalAlert(for issue: Issue) -> NSApplication.ModalResponse {
         return runModalAlert(message: issue.message, info: issue.info, buttons: issue.buttons)
     }
     
@@ -188,7 +188,7 @@ struct AlertManager {
    static func showAlert(for issue: Issue,
                           in window: NSWindow? = nil,
                           delegate: NSAlertDelegate? = nil,
-                          completionHandler: ((NSModalResponse) -> Void)? = nil) {
+                          completionHandler: ((NSApplication.ModalResponse) -> Void)? = nil) {
         showAlert(message: issue.message,
                   info: issue.info,
                   buttons: issue.buttons,

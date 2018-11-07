@@ -83,7 +83,7 @@ extension NSTabViewController {
 
 // MARK: - Preferences root controller
 
-class PreferencesController: NSTabViewController {
+class PreferencesController: ResizableTabViewController {
 
     /**
      Namespace for tab identifiers.
@@ -123,16 +123,20 @@ class PreferencesController: NSTabViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         // get saved selected tab setting
         guard let identifier = UserDefaults.standard.string(forKey: Preferences.Key.selectedPane) else { return }
+        // force a tab change
+        selectedTabViewItemIndex = 1
         // start with last selected pane
         selectTab(forIdentifier: identifier)
-        
     }
     
     override func viewWillAppear() {
         // configure window
         if let window = view.window {
+            // hide on deactivate
+            window.hidesOnDeactivate = true
             // prevent window resizing
             window.styleMask = window.styleMask.subtracting(.resizable)
         }
@@ -148,9 +152,10 @@ class PreferencesController: NSTabViewController {
     override func addTabViewItem(_ tabViewItem: NSTabViewItem) {
         // must localize labels here since appkit fails to do so :-/
         tabViewItem.label = NSLocalizedString(tabViewItem.label, comment: tabViewItem.label)
-        super.addTabViewItem(tabViewItem)
         // inject ourself as the represented object into the tab view controller
         tabViewItem.viewController?.representedObject = self
+        // let super do its jobx
+        super.addTabViewItem(tabViewItem)
     }
     
     /**
@@ -201,7 +206,7 @@ class PreferencesTabViewItemViewController: NSViewController {
     /**
      Keep the App delegate handy.
      */
-    var appDelegate: AppDelegate {
+    @objc var appDelegate: AppDelegate {
         return preferencesController.appDelegate
     }
 }
@@ -217,7 +222,7 @@ class GeneralViewController: PreferencesTabViewItemViewController {
      */
     @IBAction func makeVisibleAtLaunchAction(_ sender: NSButton) {
         if !appDelegate.isCool,
-            sender.state == NSOnState {
+            sender.state == .on {
             AlertManager.showAlert(for: .proFeature(.makeVisibleItemsAtLaunch),
                                    in: view.window,
                                    completionHandler: Registration.proFeatureHandler)
@@ -235,15 +240,15 @@ class VersionCheckViewController: PreferencesTabViewItemViewController {
     /** 
      Trigger progress indicator update.
      */
-    dynamic var checking = false
+    @objc dynamic var checking = false
     /**
      Display check results.
      */
-    dynamic var updateDetails = ""
+    @objc dynamic var updateDetails = ""
     /**
      Computed var returning the last check date stored in the user dafaults, properly formatted.
      */
-    dynamic var updateStatus: String {
+    @objc dynamic var updateStatus: String {
         if let date = UserDefaults.standard.value(forKey: VersionCheck.Key.lastUpdatesCheck) as? Date {
             let dateString = DateFormatter.localizedString(from: date, dateStyle: .full, timeStyle: .short)
             return "\(Localizable.lastChecked.localizedString()): \(dateString)"
@@ -261,16 +266,16 @@ class VersionCheckViewController: PreferencesTabViewItemViewController {
         
     }
     
-    func versionCheckDidRun(_ notification: Notification) {
+    @objc func versionCheckDidRun(_ notification: Notification) {
         
         // get the version dictionary
         guard let versionDictionary = notification.userInfo as? [String: Any] else { return }
         
         let details: String = {
             // look for an error object in it
-            if let error = versionDictionary[VersionCheck.Key.error] as? NSError,
-                let description = error.userInfo[NSLocalizedDescriptionKey] as? String {
-                return "\(description) \(error.localizedRecoverySuggestion ?? "")"
+            if let error = versionDictionary[VersionCheck.Key.error] as? NSError {
+                let description = error.localizedDescription
+                return "\(description) \(error.localizedFailureReason ?? "")"
             } else if let versionString = versionDictionary[VersionCheck.Key.latestVersion] as? String {
                 // no error, a new version has been found
                 return Localizable.newVersionAvailable(version: versionString).localizedString()
@@ -319,6 +324,7 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
      */
     var KVO_CONTEXT_IS_COOL_CHANGED = 0
 
+    @IBOutlet weak var userNameLabel: NSTextField!
     @IBOutlet weak var nameTextField: NSTextField!
     @IBOutlet weak var codeTextField: NSTextField!
 
@@ -342,12 +348,12 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
     /**
      Control the registration phase via this var.
      */
-    dynamic var registrationTabIndex = 0
+    @objc dynamic var registrationTabIndex = 0
     
     /**
      Control the enable state of Register button via this var, this value observation will be affected by the registration tab index changes.
      */
-    var registrationButtonEnabled: Bool {
+    @objc var registrationButtonEnabled: Bool {
         // unregister always enabled
         if registrationTabIndex == 1 {
             return true
@@ -357,7 +363,14 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
             // remove spaces and dashes from the registration code
             let pref = codeTextField.stringValue.replacingOccurrences(of: "-", with: "").replacingOccurrences(of: " ", with: "")
             // enable register if there's an user name and a fitting code
-            return pref.characters.count == 13
+            #if USE_PADDLE
+                let enable = nameTextField.stringValue.isValidEmail() && pref.count == 40
+            #else
+                let enable = !nameTextField.stringValue.isEmpty && pref.count == 13
+            #endif
+            
+            return enable
+            
         }
         
         return false
@@ -366,7 +379,7 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
     /**
      Control the title of Register button via this var, this value observation will be affected by the registration tab index changes.
      */
-    var registrationButtonTitle: String {
+    @objc var registrationButtonTitle: String {
         //  the title of the button depends on the registration tab index value
         return registrationTabIndex > 0 ? Localizable.unregister.localizedString() : Localizable.register.localizedString()
     }
@@ -374,7 +387,7 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
     /**
      Control the tip of Register button via this var, this value observation will be affected by the registration tab index changes.
      */
-    var registrationButtonTip: String {
+    @objc var registrationButtonTip: String {
         //  the tip of the button depends on the registration tab index value
         return registrationTabIndex > 0 ? Localizable.unregisterTip.localizedString() : Localizable.registerTip.localizedString()
     }
@@ -388,6 +401,12 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
     override func viewDidLoad() {
         // start with the appropriate pane
         registrationTabIndex = appDelegate.isCool ? 1 : 0
+        
+        #if USE_PADDLE
+            userNameLabel.stringValue = NSLocalizedString("Enter your email:", tableName: "Registration", comment: "Your email")
+        #else
+            userNameLabel.stringValue = NSLocalizedString("Enter your name:", tableName: "Registration", comment: "Your name")
+        #endif
     }
     
     override func viewWillAppear() {
@@ -414,7 +433,11 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
      Open the Altomac store page.
      */
     @IBAction func buy(_ sender: NSButton) {
-        Link.openUrl(forTag: .secureOrderForm)
+        #if USE_PADDLE
+            appDelegate.buyWithWindow(view.window)
+        #else
+            Link.openUrl(forTag: .secureOrderForm)
+        #endif
     }
     
     /**
@@ -426,11 +449,20 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
         } else {
             // app is not registered
             // set up a dictionary with the user input and ask the app delegate to register the app
-            if !appDelegate.cool(with: [Registration.userName: nameTextField.stringValue,
-                                        Registration.pref: codeTextField.stringValue]) {
-                // registration failed, alert the user
-                AlertManager.showAlert(for: .invalidCode, in: view.window)
-            }
+            #if USE_PADDLE
+                appDelegate.cool(with: [Registration.userName: nameTextField.stringValue,
+                                        Registration.pref: codeTextField.stringValue],
+                                 in: view.window)
+            #else
+                if !appDelegate.cool(with: [Registration.userName: nameTextField.stringValue,
+                                            Registration.pref: codeTextField.stringValue]) {
+                    // registration failed, alert the user
+                    AlertManager.showAlert(for: .invalidCode, in: view.window)
+                } else {
+                    AlertManager.showAlert(message: NSLocalizedString("Activated", tableName: "Registration", comment: "Activated"),
+                                           info: "\(NSLocalizedString("Thank you for registering", tableName: "Registration", comment: "Thank You Message")) \(Hide_Folders.appName).")
+                }
+            #endif
         }
     }
 

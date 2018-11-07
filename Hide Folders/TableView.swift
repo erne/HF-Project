@@ -71,10 +71,10 @@ class TableView: NSTableView, KeydownDeleteHandler {
 
     #if TARGET_INTERFACE_BUILDER
     // workaround to allow the setting of this prop from interface builder, which requires less strict typing
-    @IBOutlet open weak var deleteDelegate: AnyObject?
+    @objc @IBOutlet open weak var deleteDelegate: AnyObject?
     #else
     // make sure the prop gets properly typed
-    open weak var deleteDelegate: DeleteDelegate?
+    @objc open weak var deleteDelegate: DeleteDelegate?
     #endif
 
     /**
@@ -167,7 +167,7 @@ class SizableTextTableRowView: NSTableRowView {
             if let view = view(atColumn: i) as? NSTableCellView,
                 let textField = view.textField,
                 let font = textField.font {
-                textField.font = NSFontManager.shared().convert(font, toSize: textSize)
+                textField.font = NSFontManager.shared.convert(font, toSize: textSize)
             }
         }
     }
@@ -180,7 +180,7 @@ class VerticalCenterTextFieldCell: NSTextFieldCell {
         guard let font = font else { return  rect }
         
         // get our text
-        let string = NSAttributedString(string: stringValue, attributes: [NSFontAttributeName : font])
+        let string = NSAttributedString(string: stringValue, attributes: [NSAttributedStringKey.font : font])
         // get the size of the rendered text
         let size = string.size()
         // get the available bounds for drawing the text
@@ -227,7 +227,7 @@ class InvisibleButtonTableCellView: NSTableCellView {
         /**
          Detect and store the invisible buttons.
          */
-        invisibleButtons = Set(subviews.flatMap {
+        invisibleButtons = Set(subviews.compactMap {
             return ($0 as? InvisibleButton)
         })
         
@@ -284,7 +284,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
      Name space for identifier constants
      */
     struct Identifier {
-        static let row = "InvisibleButtonsRowView"
+        static let row = NSUserInterfaceItemIdentifier(rawValue: "InvisibleButtonsRowView")
         static let invisibleButtonsCellTrackingArea = "invisibleButtonsCellTrackingArea"
     }
     
@@ -292,7 +292,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
      Name space for options constants
      */
     struct Options {
-        static let tracking: NSTrackingAreaOptions = [.mouseEnteredAndExited,
+        static let tracking: NSTrackingArea.Options = [.mouseEnteredAndExited,
                                                       .inVisibleRect,
                                                       .activeInKeyWindow]
     }

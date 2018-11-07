@@ -124,7 +124,7 @@ class VersionCheck {
             guard let appVersionString = appVersionString(versionString) else { throw noLocaleDataError }
             
             // create a range representing all our localized version data
-            let range = NSRange(location: 0, length: appVersionString.characters.count)
+            let range = NSRange(location: 0, length: appVersionString.count)
             
             // fill an array with the version data tags
             let versionKeys = [Key.latestVersion, Key.downloadUrl, Key.titleText, Key.infoText];
@@ -151,9 +151,9 @@ class VersionCheck {
                                         guard let result = result else { return }
                                         // iterate the result ranges, skipping the first which holds the whole found string
                                         for i in 1..<result.numberOfRanges {
-                                            if result.rangeAt(i).location != NSNotFound {
+                                            if result.range(at: i).location != NSNotFound {
                                                 // the range at this index holds a valid value, store it in the results dictionary using the appropriate key
-                                                versionDictionary[versionKeys[i - 1]] = appVersionString.substring(with: result.rangeAt(i))
+                                                versionDictionary[versionKeys[i - 1]] = appVersionString.substring(with: result.range(at: i))
                                                 // bail out here since the remaining ranges don't hold valid values
                                                 break
                                             }
@@ -200,7 +200,7 @@ class VersionCheck {
                 if let match = regex.firstMatch(in: versionString, options: [], range: versionString.nsRange(from: versionString.range)),
                     match.numberOfRanges > 1 {
                     // get the localized version data pertaining to our app into a string
-                    return versionString.substring(with: match.rangeAt(1))
+                    return versionString.substring(with: match.range(at: 1))
                 }
 
             } catch {
@@ -251,7 +251,7 @@ class VersionCheck {
     public func checkVersion() {
         
         // the URL where versions file resides
-        guard let versionUrl = URL(string: "https://www.apimac.com/version_checking/HideFolders.xml") else { return }
+        guard let versionUrl = URL(string: "https://www.altomac.com/version_checking/HideFolders.xml") else { return }
         
         let urlRequest = URLRequest(url: versionUrl, cachePolicy: .reloadIgnoringCacheData, timeoutInterval: 5)
         let dataTask = URLSession.shared.dataTask(with: urlRequest) { (data, response, error) in
@@ -285,14 +285,12 @@ class VersionCheck {
                                 // pass a meaningful error to the dictionary
                                 let tag = "\(appName) \(appVersionString)"
                                 let localizedDescription = NSLocalizedString("You're up-to-date.", tableName: "Registration",comment: "You're up-to-date")
-                                let localizedFailureReason = NSLocalizedString("Application is up to date.", tableName: "Registration", comment: "Application is up to date")
-                                let localizedRecoverySuggestion = NSString(format: NSLocalizedString("%@ is currently the newest version available.", tableName: "Registration", comment: "This is currently the newest version available") as NSString, tag)
+                                let localizedFailureReason = NSString(format: NSLocalizedString("%@ is currently the newest version available.", tableName: "Registration", comment: "This is currently the newest version available") as NSString, tag)
                                 let errorDictionary = [NSLocalizedDescriptionKey: localizedDescription,
-                                                       NSLocalizedFailureReasonErrorKey: localizedFailureReason,
-                                                       NSLocalizedRecoverySuggestionErrorKey: localizedRecoverySuggestion] as [String : Any]
-                                let error = VersionCheckError(domain: VersionCheckError.versionCheckErrorDomain,
-                                                              code: VersionCheckError.Code.noUpdates,
-                                                              userInfo: errorDictionary)
+                                                       NSLocalizedFailureReasonErrorKey: localizedFailureReason] as [String : Any]
+                                let error = NSError(domain: VersionCheckError.versionCheckErrorDomain,
+                                                    code: VersionCheckError.Code.noUpdates,
+                                                    userInfo: errorDictionary)
                                 self.versionDictionary = [Key.error: error]
                             }
                         }

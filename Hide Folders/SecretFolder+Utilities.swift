@@ -148,7 +148,7 @@ extension SecretFolder {
     
     // MARK: - class constants
     
-    static fileprivate let missingFileIcon = NSImage(named: "MissingFile")
+    static fileprivate let missingFileIcon = NSImage(named: NSImage.Name(rawValue: "MissingFile"))
     static let invisibleAlpha = CGFloat(0.50)
     
     public typealias Info = [URLResourceKey : Any]
@@ -368,7 +368,7 @@ extension SecretFolder {
      - returns
      A fully formed Secret Folder object or throws a Secret Folder Error if creation fails.
      */
-    convenience init(with url: URL, insertInto context: NSManagedObjectContext, validate: Bool = false, preventDuplicates: Bool = false) throws {
+    @objc convenience init(with url: URL, insertInto context: NSManagedObjectContext, validate: Bool = false, preventDuplicates: Bool = false) throws {
         // retireve the appropriate entity, SecretFolder in this case
         if let entity = NSEntityDescription.entity(forEntityName: Entity.name, in: context) {
             // and create the object
@@ -599,6 +599,9 @@ extension SecretFolder {
         resourceValues.isHidden = value
         try dottedUrl.setResourceValues(resourceValues)
         
+        // update var
+        hidden = value
+        
         // always refresh info on main thread
         DispatchQueue.main.async {
             self.refreshUrlInfo()
@@ -705,7 +708,7 @@ extension SecretFolder {
     /**
      The hidden state of this Secret Folder object, computed from our file info, made dynamic to support observation.
      */
-    dynamic private(set) var hidden: Bool {
+    @objc dynamic private(set) var hidden: Bool {
         get {
             var isHidden = false
             if let value = fileInfo?[.isHiddenKey] as? Bool {
@@ -734,28 +737,28 @@ extension SecretFolder {
     /**
      Secret Folder can be deleted only if it's either not hidden or not resolved.
      */
-    var canDelete:Bool {
+    @objc var canDelete:Bool {
         return !hidden || !resolved
     }
     
     /**
      The URL of the volume containing the URL represented by this Secret Folder.
      */
-    var volumeUrl: URL? {
+    @objc var volumeUrl: URL? {
         return fileInfo?[.volumeURLKey] as? URL
     }
     
     /**
      Secret Folder represents a folder but NOT a bundle.
      */
-    var isDirectory: Bool {
+    @objc var isDirectory: Bool {
         guard let isDirectory = fileInfo?[.isDirectoryKey] as? Bool,
             isDirectory else { return false }
         guard let isPackage = fileInfo?[.isPackageKey] as? Bool else { return isDirectory }
         return !isPackage
     }
     
-    var name: String {
+    @objc var name: String {
         var name = ""
         if let fileName = fileInfo?[.localizedNameKey] as? String {
             name = fileName
@@ -769,7 +772,7 @@ extension SecretFolder {
     /**
      The icon of the URL represented by this Secret Folder.
      */
-    var icon: NSImage? {
+    @objc var icon: NSImage? {
         
         return cachedIcon ?? {
             // We have no cached icon, build it now from our stored fileinfo dictionary
@@ -814,7 +817,7 @@ extension SecretFolder {
     /**
      The icon of the URL represented by this Secret Folder as it should be presented in the interface.
      */
-    var listIcon: NSImage? {
+    @objc var listIcon: NSImage? {
         
         return cachedListIcon ?? {
             // cache is empty, let's build the list icon
@@ -851,7 +854,7 @@ extension SecretFolder {
     /**
      An attributed string representing sensible info about the Secret Folder.
      */
-    var infoString: NSAttributedString? {
+    @objc var infoString: NSAttributedString? {
         
         return cachedInfoString ?? {
             guard let fileInfo = fileInfo else {return nil }
@@ -865,14 +868,14 @@ extension SecretFolder {
             var labelOffset = CGFloat(0.0)
             
             // set the label font attributes dictionary
-            let labelFont = NSFont.boldSystemFont(ofSize: NSFont.smallSystemFontSize())
-            let labelAttributes = [NSFontAttributeName: labelFont,
-                                   NSForegroundColorAttributeName: NSColor.controlTextColor]
+            let labelFont = NSFont.boldSystemFont(ofSize: NSFont.smallSystemFontSize)
+            let labelAttributes = [NSAttributedStringKey.font: labelFont,
+                                   NSAttributedStringKey.foregroundColor: NSColor.controlTextColor]
             
             // set the info font attributes dictionary
-            let infoFont = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize())
-            let infoAttributes = [NSFontAttributeName: infoFont,
-                                  NSForegroundColorAttributeName: NSColor.controlTextColor]
+            let infoFont = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize)
+            let infoAttributes = [NSAttributedStringKey.font: infoFont,
+                                  NSAttributedStringKey.foregroundColor: NSColor.controlTextColor]
             
             // create the attributed string for description
             // set up a date formatter
@@ -946,7 +949,7 @@ extension SecretFolder {
             let secondTabLocation = firstTabLocation + " ".size(withAttributes: infoAttributes).width  // will be used for a left tab stop
             
             // init a paragraph object
-            let infoParagraphStyle = NSParagraphStyle.default().mutableCopy() as! NSMutableParagraphStyle
+            let infoParagraphStyle = NSParagraphStyle.default.mutableCopy() as! NSMutableParagraphStyle
             // insert appropriate tab stops
             let tabStops = [NSTextTab(textAlignment: .right, location: firstTabLocation),
                             NSTextTab(textAlignment: .left, location: secondTabLocation)]
@@ -957,7 +960,7 @@ extension SecretFolder {
             infoParagraphStyle.headIndent = secondTabLocation
             
             // set attributes for the info text
-            infoString.addAttribute(NSParagraphStyleAttributeName, value: infoParagraphStyle, range: NSMakeRange(0, infoString.length))
+            infoString.addAttribute(NSAttributedStringKey.paragraphStyle, value: infoParagraphStyle, range: NSMakeRange(0, infoString.length))
             
             // cache the attributesd info
             cachedInfoString = NSAttributedString(attributedString: infoString)
@@ -967,7 +970,7 @@ extension SecretFolder {
         
     }
     
-    var itemsCountString: String {
+    @objc var itemsCountString: String {
         guard isDirectory else { return "" }
         
         let itemCount = (fileInfo?[.folderContentsCount] as? Int) ?? 0
@@ -1007,7 +1010,7 @@ extension SecretFolder {
                 throw SecretFolder.ItemError.cantBeAccessed(name)
         }
         
-        if !NSWorkspace.shared().selectFile(fileUrl.path, inFileViewerRootedAtPath: fileUrl.deletingLastPathComponent().path) {
+        if !NSWorkspace.shared.selectFile(fileUrl.path, inFileViewerRootedAtPath: fileUrl.deletingLastPathComponent().path) {
             throw SecretFolder.ItemError.cantBeAccessed(name)
         }
     }
@@ -1035,7 +1038,7 @@ extension SecretFolder {
                 throw SecretFolder.ItemError.cantBeAccessed(name)
         }
         
-        if !NSWorkspace.shared().open(fileUrl) {
+        if !NSWorkspace.shared.open(fileUrl) {
             throw SecretFolder.ItemError.cantBeAccessed(name)
         }
         

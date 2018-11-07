@@ -16,7 +16,7 @@ class LicenseAgreementViewController: NSViewController {
     /**
      The URL of the RTF file containing the text to display
      */
-    dynamic var messageUrl: URL?
+    @objc dynamic var messageUrl: URL?
     
     override func viewDidLoad() {
         super.viewDidLoad()

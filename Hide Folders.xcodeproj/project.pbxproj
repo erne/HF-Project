@@ -16,6 +16,8 @@
 		100F588C1E8EC3230059BF08 /* UKFileWatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = 100F58881E8EC3230059BF08 /* UKFileWatcher.m */; };
 		1013E2741E786D2900AEBCB7 /* Rc4.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1013E2731E786D2900AEBCB7 /* Rc4.swift */; };
 		1016F4E31EC8A9E600D018D1 /* HideFoldersController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1016F4E21EC8A9E600D018D1 /* HideFoldersController.swift */; };
+		101890DE203366C700C2A25F /* Paddle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 101890DD203366C700C2A25F /* Paddle.framework */; };
+		101890DF203366C700C2A25F /* Paddle.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 101890DD203366C700C2A25F /* Paddle.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1027541C1E9B937300E16BA8 /* TableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1027541B1E9B937300E16BA8 /* TableView.swift */; };
 		103153E01EEAF16000A03561 /* SharewareReminderController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103153DF1EEAF16000A03561 /* SharewareReminderController.swift */; };
 		10397C9D1EDDDDD1008AE89D /* InfoWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10397C9C1EDDDDD1008AE89D /* InfoWindowController.swift */; };
@@ -41,6 +43,7 @@
 		106A622A1E5B727E00E870F7 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106A62291E5B727E00E870F7 /* CollectionView.swift */; };
 		106B503E1E9A44FD00779689 /* ControlToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106B503D1E9A44FD00779689 /* ControlToolbarItem.swift */; };
 		1078ACB81E8908A500C58E10 /* ObjecItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1078ACB71E8908A400C58E10 /* ObjecItem.swift */; };
+		10870F4F1FA786F7002E37A4 /* ResizableTabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10870F4E1FA786F7002E37A4 /* ResizableTabViewController.swift */; };
 		1097954D1EF6E25600A18382 /* FadingCap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1097954C1EF6E25600A18382 /* FadingCap.swift */; };
 		1097954F1EF6EE7900A18382 /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1097954E1EF6EE7900A18382 /* AboutViewController.swift */; };
 		109795511EF6F05600A18382 /* AboutText.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 109795501EF6F05600A18382 /* AboutText.rtf */; };
@@ -65,6 +68,20 @@
 		10F912211EED9F7A00642B87 /* LicenseAgreementViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F912201EED9F7A00642B87 /* LicenseAgreementViewController.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		101890E0203366C700C2A25F /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				101890DF203366C700C2A25F /* Paddle.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		10097CFF1F1BCFB700F93C50 /* HiddenObserver.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HiddenObserver.swift; sourceTree = "<group>"; };
 		10097D011F1CC50600F93C50 /* Observer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Observer.swift; sourceTree = "<group>"; };
@@ -79,6 +96,7 @@
 		100F58881E8EC3230059BF08 /* UKFileWatcher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UKFileWatcher.m; sourceTree = "<group>"; };
 		1013E2731E786D2900AEBCB7 /* Rc4.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Rc4.swift; sourceTree = "<group>"; };
 		1016F4E21EC8A9E600D018D1 /* HideFoldersController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HideFoldersController.swift; sourceTree = "<group>"; };
+		101890DD203366C700C2A25F /* Paddle.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Paddle.framework; sourceTree = "<group>"; };
 		1027541B1E9B937300E16BA8 /* TableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TableView.swift; sourceTree = "<group>"; };
 		103153DF1EEAF16000A03561 /* SharewareReminderController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SharewareReminderController.swift; sourceTree = "<group>"; };
 		10397C9C1EDDDDD1008AE89D /* InfoWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoWindowController.swift; sourceTree = "<group>"; };
@@ -108,6 +126,7 @@
 		106A62291E5B727E00E870F7 /* CollectionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionView.swift; sourceTree = "<group>"; };
 		106B503D1E9A44FD00779689 /* ControlToolbarItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ControlToolbarItem.swift; sourceTree = "<group>"; };
 		1078ACB71E8908A400C58E10 /* ObjecItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ObjecItem.swift; sourceTree = "<group>"; };
+		10870F4E1FA786F7002E37A4 /* ResizableTabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResizableTabViewController.swift; sourceTree = "<group>"; };
 		1097954C1EF6E25600A18382 /* FadingCap.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FadingCap.swift; sourceTree = "<group>"; };
 		1097954E1EF6EE7900A18382 /* AboutViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
 		109795501EF6F05600A18382 /* AboutText.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = AboutText.rtf; sourceTree = "<group>"; };
@@ -145,6 +164,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				101890DE203366C700C2A25F /* Paddle.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,6 +231,7 @@
 			children = (
 				106A62171E5B6DBF00E870F7 /* ViewController.swift */,
 				1043F92E1EB0A993000CD070 /* PreferencesController.swift */,
+				10870F4E1FA786F7002E37A4 /* ResizableTabViewController.swift */,
 				10A4BCF71E86DB5900F740D5 /* WindowController.swift */,
 				10DFFCCD1EBA27D800A00703 /* ViewOptionsController.swift */,
 				1016F4E21EC8A9E600D018D1 /* HideFoldersController.swift */,
@@ -240,6 +261,7 @@
 		106A62091E5B6DBF00E870F7 = {
 			isa = PBXGroup;
 			children = (
+				101890DD203366C700C2A25F /* Paddle.framework */,
 				106A62141E5B6DBF00E870F7 /* Hide Folders */,
 				103C39131E5CA94000A64708 /* MyPlayground.playground */,
 				106A62131E5B6DBF00E870F7 /* Products */,
@@ -351,6 +373,7 @@
 				106A620E1E5B6DBF00E870F7 /* Sources */,
 				106A620F1E5B6DBF00E870F7 /* Frameworks */,
 				106A62101E5B6DBF00E870F7 /* Resources */,
+				101890E0203366C700C2A25F /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -368,13 +391,13 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 0820;
-				LastUpgradeCheck = 0820;
+				LastUpgradeCheck = 0930;
 				ORGANIZATIONNAME = Altomac;
 				TargetAttributes = {
 					106A62111E5B6DBF00E870F7 = {
 						CreatedOnToolsVersion = 8.2.1;
 						DevelopmentTeam = C3HLT7SVE4;
-						LastSwiftMigration = 0820;
+						LastSwiftMigration = 0900;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -462,6 +485,7 @@
 				106A62181E5B6DBF00E870F7 /* ViewController.swift in Sources */,
 				10DFFCCE1EBA27D800A00703 /* ViewOptionsController.swift in Sources */,
 				106A62161E5B6DBF00E870F7 /* AppDelegate.swift in Sources */,
+				10870F4F1FA786F7002E37A4 /* ResizableTabViewController.swift in Sources */,
 				1097954F1EF6EE7900A18382 /* AboutViewController.swift in Sources */,
 				1065050D1E7DADF300F9D498 /* DocumentPreference+CoreDataClass.swift in Sources */,
 				1051BEA01E79909D0049B9A6 /* Globals.swift in Sources */,
@@ -537,15 +561,23 @@
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
@@ -587,15 +619,23 @@
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
@@ -627,14 +667,21 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = C3HLT7SVE4;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 				INFOPLIST_FILE = "Hide Folders/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.altomac.Hide-Folders";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OBJC_BRIDGING_HEADER = "Hide Folders/Hide Folders-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 3.0;
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 4.0;
 			};
 			name = Debug;
 		};
@@ -646,13 +693,20 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = C3HLT7SVE4;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 				INFOPLIST_FILE = "Hide Folders/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.altomac.Hide-Folders";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Hide Folders/Hide Folders-Bridging-Header.h";
-				SWIFT_VERSION = 3.0;
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 4.0;
 			};
 			name = Release;
 		};

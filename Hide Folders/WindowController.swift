@@ -16,7 +16,7 @@ class ViewOptionsWindowController: NSWindowController {
     
     override func windowDidLoad() {
         // set here a name for saving the window frame.
-        windowFrameAutosaveName = "ViewOptionsWindow"
+        windowFrameAutosaveName = NSWindow.FrameAutosaveName(rawValue: "ViewOptionsWindow")
     }
     
 }
@@ -30,21 +30,21 @@ class WindowController: NSWindowController, NSWindowDelegate {
      Namespace for toolbar items identifiers.
      */
     struct ToolbarIdentifier {
-        static let actionMenu = "com.altomac.actionToolbarMenu"
-        static let viewSegmentedControl = "com.altomac.viewToolbarSegmentedControl"
-        static let viewOptionsButton = "com.altomac.viewOptionsToolbarButton"
-        static let hideButton = "com.altomac.hideToolbarButton"
-        static let showButton = "com.altomac.showToolbarButton"
-        static let passwordCheckButton = "com.altomac.passwordToolbarCheckButton"
+        static let actionMenu = NSToolbarItem.Identifier(rawValue: "com.altomac.actionToolbarMenu")
+        static let viewSegmentedControl = NSToolbarItem.Identifier(rawValue: "com.altomac.viewToolbarSegmentedControl")
+        static let viewOptionsButton = NSToolbarItem.Identifier(rawValue: "com.altomac.viewOptionsToolbarButton")
+        static let hideButton = NSToolbarItem.Identifier(rawValue: "com.altomac.hideToolbarButton")
+        static let showButton = NSToolbarItem.Identifier(rawValue: "com.altomac.showToolbarButton")
+        static let passwordCheckButton = NSToolbarItem.Identifier(rawValue: "com.altomac.passwordToolbarCheckButton")
     }
     
     /**
      Namespace for segue identifiers.
      */
     struct SegueIdentifier {
-        static let viewOptionsPopoverSegue = "ViewOptionsPopoverSegue"
+        static let viewOptionsPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsPopoverSegue")
     }
-    
+
     /**
      Keep the app delegate handy.
      */
@@ -78,11 +78,12 @@ class WindowController: NSWindowController, NSWindowDelegate {
         window!.titleVisibility = .hidden
         
         // set up the view options popover observer.
-        viewOptionsPopoverObserver = NotificationCenter.default.addObserver(forName: .NSPopoverDidClose, object: nil, queue: nil) { notification in
+        viewOptionsPopoverObserver = NotificationCenter.default.addObserver(forName: NSPopover.didCloseNotification, object: nil, queue: nil) { notification in
             if let _ = (notification.object as? NSPopover)?.contentViewController as? ViewOptionsController {
                 self.viewOptionsPopoverOpened = false
             }
         }
+        
     }
     
     deinit {
@@ -95,7 +96,7 @@ class WindowController: NSWindowController, NSWindowDelegate {
         guard let identifier = segue.identifier else { return }
         
         switch identifier {
-        case SegueIdentifier.viewOptionsPopoverSegue:
+        case StoryboardId.viewOptionsPopoverSegue:
             // set the popover opened flag
             viewOptionsPopoverOpened = true
             
@@ -113,9 +114,9 @@ class WindowController: NSWindowController, NSWindowDelegate {
         }
     }
     
-    override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
+    override func shouldPerformSegue(withIdentifier identifier: NSStoryboardSegue.Identifier, sender: Any?) -> Bool {
         switch identifier {
-        case SegueIdentifier.viewOptionsPopoverSegue:
+        case StoryboardId.viewOptionsPopoverSegue:
             // only one instance of the popover should be open
             return !viewOptionsPopoverOpened
         default:
@@ -141,7 +142,7 @@ class WindowController: NSWindowController, NSWindowDelegate {
     // MARK: Actions
     
     // MARK: Window delegate
-    func windowShouldClose(_ sender: Any) -> Bool {
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
         let delay = 0.1
         DispatchQueue.global().asyncAfter(deadline: .now() + delay) {
             // scheduled on a global queue instead of main to avoid a deadlock conflict with managed object context performing save 

@@ -62,8 +62,8 @@ class VersionCheckWindowController: NSWindowController {
      */
     private var kAutoCheckForUpdatesContext = 0
     
-    override var windowNibName: String? {
-        return "VersionCheckWindow"
+    override var windowNibName: NSNib.Name? {
+        return NSNib.Name(rawValue: "VersionCheckWindow")
     }
 
     override func windowDidLoad() {
@@ -173,7 +173,7 @@ extension HFVersionCheck: VersionCheckWindowControllerDelegate {
         guard let urlString = versionDictionary[Key.downloadUrl] as? String,
             let url = URL(string: urlString) else { return }
         
-        NSWorkspace.shared().open(url)
+        NSWorkspace.shared.open(url)
     }
     
 }

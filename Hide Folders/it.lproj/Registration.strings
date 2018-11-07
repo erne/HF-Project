@@ -23,11 +23,29 @@
 /* Hide an Unlimited Number of Items feature message */
 "With the standard version of %@ you can add up to 10 items at a time. You can remove this limitation by upgrading to %@ Pro." = "Con la versione standard di %@ puoi aggiungere fino a 10 elementi alla volta. Puoi rimuovere questa limitazione acquistando l'aggiornamento a %@ Pro.";
 
+/* Upgrade to Hide Folders Pro */
+"Upgrade to Hide Folders Pro" = "Aggiorna a Hide Folders Pro";
+
+/* Unlock Pro Features */
+"Unlock Pro Features" = "Sblocca le funzionalità pro";
+
 /* Upgrade button */
 "Upgrade" = "Aggiorna";
 
+/* Thank You Message */
+"Thank you for registering" = "Grazie per aver registrato";
+
+/* Activated */
+"Activated" = "Attivato";
+
 /* Can't find Application Support folder */
 "Can't find Application Support folder." = "Non trovo la cartella Supporto Applicazioni.";
+
+/* Your name label */
+"Enter your name:"= "Inserisci il tuo nome:";
+
+/* Your email label */
+"Enter your email:"= "Inserisci la tua email:";
 
 /* Register */
 "Register" = "Registra";

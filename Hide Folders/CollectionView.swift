@@ -350,10 +350,10 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
     
     #if TARGET_INTERFACE_BUILDER
     // workaround to allow the setting of this prop from interface builder, which requires less strict typing
-    @IBOutlet open weak var deleteDelegate: AnyObject?
+    @objc @IBOutlet open weak var deleteDelegate: AnyObject?
     #else
     // make sure the prop gets properly typed
-    open weak var deleteDelegate: DeleteDelegate?
+    @objc open weak var deleteDelegate: DeleteDelegate?
     #endif
  
     override func keyDown(with event: NSEvent) {
@@ -529,7 +529,7 @@ class CollectionViewFlowLayout: NSCollectionViewFlowLayout, ItemsHolder {
     /**
      The size for items icon.
      */
-    dynamic var iconSize: NSSize = NSMakeSize(64, 64) {
+    @objc dynamic var iconSize: NSSize = NSMakeSize(64, 64) {
         willSet {
             willSetIconSize(newValue)
         }
@@ -541,21 +541,21 @@ class CollectionViewFlowLayout: NSCollectionViewFlowLayout, ItemsHolder {
     override var minimumInteritemSpacing: CGFloat {
         didSet {
             // update insets
-            sectionInset = EdgeInsets(top: minimumLineSpacing, left: minimumInteritemSpacing, bottom: minimumLineSpacing, right: minimumInteritemSpacing)
+            sectionInset = NSEdgeInsets(top: minimumLineSpacing, left: minimumInteritemSpacing, bottom: minimumLineSpacing, right: minimumInteritemSpacing)
         }
     }
     
     override var minimumLineSpacing: CGFloat {
         didSet {
             // update inset
-            sectionInset = EdgeInsets(top: minimumLineSpacing, left: minimumInteritemSpacing, bottom: minimumLineSpacing, right: minimumInteritemSpacing)
+            sectionInset = NSEdgeInsets(top: minimumLineSpacing, left: minimumInteritemSpacing, bottom: minimumLineSpacing, right: minimumInteritemSpacing)
         }
     }
     
     /**
      The size for items label text.
      */
-    var textSize: CGFloat = NSFont.systemFontSize() {
+    var textSize: CGFloat = NSFont.systemFontSize {
         willSet {
             willSetTextSize(newValue)
         }
@@ -594,7 +594,7 @@ class CollectionViewLayout: NSCollectionViewLayout, ItemsHolder {
     /**
      The size for items icon.
      */
-    dynamic var iconSize: NSSize = NSMakeSize(64, 64) {
+    @objc dynamic var iconSize: NSSize = NSMakeSize(64, 64) {
         willSet {
             willSetIconSize(newValue)
         }
@@ -618,7 +618,7 @@ class CollectionViewLayout: NSCollectionViewLayout, ItemsHolder {
     /**
      The size for items label text.
      */
-    var textSize: CGFloat = NSFont.systemFontSize() {
+    var textSize: CGFloat = NSFont.systemFontSize {
         willSet {
             willSetTextSize(newValue)
         }
@@ -815,7 +815,7 @@ class CollectionBackgroundView: NSView {
         if let image = image {
             // move the origin of the pattern in the top left corner of the view
             let origin = NSMakePoint(NSMinX(frame), NSMaxY(frame))
-            NSGraphicsContext.current()?.patternPhase = origin
+            NSGraphicsContext.current?.patternPhase = origin
             // fill the background with a pattern built with the image
             NSColor(patternImage: image).set()
             NSBezierPath.fill(dirtyRect)
@@ -840,7 +840,7 @@ class MessageText: NSTextField {
     override func resetCursorRects() {
         for (rect, _) in messageLinks {
             // install cursor rects for the links
-            addCursorRect(rect, cursor: NSCursor.pointingHand())
+            addCursorRect(rect, cursor: NSCursor.pointingHand)
         }
     }
     
@@ -856,7 +856,7 @@ class MessageText: NSTextField {
         
         // store here string ranges for the links
         var linkRanges = [(range: NSRange, link: URL)]()
-        attributedStringValue.enumerateAttribute(NSLinkAttributeName,
+        attributedStringValue.enumerateAttribute(NSAttributedStringKey.link,
                                             in: NSMakeRange(0, attributedStringValue.length),
                                             options: []) { (value, range, stop) in
                                                 if let link = value as? URL {
@@ -910,7 +910,7 @@ class MessageText: NSTextField {
      */
     @discardableResult private func checkAndOpenLink(at point: NSPoint) -> Bool {
         if let link = messageLink(at: point) {
-            NSWorkspace.shared().open(link)
+            NSWorkspace.shared.open(link)
             return true
         }
         return false

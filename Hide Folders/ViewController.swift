@@ -37,12 +37,12 @@ class ViewController: NSTabViewController {
     /**
      The array controller handling our core data.
      */
-    @IBOutlet var hideFoldersController: HideFoldersController!
+    @objc @IBOutlet var hideFoldersController: HideFoldersController!
 
     /**
      Hook to the app delegate.
      */
-    var appDelegate: AppDelegate {
+    @objc var appDelegate: AppDelegate {
         return NSApp.delegate as! AppDelegate
     }
     
@@ -89,7 +89,7 @@ class ViewController: NSTabViewController {
     /**
      Utility var to control wether we should display a message on top of our views.
      */
-    var hideMessage: Bool {
+    @objc var hideMessage: Bool {
         guard let _ = representedObject, fetched else { return true }  // force hiding the message
         return hasObjects
     }
@@ -124,15 +124,31 @@ class ViewController: NSTabViewController {
     /**
      We need to trigger observing of our message view hide setting when this property is set. Sort of an init event.
      */
-    fileprivate dynamic var fetched = false {
+    @objc fileprivate dynamic var fetched = false {
         willSet {
             willChangeValue(forKey: #keyPath(hideMessage))
         }
         didSet {
             didChangeValue(forKey: #keyPath(hideMessage))
+            if #available(OSX 10.13, *) {
+                forceRefresh()
+            }
         }
     }
 
+    /**
+     Very dirty hack to force window refresh on High Sierra
+     */
+    private func forceRefresh() {
+        var size = view.bounds.size
+        size.height -= 1
+        view.setFrameSize(size)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            size.height += 1
+            self.view.setFrameSize(size)
+        }
+    }
+    
     /**
      Take advantage of this hook to set ourself as the represented object of our managed tab views.
      */
@@ -142,6 +158,8 @@ class ViewController: NSTabViewController {
     }
     
     override func viewDidLoad() {
+        super.viewDidLoad()
+
         let userDefaults = UserDefaults.standard
         // register defaults
         // not really needed since passed values are default, but future proof
@@ -190,7 +208,7 @@ class ViewController: NSTabViewController {
      An array of objects properly filtered.
      */
     private func filterHiddenFolders(_ objects: [HideFolder], hidden: Bool) -> [HideFolder] {
-        return objects.flatMap { ($0.hidden == hidden) ? $0 : nil }
+        return objects.compactMap { ($0.hidden == hidden) ? $0 : nil }
     }
 
     /**
@@ -203,7 +221,7 @@ class ViewController: NSTabViewController {
      An array of objects properly filtered.
      */
     private func filterResovedFolders(_ objects: [HideFolder], resolved: Bool) -> [HideFolder] {
-        return objects.flatMap { ($0.resolved == resolved) ? $0 : nil }
+        return objects.compactMap { ($0.resolved == resolved) ? $0 : nil }
     }
 
     /**
@@ -243,7 +261,7 @@ class ViewController: NSTabViewController {
      A set of Index paths representing the passed objects.
      */
     func indexPathsFromObjects(_ objects: [HideFolder]) -> Set<IndexPath> {
-        let indexPathsArray: [IndexPath] = objects.flatMap {
+        let indexPathsArray: [IndexPath] = objects.compactMap {
             if let index = self.objects.index(of: $0) {
                 return IndexPath(item: index, section: 0)
             }
@@ -283,7 +301,7 @@ class ViewController: NSTabViewController {
                                        completionHandler: Registration.proFeatureHandler)
                 // make sure the check button is off
                 if let lockButton = sender as? NSButton {
-                    lockButton.state = NSOffState
+                    lockButton.state = .off
                 }
                 return
             }
@@ -418,7 +436,7 @@ class ViewController: NSTabViewController {
                            errorDelegate: NSAlertDelegate? = nil) {
         
         var errors = errors
-        let urls: [URL] = items.flatMap {
+        let urls: [URL] = items.compactMap {
             do {
                 // retrieve the file URLs of passed items
                 return try $0.fileUrl()
@@ -455,7 +473,7 @@ class ViewController: NSTabViewController {
             urlsAction(urls)
         } else if errors.isEmpty {
             // no action but no real error either, just beep to complain a bit
-            NSBeep()
+            NSSound.beep()
         }
         
         // handle errors, if any
@@ -576,7 +594,7 @@ class ViewController: NSTabViewController {
         openPanel.showsHiddenFiles = showHidden
         
         openPanel.beginSheetModal(for: window) { response in
-            if response == NSModalResponseOK {
+            if response == NSApplication.ModalResponse.OK {
                 // user made a choice
                 // get rid of the open panel here since we may want to display some other informative panel
                 openPanel.orderOut(nil)
@@ -685,7 +703,7 @@ class ViewController: NSTabViewController {
                     
                     DispatchQueue.main.async {
                         AlertManager.showAlert(for: issue, in: self.view.window, delegate: self) { result in
-                            if result == NSAlertFirstButtonReturn {
+                            if result == .alertFirstButtonReturn {
                                 // add the unresolved hidden to remove
                                 objectsToRemove.append(contentsOf: unresolvedHidden)
                                 // invoke the remove function and pass it the handler
@@ -1006,7 +1024,7 @@ extension ViewController: HideFoldersControllerDelegate {
         fetched = true
         
         guard UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtLaunch),
-            let objects = (objects as? [HideFolder])?.flatMap({ hideFolder -> HideFolder? in
+            let objects = (objects as? [HideFolder])?.compactMap({ hideFolder -> HideFolder? in
                 return hideFolder.hidden ? hideFolder : nil
             })
             else { return}
@@ -1026,8 +1044,8 @@ class ContentViewController: NSViewController, DeleteDelegate {
      Constants for popover segues.
      */
     struct SegueIdentifier {
-        static let viewOptionsListPopoverSegue = "ViewOptionsListPopoverSegue"
-        static let viewOptionsCollectionPopoverSegue = "ViewOptionsCollectionPopoverSegue"
+        static let viewOptionsListPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsListPopoverSegue")
+        static let viewOptionsCollectionPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsCollectionPopoverSegue")
     }
     
     // the password check button
@@ -1058,7 +1076,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
     /**
      The controller holding our data.
      */
-    var hideFoldersController: HideFoldersController {
+    @objc var hideFoldersController: HideFoldersController {
         return viewController.hideFoldersController
     }
     
@@ -1086,14 +1104,14 @@ class ContentViewController: NSViewController, DeleteDelegate {
     /**
      Should we hide the welcome message?
      */
-    dynamic var hideMessage: Bool {
+    @objc dynamic var hideMessage: Bool {
         return viewController.hideMessage  //!objects.isEmpty
     }
     
     /**
      The info shown in the bottom status bar, reports how many objects we got and how many of them are currently selectd.
      */
-    dynamic var info: String {
+    @objc dynamic var info: String {
         let itemsCount = objects.count
         if itemsCount == 0 {
             return ""
@@ -1123,7 +1141,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
      Update the password check box state.
      */
     private func updateLockButton(with value: Bool) {
-        lockButton.state = value ? NSOnState : NSOffState
+        lockButton.state = value ? .on : .off
     }
     
     /**
@@ -1189,7 +1207,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
                                    context: &passwordRequiredChangeContext)
         
         // observe the options popover notifications
-        viewOptionsPopoverObserver = NotificationCenter.default.addObserver(forName: .NSPopoverDidClose, object: nil, queue: nil) { notification in
+        viewOptionsPopoverObserver = NotificationCenter.default.addObserver(forName: NSPopover.didCloseNotification, object: nil, queue: nil) { notification in
             if let _ = (notification.object as? NSPopover)?.contentViewController as? ViewOptionsController {
                 self.viewOptionsPopoverOpened = false
             }
@@ -1293,7 +1311,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
         }
     }
 
-    override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
+    override func shouldPerformSegue(withIdentifier identifier: NSStoryboardSegue.Identifier, sender: Any?) -> Bool {
         switch identifier {
         case SegueIdentifier.viewOptionsCollectionPopoverSegue,
              SegueIdentifier.viewOptionsListPopoverSegue:
@@ -1503,7 +1521,7 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
     /**
      A manager to lift most of the Collection handling burden from the view controller.
      */
-    lazy var collectionViewManager: CollectionViewManager = {
+    @objc lazy var collectionViewManager: CollectionViewManager = {
         return CollectionViewManager(collectionView: self.collectionView, dataSource: self)
     }()
     
@@ -1523,8 +1541,7 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
                                       bundle: nil),
                                 forItemWithIdentifier: ObjectItem.Key.identifier)
         
-        collectionView.register(forDraggedTypes: [IndexHolder.dataType,
-                                                  NSURLPboardType])
+        collectionView.registerForDraggedTypes([IndexHolder.dataType, .fileUrlType])
         
         // install the message text view in the Collection view background
         messageText.removeFromSuperview()
@@ -1532,18 +1549,24 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
         
         // init default size, will be taken from prefs
         collectionViewManager.loadPrefs()
-        
+
     }
     
     override func viewWillAppear() {
         // time to properly sort the objects array
         updateSort(with: collectionViewManager.layoutStyle)
+        // make sure to update scrollers triggering a size change
+        collectionView.setFrameSize(collectionView.bounds.size)
+        // call super, just in case
+        super.viewWillAppear()
     }
     
     override func viewWillDisappear() {
         // time to save settings
         collectionViewManager.savePrefs()
-    }
+        // call super, just in case
+        super.viewWillDisappear()
+   }
     
     // MARK: - events
     
@@ -1851,7 +1874,7 @@ extension CollectionViewController: NSCollectionViewDelegate {
         scrollStart = NSZeroPoint
     }
     
-    func collectionView(_ collectionView: NSCollectionView, validateDrop draggingInfo: NSDraggingInfo, proposedIndexPath proposedDropIndexPath: AutoreleasingUnsafeMutablePointer<NSIndexPath>, dropOperation proposedDropOperation: UnsafeMutablePointer<NSCollectionViewDropOperation>) -> NSDragOperation {
+    func collectionView(_ collectionView: NSCollectionView, validateDrop draggingInfo: NSDraggingInfo, proposedIndexPath proposedDropIndexPath: AutoreleasingUnsafeMutablePointer<NSIndexPath>, dropOperation proposedDropOperation: UnsafeMutablePointer<NSCollectionView.DropOperation>) -> NSDragOperation {
         
         // some debug checks to cope with Sierra vs. El Capitan drop handling differences
 //        let indexPath = proposedDropIndexPath.pointee
@@ -1864,21 +1887,33 @@ extension CollectionViewController: NSCollectionViewDelegate {
 
         // read the pasteboard
         let pasteboard = draggingInfo.draggingPasteboard()
-        if pasteboard.canReadItem(withDataConformingToTypes: [IndexHolder.dataType]) {
+        if pasteboard.canReadItem(withDataConformingToTypes: [IndexHolder.dataType.rawValue]) {
             // internal drag
             return [.move]
         }
         
-        if let _ = pasteboard.availableType(from: [NSURLPboardType]) {
+        if let _ = pasteboard.availableType(from: [.fileUrlType]) {
             // drag from elsewhere
             return [.copy]
         }
+//        if #available(OSX 10.13, *) {
+//            if let _ = pasteboard.availableType(from: [.fileURL]) {
+//                // drag from elsewhere
+//                return [.copy]
+//            }
+//        } else {
+//            // Fallback on earlier versions
+//            if let _ = pasteboard.availableType(from: [.filePromise]) {
+//                // drag from elsewhere
+//                return [.copy]
+//            }
+//        }
         
         // no drop allowed
         return []
     }
     
-    func collectionView(_ collectionView: NSCollectionView, acceptDrop draggingInfo: NSDraggingInfo, indexPath: IndexPath, dropOperation: NSCollectionViewDropOperation) -> Bool {
+    func collectionView(_ collectionView: NSCollectionView, acceptDrop draggingInfo: NSDraggingInfo, indexPath: IndexPath, dropOperation: NSCollectionView.DropOperation) -> Bool {
         
         // align to grid option is set in the grid layout style
         var alignToGrid = ((collectionView as! CollectionView).layoutStyle == .grid)
@@ -2047,12 +2082,16 @@ extension CollectionViewController: CollectionViewLayoutDelegate {
 /**
  A class to drag objects represented by indexes.
  */
-class IndexHolder: NSObject, NSCoding, NSPasteboardWriting, NSPasteboardReading {
+class IndexHolder: NSObject, NSSecureCoding, NSPasteboardWriting, NSPasteboardReading {
+    
+    static var supportsSecureCoding: Bool {
+        return true
+    }
     
     /**
      The data type identifier for our class.
      */
-    static let dataType = "com.altomac.indexHolderDataType"
+    static let dataType = NSPasteboard.PasteboardType(rawValue: "com.altomac.indexHolderDataType")
     
     /**
      The index we represent.
@@ -2075,17 +2114,17 @@ class IndexHolder: NSObject, NSCoding, NSPasteboardWriting, NSPasteboardReading 
     
     // MARK: Pasteboard writing
     
-    func writableTypes(for pasteboard: NSPasteboard) -> [String] {
+    func writableTypes(for pasteboard: NSPasteboard) -> [NSPasteboard.PasteboardType] {
         return [IndexHolder.dataType]
     }
     
-    func pasteboardPropertyList(forType type: String) -> Any? {
+    func pasteboardPropertyList(forType type: NSPasteboard.PasteboardType) -> Any? {
         let data = NSKeyedArchiver.archivedData(withRootObject: self)
         return data
     }
    
     // MARK: Pasteboard reading
-    required convenience init?(pasteboardPropertyList propertyList: Any, ofType type: String) {
+    required convenience init?(pasteboardPropertyList propertyList: Any, ofType type: NSPasteboard.PasteboardType) {
         if let coder = propertyList as? NSCoder,
             type == IndexHolder.dataType {
             self.init(coder: coder)
@@ -2093,11 +2132,11 @@ class IndexHolder: NSObject, NSCoding, NSPasteboardWriting, NSPasteboardReading 
         return nil
     }
 
-    static func readableTypes(for pasteboard: NSPasteboard) -> [String] {
+    static func readableTypes(for pasteboard: NSPasteboard) -> [NSPasteboard.PasteboardType] {
         return [IndexHolder.dataType]
     }
     
-    static func readingOptions(forType type: String, pasteboard: NSPasteboard) -> NSPasteboardReadingOptions {
+    static func readingOptions(forType type: NSPasteboard.PasteboardType, pasteboard: NSPasteboard) -> NSPasteboard.ReadingOptions {
         return .asKeyedArchive
     }
 }
@@ -2115,7 +2154,7 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
     /**
      A manager to lift most of the Table handling burden from the view controller.
      */
-    lazy var listViewManager: ListViewManager = {
+    @objc lazy var listViewManager: ListViewManager = {
         return ListViewManager(tableView: self.tableView, dataSource: self)
     }()
 
@@ -2198,7 +2237,13 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
         super.viewDidLoad()
         
         // register for URL drops
-        tableView.register(forDraggedTypes: [NSURLPboardType])
+        tableView.registerForDraggedTypes([.fileUrlType])
+//        if #available(OSX 10.13, *) {
+//            tableView.registerForDraggedTypes([.fileURL])
+//        } else {
+//            // Fallback on earlier versions
+//            tableView.registerForDraggedTypes([NSPasteboard.PasteboardType(rawValue: kUTTypeFileURL as String)])
+//        }
         
         // load settings
         listViewManager.loadPrefs()
@@ -2372,18 +2417,33 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
     
     // MARK: - Tableview Data source
     
-    func tableView(_ tableView: NSTableView, validateDrop info: NSDraggingInfo, proposedRow row: Int, proposedDropOperation dropOperation: NSTableViewDropOperation) -> NSDragOperation {
+    func tableView(_ tableView: NSTableView, validateDrop info: NSDraggingInfo, proposedRow row: Int, proposedDropOperation dropOperation: NSTableView.DropOperation) -> NSDragOperation {
         // read the pasteboard
         let pasteboard = info.draggingPasteboard()
-        if let _ = pasteboard.availableType(from: [NSURLPboardType]) {
+        if let _ = pasteboard.availableType(from: [.fileUrlType]) {
             tableView.setDropRow(-1, dropOperation: .on)
             // drag from Finder
             return [.copy]
         }
+
+//        if #available(OSX 10.13, *) {
+//            if let _ = pasteboard.availableType(from: [.URL]) {
+//                tableView.setDropRow(-1, dropOperation: .on)
+//                // drag from Finder
+//                return [.copy]
+//            }
+//        } else {
+//            // Fallback on earlier versions
+//            if let _ = pasteboard.availableType(from: [.filePromise]) {
+//                tableView.setDropRow(-1, dropOperation: .on)
+//                // drag from Finder
+//                return [.copy]
+//            }
+//        }
         return []
     }
     
-    func tableView(_ tableView: NSTableView, acceptDrop info: NSDraggingInfo, row: Int, dropOperation: NSTableViewDropOperation) -> Bool {
+    func tableView(_ tableView: NSTableView, acceptDrop info: NSDraggingInfo, row: Int, dropOperation: NSTableView.DropOperation) -> Bool {
         // the result var
         var result = false
         // the array to hold external dragged Urls

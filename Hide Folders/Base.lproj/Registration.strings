@@ -23,11 +23,29 @@
 /* Hide an Unlimited Number of Items feature message */
 "With the standard version of %@ you can add up to 10 items at a time. You can remove this limitation by upgrading to %@ Pro." = "With the standard version of %@ you can add up to 10 items at a time. You can remove this limitation by upgrading to %@ Pro.";
 
+/* Upgrade to Hide Folders Pro */
+"Upgrade to Hide Folders Pro" = "Upgrade to Hide Folders Pro Now!";
+
+/* Unlock Pro Features */
+"Unlock Pro Features" = "Unlock Pro Features";
+
 /* Upgrade button */
 "Upgrade" = "Upgrade";
 
+/* Thank You Message */
+"Thank you for registering" = "Thank you for registering";
+
+/* Activated */
+"Activated" = "Activated";
+
 /* Can't find Application Support folder */
 "Can't find Application Support folder." = "Can't find Application Support folder.";
+
+/* Your name label */
+"Enter your name:"= "Enter your name:";
+
+/* Your email label */
+"Enter your email:"= "Enter Your email:";
 
 /* Register */
 "Register" = "Register";

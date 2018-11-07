@@ -43,7 +43,7 @@ var applicationSupportUrl: URL {
  The directory the application uses to store the Core Data store file.
  */
 var applicationDocumentsDirectory: Foundation.URL = {
-    return applicationSupportUrl.appendingPathComponent(companyName).appendingPathComponent("Hide Folders")
+    return applicationSupportUrl.appendingPathComponent(companyName).appendingPathComponent(appName)
 }()
 
 // MARK: - Links
@@ -100,7 +100,7 @@ struct Link {
     
     static func openUrl(forTag urlTag: UrlTag) {
         if let url = urlTag.url {
-            NSWorkspace.shared().open(url)
+            NSWorkspace.shared.open(url)
         }
     }
     
@@ -146,11 +146,11 @@ enum Action: LocalizedStringConvertible, CountedLocalizedStringConvertible {
         switch self {
         case .open:
             return { urls in
-                NSWorkspace.shared().open(urls, withAppBundleIdentifier: nil, additionalEventParamDescriptor: nil, launchIdentifiers: nil)
+                NSWorkspace.shared.open(urls, withAppBundleIdentifier: nil, additionalEventParamDescriptor: nil, launchIdentifiers: nil)
             }
         case .reveal:
             return { urls in
-                NSWorkspace.shared().activateFileViewerSelecting(urls)
+                NSWorkspace.shared.activateFileViewerSelecting(urls)
             }
         default:
             return nil
@@ -634,6 +634,7 @@ class BoolToVisibleStringValueTransformer: ValueTransformer {
  */
 struct Registration {
     static let coolFileName = "Reg.hfbin"
+    static let paddleFileName = "paddata.padl"
     static let companyFolderName = "Altomac"
     static let applicationFolderName = "com.altomac.Hide_Folders"
     static let userName = "userName"
@@ -658,9 +659,13 @@ struct Registration {
     /**
      Standard handler for pro feature alert.
      */
-    static func proFeatureHandler(response: NSModalResponse) {
-        if response == NSAlertFirstButtonReturn {
+    static func proFeatureHandler(response: NSApplication.ModalResponse) {
+        if response == .alertFirstButtonReturn {
+            #if USE_PADDLE
+            self.appDelegate.buyWithWindow(self.view.window)
+            #else
             Link.openUrl(forTag: .altomacStore)
+            #endif
         }
     }
 
@@ -786,13 +791,13 @@ struct CheckPreferences {
     
     static func getConvertedData(_ data: String, tag: Int) -> Bool {
         
-        if data.characters.count != 13 {
+        if data.count != 13 {
             return false
         }
         
         // given xxxxxyyyyyyyy test is positive when xxxxx xor (yyyyyyyy + xxxxx) == (tag + xxxxx)
-        guard  let index = Int(data.substring(to: data.index(data.startIndex, offsetBy:5))),
-            let calc = Int(data.substring(from: data.index(data.startIndex, offsetBy: 5))) else {
+        guard let index = Int(data[..<data.index(data.startIndex, offsetBy:5)]),
+            let calc = Int(data[data.index(data.startIndex, offsetBy:5)...]) else {
                 return false
         }
         

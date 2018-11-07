@@ -84,7 +84,7 @@ class CollectionViewManager: NSObject {
     /**
      The size at which we want to display the icons of our content items.
      */
-    dynamic var iconSize: Double {
+    @objc dynamic var iconSize: Double {
         get {
             return SizeToDoubleTransformer().transformedValue(collectionViewLayout.iconSize) as! Double
         }
@@ -104,7 +104,7 @@ class CollectionViewManager: NSObject {
     /**
      The spacing between items, exposed as a Double.
      */
-    var gridSize: Double {
+    @objc var gridSize: Double {
         get {
             return Double(minimumInteritemSpacing)
         }
@@ -128,7 +128,7 @@ class CollectionViewManager: NSObject {
     /**
      Convenience var for binding to an indexed representation of size values.
      */
-    var textSizeIndex: UInt {
+    @objc var textSizeIndex: UInt {
         get {
             // make sure to never go below zero
             return UInt(max(Int(textSize) - 10, 0))
@@ -234,7 +234,7 @@ class CollectionViewManager: NSObject {
      A set containing the index paths representing the passed objects.
      */
    private func indexPathsFromObjects(_ objects: [HideFolder]) -> Set<IndexPath> {
-        let indexPathsArray: [IndexPath] = objects.flatMap {
+        let indexPathsArray: [IndexPath] = objects.compactMap {
             if let index = dataSource.objects.index(of: $0) {
                 return IndexPath(item: index, section: 0)
             }
@@ -251,7 +251,7 @@ class CollectionViewManager: NSObject {
     func loadPrefs() {
         // register user defaults
         let defaults = [Key.iconSize: 100.0,
-                        Key.textSize: NSFont.systemFontSize(),
+                        Key.textSize: NSFont.systemFontSize,
                         Key.gridSize: 10.0] as [String : Any]
 
         let userDefaults = UserDefaults.standard
@@ -397,7 +397,7 @@ class CollectionViewManager: NSObject {
         }
         
         // get an array of rects occupied by the items in our content, purging from the list the ones passed in the items parameter.
-        let rects = dataSource.objects.flatMap { items.contains($0) ? nil : slotForItem($0) }.sorted { (rect1, rect2) -> Bool in
+        let rects = dataSource.objects.compactMap { items.contains($0) ? nil : slotForItem($0) }.sorted { (rect1, rect2) -> Bool in
             // sort the rects array from top left to bottom right.
             if rect1.minX < rect2.minX {
                 return rect1.minY < rect2.midY

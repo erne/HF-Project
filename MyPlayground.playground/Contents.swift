@@ -4,6 +4,24 @@ import Cocoa
 
 var str = "Hello, playground"
 
+let data = "123457654321"
+let count = data.count
+
+// given xxxxxyyyyyyyy test is positive when xxxxx xor (yyyyyyyy + xxxxx) == (tag + xxxxx)
+//guard  let index = Int(data.substring(to: data.index(data.startIndex, offsetBy:5))),
+//    let calc = Int(data.substring(from: data.index(data.startIndex, offsetBy: 5))) else {
+//        throw(NSError(domain: "test", code: 0, userInfo: nil))
+//}
+//
+//print("\(index) + \(calc)")
+
+guard let index2 = Int(data[..<data.index(data.startIndex, offsetBy:5)]),
+    let calc2 = Int(data[data.index(data.startIndex, offsetBy:5)...]) else {
+        throw(NSError(domain: "test", code: 0, userInfo: nil))
+}
+
+print("\(index2) + \(calc2)")
+
 //struct TabViewItem {
 //    var identifier: Any?
 //}

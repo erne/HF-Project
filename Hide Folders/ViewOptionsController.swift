@@ -73,7 +73,8 @@ class ViewOptionsController: NSTabViewController {
         }
         // observe tab item change in the view controller to display the appropriate options pane.
         selectedTabViewItemIndex = viewController.selectedTabViewItemIndex
-        viewController.addObserver(self, forKeyPath: Key.selectedTabViewItemIndex, options: .new, context: &tabItemIndexChangedContext)
+        // remove observation since popover will disappear anyway
+//        viewController.addObserver(self, forKeyPath: Key.selectedTabViewItemIndex, options: .new, context: &tabItemIndexChangedContext)
         
         // flag set up complete
         setupComplete = true
@@ -97,7 +98,7 @@ class ViewOptionsController: NSTabViewController {
     
     deinit {
         // remove observation of tab item change in the view controller
-        viewController.removeObserver(self, forKeyPath: Key.selectedTabViewItemIndex)
+//        viewController.removeObserver(self, forKeyPath: Key.selectedTabViewItemIndex)
     }
     
     override func tabView(_ tabView: NSTabView, didSelect tabViewItem: NSTabViewItem?) {
@@ -183,13 +184,13 @@ class IconsViewOptionsController: NSViewController {
             
             // background radio
             if let backgroundOptionRadio = backgroundOptionsBox.backgroundOptionRadio[collectionViewManager.backgroundStyle] {
-                backgroundOptionRadio.state = NSOnState
+                backgroundOptionRadio.state = .on
                 backgroundOptionsTabView.selectTabViewItem(at: backgroundOptionRadio.tag)
             } else if collectionViewManager.backgroundStyle == .colorImage,
                 let colorRadioButton = backgroundOptionsBox.backgroundOptionRadio[.color],
                 let imageRadioButton = backgroundOptionsBox.backgroundOptionRadio[.image] {
-                colorRadioButton.state = NSMixedState
-                imageRadioButton.state = NSMixedState
+                colorRadioButton.state = .mixed
+                imageRadioButton.state = .mixed
                 backgroundOptionsTabView.selectTabViewItem(at: imageRadioButton.tag)
             }
             backgroundColorWell.color = collectionViewManager.backgroundColor
@@ -208,8 +209,8 @@ class IconsViewOptionsController: NSViewController {
             collectionViewManager.backgroundStyle != .white,
             let selectedRadioButton = backgroundOptionsBox.backgroundOptionRadio[collectionViewManager.backgroundStyle] {
             // Ok, let's mix the background
-            selectedRadioButton.state = NSMixedState
-            sender.state = NSMixedState
+            selectedRadioButton.state = .mixed
+            sender.state = .mixed
             // set the style representing mixed color + image background
             collectionViewManager.backgroundStyle = .colorImage
         } else if let style = CollectionView.CollectionBackgroundStyle(rawValue: sender.tag) {
@@ -300,14 +301,14 @@ class ListViewOptionController: NSViewController {
             // icon size
             switch listViewManager.iconSize {
             case .small:
-                smallRadioButton.state = NSOnState
+                smallRadioButton.state = .on
             case .large:
-                largeRadioButton.state = NSOnState
+                largeRadioButton.state = .on
             }
         }
     }
 
-    var listViewManager: ListViewManager {
+    @objc var listViewManager: ListViewManager {
         return representedObject as! ListViewManager
     }
     

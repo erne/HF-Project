@@ -76,7 +76,7 @@ class ObjectItem: NSCollectionViewItem {
      Name space for useful keys.
      */
     struct Key {
-        static let identifier = "Object"
+        static let identifier = NSUserInterfaceItemIdentifier(rawValue: "Object")
     }
 
     override class func keyPathsForValuesAffectingValue(forKey key: String) -> Set<String> {
@@ -119,7 +119,7 @@ class ObjectItem: NSCollectionViewItem {
      */
     private var _attributedString: NSAttributedString?
     
-    override var highlightState: NSCollectionViewItemHighlightState {
+    override var highlightState: NSCollectionViewItem.HighlightState {
         didSet {
             if let view = view as? ObjectItemView {
                 // update the highlight state of our view
@@ -154,7 +154,7 @@ class ObjectItem: NSCollectionViewItem {
         let components = super.draggingImageComponents
         // make sure we got all necessary stuff (i.e. an objectItem view, a label component, a label image)
         guard let objectItemView = view as? ObjectItemView,
-            let labelComponent = components.first(where: { $0.key == NSDraggingImageComponentLabelKey }),
+            let labelComponent = components.first(where: { $0.key == NSDraggingItem.ImageComponentKey.label }),
             let labelImage = labelComponent.contents as? NSImage else { return components }
         
         // get a selection background
@@ -197,7 +197,7 @@ class ObjectItem: NSCollectionViewItem {
     /**
      The cached attributed string used in our label.
      */
-    dynamic var attributedString: NSAttributedString? {
+    @objc dynamic var attributedString: NSAttributedString? {
         if let attributedString = _attributedString {
             // got a cached attributed string, return it
             return attributedString
@@ -211,12 +211,12 @@ class ObjectItem: NSCollectionViewItem {
 
         let whiteBackground = (collectionView.backgroundStyle == .white)
         
-        var attributes: [String: Any] = [NSFontAttributeName: font,
-                                         NSParagraphStyleAttributeName: paragraphStyle]
+        var attributes: [NSAttributedStringKey: Any] = [.font: font,
+                                                        .paragraphStyle: paragraphStyle]
         
         if whiteBackground {
             // on white background text has no shadow and its color changes depending on the selected state
-            attributes[NSForegroundColorAttributeName] = {
+            attributes[.foregroundColor] = {
                 switch highlightState {
                 case .forDeselection:
                     return NSColor.textColor
@@ -228,8 +228,8 @@ class ObjectItem: NSCollectionViewItem {
             }()
         } else {
             // on colored or picture background text has a shadow and its color remains the same regardless of the selected state
-            attributes[NSShadowAttributeName] = shadow
-            attributes[NSForegroundColorAttributeName] = NSColor.alternateSelectedControlTextColor
+            attributes[.shadow] = shadow
+            attributes[.foregroundColor] = NSColor.alternateSelectedControlTextColor
         }
 
         return NSAttributedString(string: item.name, attributes: attributes)
@@ -254,7 +254,7 @@ class ObjectItem: NSCollectionViewItem {
     func updateTextSize(_ size: CGFloat) {
         guard let textField = textField,
         let font = textField.font else { return }
-        textField.font = NSFontManager.shared().convert(font, toSize: size)
+        textField.font = NSFontManager.shared.convert(font, toSize: size)
         // clear cached attributed string
         updateLabel()
     }
@@ -289,13 +289,13 @@ class ObjectItemView: NSView {
      Name space for useful keys.
      */
     struct Key {
-        static let name = "ObjectView"
+        static let name = NSNib.Name(rawValue: "ObjectView")
     }
 
     /**
      Keep track of highlight state.
      */
-    var highlightState = NSCollectionViewItemHighlightState.none {
+    var highlightState = NSCollectionViewItem.HighlightState.none {
         didSet {
             needsDisplay = true
         }
@@ -337,7 +337,7 @@ class ObjectItemView: NSView {
      */
     var labelBackgroundDraggingImageComponent: NSDraggingImageComponent {
         
-        let component = NSDraggingImageComponent(key: "labelBackground")
+        let component = NSDraggingImageComponent(key: NSDraggingItem.ImageComponentKey(rawValue: "labelBackground"))
         component.contents = labelBackgroundImage
         component.frame = labelRect
         
@@ -384,7 +384,7 @@ class ObjectItemView: NSView {
         return superview?.draggingEntered(sender) ?? []
     }
     
-    override func draggingEnded(_ sender: NSDraggingInfo?) {
+    override func draggingEnded(_ sender: NSDraggingInfo) {
         // conform to superview dragging behaviour instead of implementing one of our own
         superview?.draggingEnded(sender)
     }
@@ -426,9 +426,9 @@ class ObjectItemView: NSView {
      */
     private func draw(_ state: State) {
         switch state {
-        case .normal():
+        case .normal:
             NSColor.clear.setFill()
-            NSRectFill(bounds)
+            NSBezierPath.fill(bounds)
             
         case .selected:
             // the icon square
@@ -526,7 +526,7 @@ class ObjectItemImageView: NSImageView {
         return superview?.draggingEntered(sender) ?? []
     }
     
-    override func draggingEnded(_ sender: NSDraggingInfo?) {
+    override func draggingEnded(_ sender: NSDraggingInfo) {
         // conform to superview dragging behaviour instead of implementing one of our own
         superview?.draggingEnded(sender)
     }
@@ -553,7 +553,7 @@ class ObjectItemTextField: NSTextField {
         return superview?.draggingEntered(sender) ?? []
     }
     
-    override func draggingEnded(_ sender: NSDraggingInfo?) {
+    override func draggingEnded(_ sender: NSDraggingInfo) {
         superview?.draggingEnded(sender)
     }
 

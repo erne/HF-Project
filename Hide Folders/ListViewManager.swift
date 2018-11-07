@@ -57,7 +57,7 @@ class ListViewManager: NSObject {
      */
     struct Identifier {
         // the table View invisible buttons row identifier
-        static let invisibleButtonsRow = "InvisibleButtonsRowView"
+        static let invisibleButtonsRow = NSUserInterfaceItemIdentifier(rawValue: "InvisibleButtonsRowView")
     }
     
     /**
@@ -80,7 +80,7 @@ class ListViewManager: NSObject {
     /**
      The sort order for our Table View.
      */
-    dynamic var sortDescriptors = [NSSortDescriptor(key: SecretFolder.Key.name, ascending: true, selector: #selector(NSString.localizedCaseInsensitiveCompare(_:)))] {
+    @objc dynamic var sortDescriptors = [NSSortDescriptor(key: SecretFolder.Key.name, ascending: true, selector: #selector(NSString.localizedCaseInsensitiveCompare(_:)))] {
         didSet {
             (tableView.delegate as? TableViewDelegate)?.tableView(tableView, willChangeSortDescriptors: sortDescriptors)
         }
@@ -90,7 +90,7 @@ class ListViewManager: NSObject {
      The custom row for our Table View is a subclass of InvisibleButtonsTableRowView.
      */
     var rowView: InvisibleButtonsTableRowView {
-        let rowView = tableView.make(withIdentifier: Identifier.invisibleButtonsRow, owner: self) as? InvisibleButtonsTableRowView ??
+        let rowView = tableView.makeView(withIdentifier: Identifier.invisibleButtonsRow, owner: self) as? InvisibleButtonsTableRowView ??
             InvisibleButtonsTableRowView()
         rowView.textSize = textSize
         return rowView
@@ -99,7 +99,7 @@ class ListViewManager: NSObject {
     /**
      Size of item label text font.
      */
-    var textSize = NSFont.systemFontSize() {
+    var textSize = NSFont.systemFontSize {
         didSet {
             tableView.reloadData()
         }
@@ -108,7 +108,7 @@ class ListViewManager: NSObject {
     /**
      Convenience var for binding to an indexed representation of size values.
      */
-    var textSizeIndex: UInt {
+    @objc var textSizeIndex: UInt {
         get {
             // make sure to never go below zero
             return UInt(max(Int(textSize) - 10, 0))
@@ -131,7 +131,7 @@ class ListViewManager: NSObject {
     /**
      Whether we want to use alternating colors for the list rows.
      */
-    var alternateColorRows = false {
+    @objc var alternateColorRows = false {
         didSet {
             tableView.usesAlternatingRowBackgroundColors = alternateColorRows
             tableView.needsDisplay = true
@@ -146,7 +146,7 @@ class ListViewManager: NSObject {
     func loadPrefs() {
         // register user defaults
         let defaults = [Key.listIconSize: 1,
-                        Key.listTextSize: NSFont.systemFontSize(),
+                        Key.listTextSize: NSFont.systemFontSize,
                         Key.listAlternateColorRows: false] as [String : Any]
 
         let userDefaults = UserDefaults.standard

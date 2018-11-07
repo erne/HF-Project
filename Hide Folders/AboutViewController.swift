@@ -30,7 +30,7 @@ class AboutViewController: NSViewController {
     /**
      The actual text that we're going to scroll.
      */
-    dynamic private var textToScroll: NSAttributedString? = nil
+    @objc dynamic private var textToScroll: NSAttributedString? = nil
     
     /**
      The text we want to scroll, needs to be adjusted internally by the class.
@@ -110,14 +110,14 @@ class AboutViewController: NSViewController {
         // get the font attributes for the first character in text
         let fontAttributes = textToDisplay.fontAttributes(in: NSMakeRange(0, 1))
         // use this font for generating new lines
-        let newLineFont = fontAttributes[NSFontAttributeName] as? NSFont ?? NSFont.systemFont(ofSize: NSFont.systemFontSize())
+        let newLineFont = fontAttributes[NSAttributedStringKey.font] as? NSFont ?? NSFont.systemFont(ofSize: NSFont.systemFontSize)
         let newLine = NSAttributedString(string: "\n", attributes: fontAttributes)
         
         // calculate the height of the font used for the new lines
         let lineHeight = newLineFont.ascender - newLineFont.descender
         
         // divide the height of the scroll view by the new lines height to calculate the lines to add
-        let blankLinesCount = Int(ceil(textScrollView.bounds.height.divided(by: lineHeight)))
+        let blankLinesCount = Int(ceil(textScrollView.bounds.height / lineHeight))
         
         // add new lines at top and bottom
         (0..<blankLinesCount).forEach {_ in

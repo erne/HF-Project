@@ -10,8 +10,9 @@ import Foundation
 
 // MARK: CharacterView extension
 
-extension String.CharacterView {
-    
+//extension String.CharacterView {
+extension String {
+
     /**
      The entire range of characters.
      */
@@ -85,16 +86,16 @@ extension String {
     /**
      The entire string range.
      */
-    var range: Range<Index> {
-        return characters.range
-    }
+//    var range: Range<Index> {
+//        return characters.range
+//    }
     
     /**
      Get an NSRange from a string index range.
      */
     func nsRange(from range: Range<Index>) -> NSRange {
-        let start = range.lowerBound.samePosition(in: utf16)
-        let end = range.upperBound.samePosition(in: utf16)
+        guard let start = range.lowerBound.samePosition(in: utf16),
+            let end = range.upperBound.samePosition(in: utf16) else { return NSMakeRange(NSNotFound, 0) }
         return utf16.nsRange(from: start..<end)
     }
     
@@ -124,9 +125,21 @@ extension String {
      */
     func substring(with nsRange: NSRange) -> String? {
         if let range = range(from: nsRange) {
-            return substring(with: range)
+            return String(self[range])  //substring(with: range)
         }
         return nil
+    }
+    
+    /**
+     Check if the string is a valid email address
+     */
+    func isValidEmail(strictFilter: Bool = false) -> Bool {
+        let stricterFilter = strictFilter // Discussion http://blog.logichigh.com/2010/09/02/validating-an-e-mail-address/
+        let stricterFilterString = "^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,4}$";
+        let laxString = "^.+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2}[A-Za-z]*$";
+        let emailRegex = stricterFilter ? stricterFilterString : laxString;
+        let emailTest = NSPredicate(format: "SELF MATCHES %@", emailRegex)
+        return emailTest.evaluate(with:self)
     }
     
 }
@@ -219,5 +232,18 @@ extension UndoManager {
         }
     }
 
+}
+
+// MARK: - Pasteboard
+
+extension NSPasteboard.PasteboardType {
+    static var fileUrlType: NSPasteboard.PasteboardType {
+        if #available(OSX 10.13, *) {
+            return .fileURL
+        } else {
+            // Fallback on earlier versions
+            return NSPasteboard.PasteboardType(rawValue: kUTTypeFileURL as String)
+        }
+    }
 }
 
