@@ -66,7 +66,7 @@ class AboutViewController: NSViewController {
         
         window.title = Localizable.aboutWindowTitle.localizedString()
         
-        window.backgroundColor = .white
+        window.backgroundColor = .textBackgroundColor
         
         startScrollingAnimation()
 
@@ -84,7 +84,7 @@ class AboutViewController: NSViewController {
     private func setupText() {
         // get the correct about file path in main bundle
         guard let aboutTextUrl = Bundle.main.url(forResource: "AboutText", withExtension: "rtf"),
-            let aboutText = try? NSMutableAttributedString(url: aboutTextUrl, documentAttributes: nil) else { return }
+            let aboutText = try? NSMutableAttributedString(url: aboutTextUrl, options: [:], documentAttributes: nil) else { return }
         
         // look for the version placeholder
         if let range = aboutText.string.range(of: "<versionString>"),
@@ -110,7 +110,7 @@ class AboutViewController: NSViewController {
         // get the font attributes for the first character in text
         let fontAttributes = textToDisplay.fontAttributes(in: NSMakeRange(0, 1))
         // use this font for generating new lines
-        let newLineFont = fontAttributes[NSAttributedStringKey.font] as? NSFont ?? NSFont.systemFont(ofSize: NSFont.systemFontSize)
+        let newLineFont = fontAttributes[.font] as? NSFont ?? NSFont.systemFont(ofSize: NSFont.systemFontSize)
         let newLine = NSAttributedString(string: "\n", attributes: fontAttributes)
         
         // calculate the height of the font used for the new lines

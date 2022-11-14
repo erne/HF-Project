@@ -193,6 +193,9 @@
 /* Item can't be accessed */
 "The item “%@” can't be accessed" = "The item “%@” can't be accessed";
 
+/* volume format is not supported */
+"the “%@” volume format is not supported" = "the “%@” volume format is not supported";
+
 /* Item can't be found */
 "The item “%@” can't be found" = "The item “%@” can't be found";
 

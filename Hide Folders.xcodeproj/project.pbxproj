@@ -26,8 +26,8 @@
 		1044376B1EE3007200CA55B8 /* SecretFolder+Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1044376A1EE3007200CA55B8 /* SecretFolder+Utilities.swift */; };
 		1044376D1EE300A800CA55B8 /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1044376C1EE300A800CA55B8 /* CoreDataManager.swift */; };
 		1044376F1EE300CE00CA55B8 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1044376E1EE300CE00CA55B8 /* Extensions.swift */; };
+		1051005B29216D8A00CBCBC0 /* Codable Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1051005A29216D8A00CBCBC0 /* Codable Support.swift */; };
 		1051BEA01E79909D0049B9A6 /* Globals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1051BE9F1E79909D0049B9A6 /* Globals.swift */; };
-		105C07671EB345DE00557CB1 /* VersionCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 105C07661EB345DE00557CB1 /* VersionCheck.swift */; };
 		1065050B1E7DADF300F9D498 /* SecretFolder+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106505051E7DADF300F9D498 /* SecretFolder+CoreDataClass.swift */; };
 		1065050C1E7DADF300F9D498 /* SecretFolder+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106505061E7DADF300F9D498 /* SecretFolder+CoreDataProperties.swift */; };
 		1065050D1E7DADF300F9D498 /* DocumentPreference+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106505071E7DADF300F9D498 /* DocumentPreference+CoreDataClass.swift */; };
@@ -42,6 +42,7 @@
 		106A62281E5B6DDA00E870F7 /* DraggableObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106A62271E5B6DDA00E870F7 /* DraggableObject.swift */; };
 		106A622A1E5B727E00E870F7 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106A62291E5B727E00E870F7 /* CollectionView.swift */; };
 		106B503E1E9A44FD00779689 /* ControlToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106B503D1E9A44FD00779689 /* ControlToolbarItem.swift */; };
+		10769CBF2586927F0040A8DF /* BackgroundColorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10769CBE2586927F0040A8DF /* BackgroundColorView.swift */; };
 		1078ACB81E8908A500C58E10 /* ObjecItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1078ACB71E8908A400C58E10 /* ObjecItem.swift */; };
 		10870F4F1FA786F7002E37A4 /* ResizableTabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10870F4E1FA786F7002E37A4 /* ResizableTabViewController.swift */; };
 		1097954D1EF6E25600A18382 /* FadingCap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1097954C1EF6E25600A18382 /* FadingCap.swift */; };
@@ -53,6 +54,7 @@
 		10A4BCF81E86DB5900F740D5 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A4BCF71E86DB5900F740D5 /* WindowController.swift */; };
 		10A8F4171E94E4E30060328D /* FileWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A8F4161E94E4E30060328D /* FileWatcher.swift */; };
 		10BF11171EC894F600BF0603 /* ListViewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10BF11161EC894F600BF0603 /* ListViewManager.swift */; };
+		10C214BE248B804C004D618F /* VersionCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C214BD248B804C004D618F /* VersionCheck.swift */; };
 		10C8C2201EBF1F1D0086D855 /* CollectionViewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C8C21F1EBF1F1D0086D855 /* CollectionViewManager.swift */; };
 		10CD1EE81EED462600733EDE /* VersionCheckWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CD1EE61EED462600733EDE /* VersionCheckWindowController.swift */; };
 		10CD1EE91EED462600733EDE /* VersionCheckWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 10CD1EE71EED462600733EDE /* VersionCheckWindow.xib */; };
@@ -106,8 +108,8 @@
 		1044376A1EE3007200CA55B8 /* SecretFolder+Utilities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SecretFolder+Utilities.swift"; path = "Hide Folders/SecretFolder+Utilities.swift"; sourceTree = "<group>"; };
 		1044376C1EE300A800CA55B8 /* CoreDataManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CoreDataManager.swift; path = "Hide Folders/CoreDataManager.swift"; sourceTree = "<group>"; };
 		1044376E1EE300CE00CA55B8 /* Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		1051005A29216D8A00CBCBC0 /* Codable Support.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Codable Support.swift"; sourceTree = "<group>"; };
 		1051BE9F1E79909D0049B9A6 /* Globals.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Globals.swift; sourceTree = "<group>"; };
-		105C07661EB345DE00557CB1 /* VersionCheck.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VersionCheck.swift; sourceTree = "<group>"; };
 		106505051E7DADF300F9D498 /* SecretFolder+CoreDataClass.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SecretFolder+CoreDataClass.swift"; path = "Hide Folders/SecretFolder+CoreDataClass.swift"; sourceTree = "<group>"; };
 		106505061E7DADF300F9D498 /* SecretFolder+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "SecretFolder+CoreDataProperties.swift"; path = "Hide Folders/SecretFolder+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		106505071E7DADF300F9D498 /* DocumentPreference+CoreDataClass.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "DocumentPreference+CoreDataClass.swift"; path = "Hide Folders/DocumentPreference+CoreDataClass.swift"; sourceTree = "<group>"; };
@@ -125,7 +127,9 @@
 		106A62271E5B6DDA00E870F7 /* DraggableObject.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DraggableObject.swift; sourceTree = "<group>"; };
 		106A62291E5B727E00E870F7 /* CollectionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionView.swift; sourceTree = "<group>"; };
 		106B503D1E9A44FD00779689 /* ControlToolbarItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ControlToolbarItem.swift; sourceTree = "<group>"; };
+		10769CBE2586927F0040A8DF /* BackgroundColorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundColorView.swift; sourceTree = "<group>"; };
 		1078ACB71E8908A400C58E10 /* ObjecItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ObjecItem.swift; sourceTree = "<group>"; };
+		107DFA6E2193648400915ECC /* Hide Folders.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Hide Folders.entitlements"; sourceTree = "<group>"; };
 		10870F4E1FA786F7002E37A4 /* ResizableTabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResizableTabViewController.swift; sourceTree = "<group>"; };
 		1097954C1EF6E25600A18382 /* FadingCap.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FadingCap.swift; sourceTree = "<group>"; };
 		1097954E1EF6EE7900A18382 /* AboutViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
@@ -140,6 +144,7 @@
 		10A4BCF71E86DB5900F740D5 /* WindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
 		10A8F4161E94E4E30060328D /* FileWatcher.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileWatcher.swift; sourceTree = "<group>"; };
 		10BF11161EC894F600BF0603 /* ListViewManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListViewManager.swift; sourceTree = "<group>"; };
+		10C214BD248B804C004D618F /* VersionCheck.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VersionCheck.swift; sourceTree = "<group>"; };
 		10C8C21F1EBF1F1D0086D855 /* CollectionViewManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionViewManager.swift; sourceTree = "<group>"; };
 		10CD1EE61EED462600733EDE /* VersionCheckWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VersionCheckWindowController.swift; sourceTree = "<group>"; };
 		10CD1EE71EED462600733EDE /* VersionCheckWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VersionCheckWindow.xib; sourceTree = "<group>"; };
@@ -188,7 +193,7 @@
 		106707721EB6565000B304B0 /* Registration */ = {
 			isa = PBXGroup;
 			children = (
-				105C07661EB345DE00557CB1 /* VersionCheck.swift */,
+				10C214BD248B804C004D618F /* VersionCheck.swift */,
 				106707751EB6567C00B304B0 /* Registration.strings */,
 			);
 			name = Registration;
@@ -197,6 +202,7 @@
 		106707771EB6583400B304B0 /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				1051005A29216D8A00CBCBC0 /* Codable Support.swift */,
 				10B95BA11E9D1BB0003EB94C /* File Watcher */,
 				10097D011F1CC50600F93C50 /* Observer.swift */,
 				10097CFF1F1BCFB700F93C50 /* HiddenObserver.swift */,
@@ -254,6 +260,7 @@
 				1027541B1E9B937300E16BA8 /* TableView.swift */,
 				106B503D1E9A44FD00779689 /* ControlToolbarItem.swift */,
 				1097954C1EF6E25600A18382 /* FadingCap.swift */,
+				10769CBE2586927F0040A8DF /* BackgroundColorView.swift */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -279,6 +286,7 @@
 		106A62141E5B6DBF00E870F7 /* Hide Folders */ = {
 			isa = PBXGroup;
 			children = (
+				107DFA6E2193648400915ECC /* Hide Folders.entitlements */,
 				10E08BA41F175C40009F9A2C /* Main.storyboard */,
 				106A62151E5B6DBF00E870F7 /* AppDelegate.swift */,
 				106E4EED1E7D960200FB6D24 /* Core Data */,
@@ -391,20 +399,25 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 0820;
-				LastUpgradeCheck = 0930;
+				LastUpgradeCheck = 1410;
 				ORGANIZATIONNAME = Altomac;
 				TargetAttributes = {
 					106A62111E5B6DBF00E870F7 = {
 						CreatedOnToolsVersion = 8.2.1;
 						DevelopmentTeam = C3HLT7SVE4;
-						LastSwiftMigration = 0900;
+						LastSwiftMigration = 1130;
 						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.HardenedRuntime = {
+								enabled = 1;
+							};
+						};
 					};
 				};
 			};
 			buildConfigurationList = 106A620D1E5B6DBF00E870F7 /* Build configuration list for PBXProject "Hide Folders" */;
 			compatibilityVersion = "Xcode 3.2";
-			developmentRegion = English;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
@@ -450,9 +463,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				100F588C1E8EC3230059BF08 /* UKFileWatcher.m in Sources */,
+				10C214BE248B804C004D618F /* VersionCheck.swift in Sources */,
 				1016F4E31EC8A9E600D018D1 /* HideFoldersController.swift in Sources */,
 				10097D021F1CC50600F93C50 /* Observer.swift in Sources */,
-				105C07671EB345DE00557CB1 /* VersionCheck.swift in Sources */,
+				10769CBF2586927F0040A8DF /* BackgroundColorView.swift in Sources */,
 				10A8F4171E94E4E30060328D /* FileWatcher.swift in Sources */,
 				106A62281E5B6DDA00E870F7 /* DraggableObject.swift in Sources */,
 				1027541C1E9B937300E16BA8 /* TableView.swift in Sources */,
@@ -479,6 +493,7 @@
 				106A621B1E5B6DBF00E870F7 /* Hide_Folders.xcdatamodeld in Sources */,
 				10397C9F1EDDE32C008AE89D /* InfoViewController.swift in Sources */,
 				10BF11171EC894F600BF0603 /* ListViewManager.swift in Sources */,
+				1051005B29216D8A00CBCBC0 /* Codable Support.swift in Sources */,
 				1065050E1E7DADF300F9D498 /* DocumentPreference+CoreDataProperties.swift in Sources */,
 				10CEB98B1EE44B89001B66FD /* AlertManager.swift in Sources */,
 				10CD1EE81EED462600733EDE /* VersionCheckWindowController.swift in Sources */,
@@ -576,6 +591,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -583,6 +599,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -634,6 +651,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -641,6 +659,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -666,14 +685,18 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 27;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C3HLT7SVE4;
+				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
 				INFOPLIST_FILE = "Hide Folders/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 7.12;
 				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.altomac.Hide-Folders";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -681,7 +704,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "Hide Folders/Hide Folders-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
@@ -692,21 +715,25 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 27;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C3HLT7SVE4;
+				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
 				INFOPLIST_FILE = "Hide Folders/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 7.12;
 				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.altomac.Hide-Folders";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Hide Folders/Hide Folders-Bridging-Header.h";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};

@@ -216,7 +216,7 @@ class CollectionViewManager: NSObject {
      A pair containing the Collection View Item representing the passed object and its index path.
      */
     func collectionViewItemReference(for object: HideFolder) -> (item: NSCollectionViewItem, indexPath: IndexPath)? {
-        guard  let index = dataSource.objects.index(of: object) else { return nil }
+        guard  let index = dataSource.objects.firstIndex(of: object) else { return nil }
         
         let indexPath = IndexPath(item: index, section: 0)
         
@@ -235,7 +235,7 @@ class CollectionViewManager: NSObject {
      */
    private func indexPathsFromObjects(_ objects: [HideFolder]) -> Set<IndexPath> {
         let indexPathsArray: [IndexPath] = objects.compactMap {
-            if let index = dataSource.objects.index(of: $0) {
+            if let index = dataSource.objects.firstIndex(of: $0) {
                 return IndexPath(item: index, section: 0)
             }
             return nil
@@ -267,7 +267,14 @@ class CollectionViewManager: NSObject {
         self.gridSize = gridSize 
         
         if let colorData = userDefaults.value(forKey: Key.backgroundColor) as? Data,
-            let color = NSKeyedUnarchiver.unarchiveObject(with: colorData) as? NSColor {
+           let color = {
+            if #available(macOS 10.13, *) {
+                return try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSColor.self, from: colorData)
+            } else {
+                return try? NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(colorData) as? NSColor
+            }
+        }() {
+//            NSKeyedUnarchiver.unarchiveObject(with: colorData) as? NSColor {
             backgroundColor = color
         }
         
@@ -298,7 +305,17 @@ class CollectionViewManager: NSObject {
         userDefaults.set(Int(textSize), forKey: Key.textSize)
         userDefaults.set(gridSize, forKey: Key.gridSize)
         userDefaults.set(backgroundStyle.rawValue, forKey: Key.backgroundStyle)
-        userDefaults.set(NSKeyedArchiver.archivedData(withRootObject: backgroundColor), forKey: Key.backgroundColor)
+        if let colorData = {
+            if #available(macOS 10.13, *) {
+                return try? NSKeyedArchiver.archivedData(withRootObject: backgroundColor,
+                                                         requiringSecureCoding: true)
+            } else {
+                return NSKeyedArchiver.archivedData(withRootObject: backgroundColor)
+            }
+        }() {
+            userDefaults.set(colorData, forKey: Key.backgroundColor)
+        }
+//                         archivedData(withRootObject: backgroundColor), forKey: Key.backgroundColor)
         if let image = backgroundImage {
             let backgroundImageUrl = applicationDocumentsDirectory.appendingPathComponent("\(Key.backgroundImage).tif")
             try? image.tiffRepresentation?.write(to: backgroundImageUrl)
@@ -548,7 +565,7 @@ class CollectionViewManager: NSObject {
     }
     
     func scrollToItems(at indexPaths: Set<IndexPath>) {
-        if collectionView.canDraw  {
+        if !collectionView.isHiddenOrHasHiddenAncestor {
             // try to scroll to make them visible
             DispatchQueue.main.async {
                 // count the Collection View items, bail out if none is found

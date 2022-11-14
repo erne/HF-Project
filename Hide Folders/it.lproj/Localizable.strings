@@ -193,6 +193,9 @@
 /* Item can't be accessed */
 "The item “%@” can't be accessed" = "L'elemento “%@” è al momento inaccessibile";
 
+/* volume format is not supported */
+"the “%@” volume format is not supported" = "il formato del volume “%@” non è supportato";
+
 /* Item can't be found */
 "The item “%@” can't be found" = "L'elemento “%@” non si trova";
 

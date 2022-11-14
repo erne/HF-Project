@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="11759" systemVersion="15G1421" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="17511" systemVersion="20C69" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
     <entity name="DocumentPreference" representedClassName=".DocumentPreference" syncable="YES">
-        <attribute name="prefBlob" optional="YES" attributeType="Binary" syncable="YES"/>
-        <attribute name="prefBoolean" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="NO" syncable="YES"/>
-        <attribute name="prefInteger" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="NO" syncable="YES"/>
-        <attribute name="prefName" optional="YES" attributeType="String" syncable="YES"/>
-        <attribute name="prefPict" optional="YES" attributeType="Binary" syncable="YES"/>
-        <attribute name="prefString" optional="YES" attributeType="String" syncable="YES"/>
-        <attribute name="prefType" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="prefBlob" optional="YES" attributeType="Binary"/>
+        <attribute name="prefBoolean" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="NO"/>
+        <attribute name="prefInteger" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="NO"/>
+        <attribute name="prefName" optional="YES" attributeType="String"/>
+        <attribute name="prefPict" optional="YES" attributeType="Binary"/>
+        <attribute name="prefString" optional="YES" attributeType="String"/>
+        <attribute name="prefType" optional="YES" attributeType="String"/>
     </entity>
     <entity name="HideFolder" representedClassName=".HideFolder" parentEntity="SecretFolder" syncable="YES">
-        <attribute name="index" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES" syncable="YES"/>
-        <attribute name="origin" optional="YES" transient="YES" valueTransformerName="PointToStringValueTransformer" customClassName="NSPoint" syncable="YES"/>
-        <attribute name="originValue" attributeType="Transformable" customClassName="NSValue" syncable="YES"/>
-        <attribute name="selected" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" syncable="YES"/>
+        <attribute name="index" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="origin" optional="YES" transient="YES" valueTransformerName="PointToStringValueTransformer" customClassName="NSPoint"/>
+        <attribute name="originValue" attributeType="Transformable" valueTransformerName="ValueToPointTransformer" customClassName="NSValue"/>
+        <attribute name="selected" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
     </entity>
     <entity name="SecretFolder" representedClassName=".SecretFolder" syncable="YES">
-        <attribute name="fileBookmark" attributeType="Binary" syncable="YES"/>
-        <attribute name="fileInfo" attributeType="Transformable" syncable="YES"/>
-        <attribute name="resolved" transient="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="NO" syncable="YES"/>
+        <attribute name="fileBookmark" attributeType="Binary"/>
+        <attribute name="fileInfo" attributeType="Transformable" valueTransformerName="DataToDictionaryTransformer"/>
+        <attribute name="resolved" transient="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="NO"/>
     </entity>
     <elements>
         <element name="DocumentPreference" positionX="-63" positionY="-18" width="128" height="150"/>
-        <element name="HideFolder" positionX="-36" positionY="63" width="128" height="105"/>
-        <element name="SecretFolder" positionX="-54" positionY="45" width="128" height="90"/>
+        <element name="HideFolder" positionX="-36" positionY="63" width="128" height="89"/>
+        <element name="SecretFolder" positionX="-54" positionY="45" width="128" height="74"/>
     </elements>
 </model>

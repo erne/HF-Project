@@ -599,7 +599,7 @@ let kViewPanel = "kViewPanel"
 class PointToStringValueTransformer: ValueTransformer {
     
     override class func transformedValueClass() -> AnyClass {
-        return String.self as! AnyClass
+        return NSString.self
     }
     override class func allowsReverseTransformation() -> Bool {
         return true
@@ -619,11 +619,80 @@ class PointToStringValueTransformer: ValueTransformer {
  */
 class BoolToVisibleStringValueTransformer: ValueTransformer {
     override class func transformedValueClass() -> AnyClass {
-        return String.self as! AnyClass
+        return NSString.self
     }
     override func transformedValue(_ value: Any?) -> Any? {
         guard let value = value as? Bool else { return nil }
         return value ? Localizable.invisible.localizedString() : Localizable.visible.localizedString()
+    }
+}
+
+/**
+ Convert a NSValue to a point.
+ */
+class ValueToPointTransformer: ValueTransformer {
+    
+    override class func transformedValueClass() -> AnyClass {
+        return NSValue.self
+    }
+    override class func allowsReverseTransformation() -> Bool {
+        return true
+    }
+    override func transformedValue(_ value: Any?) -> Any? {
+        guard let value = value as? NSValue else { return nil }
+        if #available(macOS 10.13, *) {
+            return try? NSKeyedArchiver.archivedData(withRootObject: value,
+                                                     requiringSecureCoding: true)
+        } else {
+            return NSKeyedArchiver.archivedData(withRootObject: value)
+        }
+    }
+    override func reverseTransformedValue(_ value: Any?) -> Any? {
+        guard let value = value as? Data else { return nil }
+        if #available(macOS 10.13, *) {
+            return try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSValue.self,
+                                                           from: value)
+        } else {
+            return try? NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(value)
+        }
+    }
+}
+
+/**
+ Convert a NSValue to a sictionary.
+ */
+class DataToDictionaryTransformer: ValueTransformer {
+    
+    override class func transformedValueClass() -> AnyClass {
+        return NSDictionary.self
+    }
+    override class func allowsReverseTransformation() -> Bool {
+        return true
+    }
+    override func transformedValue(_ value: Any?) -> Any? {
+        guard let value = value as? NSDictionary else { return nil }
+        if #available(macOS 10.13, *) {
+            return try? NSKeyedArchiver.archivedData(withRootObject: value,
+                                                     requiringSecureCoding: true)
+        } else {
+            return NSKeyedArchiver.archivedData(withRootObject: value)
+        }
+    }
+    override func reverseTransformedValue(_ value: Any?) -> Any? {
+        guard let value = value as? Data else { return nil }
+        if #available(macOS 10.13, *) {
+            let classes = [NSString.self,
+                           NSNumber.self,
+                           NSDictionary.self,
+                           NSDate.self,
+                           NSImage.self,
+                           NSURL.self]
+                              
+            return try? NSKeyedUnarchiver.unarchivedObject(ofClasses: classes,
+                                                           from: value)
+        } else {
+            return try? NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(value)
+        }
     }
 }
 
@@ -745,10 +814,30 @@ struct CheckPreferences {
         if let pref = prefDictionary[Registration.pref] as? String,
             check(preferences: pref) {
             
-            // archive the dictionary
-            let data = NSKeyedArchiver.archivedData(withRootObject: prefDictionary)
-            
+//            // archive the dictionary
+//            if let data = {
+//                if #available(macOS 10.13, *) {
+//                    return try? NSKeyedArchiver.archivedData(withRootObject: prefDictionary,
+//                                                             requiringSecureCoding: true)
+//                } else {
+//                    return NSKeyedArchiver.archivedData(withRootObject: prefDictionary)
+//                }
+//                //            NSKeyedArchiver.archivedData(withRootObject: prefDictionary)
+//            }() {
+//
+//            }
+
             do {
+                // archive the dictionary
+                let data = try {
+                    if #available(macOS 10.13, *) {
+                        return try NSKeyedArchiver.archivedData(withRootObject: prefDictionary,
+                                                                 requiringSecureCoding: true)
+                    } else {
+                        return NSKeyedArchiver.archivedData(withRootObject: prefDictionary)
+                    }
+                    //            NSKeyedArchiver.archivedData(withRootObject: prefDictionary)
+                }()
                 try data.write(to: url, options: .atomicWrite)
                 // set hidden resource
                 var url = url
@@ -776,11 +865,20 @@ struct CheckPreferences {
         
         do {
             let data = try Data(contentsOf: url)  // got data from URL
-            if let prefDictionary = NSKeyedUnarchiver.unarchiveObject(with: data) as? DataDictionary, // got a dictionary from data
-                let preferences = prefDictionary[Registration.pref] as? String, // got serial from dictionary
+            if let prefDictionary = try {
+                if #available(macOS 10.13, *) {
+                    return try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSDictionary.self,
+                                                                              NSString.self],
+                                                                  from: data) as? DataDictionary
+                } else {
+                    return try NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(data) as? DataDictionary
+                }
+            }(),
+            //            if let prefDictionary = NSKeyedUnarchiver.unarchiveObject(with: data) as? DataDictionary, // got a dictionary from data
+            let preferences = prefDictionary[Registration.pref] as? String, // got serial from dictionary
                 check(preferences: preferences) {  // check passed
-                return (prefDictionary[Registration.userName] as? String) ?? ""  // return the user name or an empty string
-            }
+                    return (prefDictionary[Registration.userName] as? String) ?? ""  // return the user name or an empty string
+                }
         } catch {
 //            print("can't check prefDictionary: \(error)")
         }

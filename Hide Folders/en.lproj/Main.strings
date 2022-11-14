@@ -414,7 +414,7 @@
 "h9L-FC-kvi.title" = "Show View Options";
 
 /* Class = "NSButtonCell"; title = "White"; ObjectID = "hCR-M9-0qI"; */
-"hCR-M9-0qI.title" = "White";
+"hCR-M9-0qI.title" = "Default";
 
 /* Class = "NSTextFieldCell"; title = "Table View Cell"; ObjectID = "hWM-Rw-Mbd"; */
 "hWM-Rw-Mbd.title" = "Table View Cell";

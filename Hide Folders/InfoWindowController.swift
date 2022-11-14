@@ -17,7 +17,7 @@ class InfoWindowController: NSWindowController {
         super.windowDidLoad()
     
         // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
-        windowFrameAutosaveName = NSWindow.FrameAutosaveName(rawValue: "InfoWindow")
+        windowFrameAutosaveName = NSWindow.FrameAutosaveName("InfoWindow")
     }
 
 }

@@ -83,7 +83,16 @@ class VersionCheck {
         static let localizedDescription = NSLocalizedString("Version check failed.", tableName: "Registration", comment: "Version check failed")
         
         static var language: String = {
-            let localeIdentifier = Locale.canonicalIdentifier(from: Bundle.main.preferredLocalizations.first ?? "en")
+
+            let localeIdentifier = {
+                if #available(macOS 13, *) {
+                     return Locale.identifier(.icu, from: Bundle.main.preferredLocalizations.first ?? "en")
+                } else {
+                    // Fallback on earlier versions
+                    return Locale.canonicalIdentifier(from: Bundle.main.preferredLocalizations.first ?? "en")
+                }
+            }()
+            
             return Locale(identifier: "en").localizedString(forIdentifier: localeIdentifier) ?? englishLanguage
         }()
         

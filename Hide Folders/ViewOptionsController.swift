@@ -206,7 +206,7 @@ class IconsViewOptionsController: NSViewController {
         let mixedState = NSApp.currentEvent?.modifierFlags.contains(.option) ?? false
         if sender.allowsMixedState,
             mixedState,
-            collectionViewManager.backgroundStyle != .white,
+            collectionViewManager.backgroundStyle != .defaultStyle,
             let selectedRadioButton = backgroundOptionsBox.backgroundOptionRadio[collectionViewManager.backgroundStyle] {
             // Ok, let's mix the background
             selectedRadioButton.state = .mixed
@@ -315,7 +315,7 @@ class ListViewOptionController: NSViewController {
     // MARK: - actions
     
     @IBAction func sortByNameAction(_ sender: Any) {
-        if let index = listViewManager.sortDescriptors.index(where: {
+        if let index = listViewManager.sortDescriptors.firstIndex(where: {
             $0.key == OrderKey.name
         }) {
             listViewManager.sortDescriptors.moveAtTop(elementAt: index)
@@ -326,7 +326,7 @@ class ListViewOptionController: NSViewController {
     }
     
     @IBAction func sortByStatusAction(_ sender: Any) {
-        if let index = listViewManager.sortDescriptors.index(where: {
+        if let index = listViewManager.sortDescriptors.firstIndex(where: {
             $0.key == OrderKey.hidden
         }) {
             listViewManager.sortDescriptors.moveAtTop(elementAt: index)

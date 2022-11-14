@@ -13,14 +13,39 @@ import Paddle
  Namespace for storyboard identifiers constants.
  */
 struct StoryboardId {
-    static let mainStoryboard = NSStoryboard.Name(rawValue: "Main")
-    static let mainWindowController = NSStoryboard.SceneIdentifier(rawValue: "Main")
-    static let sharewareReminderController = NSStoryboard.SceneIdentifier(rawValue: "SharewareReminderController")
-    static let preferencesController = NSStoryboard.SceneIdentifier(rawValue: "PreferencesController")
-    static let passwordViewController = NSStoryboard.SceneIdentifier(rawValue: "PasswordViewController")
-    static let infoWindowController = NSStoryboard.SceneIdentifier(rawValue: "InfoWindowController")
-    static let viewOptionsWindowController = NSStoryboard.SceneIdentifier(rawValue: "ViewOptionsWindowController")
-    static let viewOptionsPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsPopoverSegue")
+    static let mainStoryboard = NSStoryboard.Name("Main")
+    static let mainWindowController = NSStoryboard.SceneIdentifier("Main")
+    static let sharewareReminderController = NSStoryboard.SceneIdentifier("SharewareReminderController")
+    static let preferencesController = NSStoryboard.SceneIdentifier("PreferencesController")
+    static let passwordViewController = NSStoryboard.SceneIdentifier("PasswordViewController")
+    static let infoWindowController = NSStoryboard.SceneIdentifier("InfoWindowController")
+    static let viewOptionsWindowController = NSStoryboard.SceneIdentifier("ViewOptionsWindowController")
+    static let viewOptionsPopoverSegue = NSStoryboardSegue.Identifier("ViewOptionsPopoverSegue")
+}
+
+struct PaddleHelper {
+    static let productName = "Hide Folders Pro"
+    static let vendorName = "Altomac"
+    static let vendorID = "29718"
+    static let apiKey = "08cc242b39fbbf5f31a6cff7f84b635c"
+    static let productID = "525210"
+
+    static var productConfiguration: PADProductConfiguration {
+        let configuration = PADProductConfiguration()
+        configuration.productName = productName
+        configuration.vendorName = vendorName
+        configuration.trialText = "Thanks for downloading \(appName) Pro"
+        configuration.currency = "USD"
+        configuration.price = 24.95
+        configuration.imagePath = Bundle.main.path(forResource: "AppIcon",
+                                                          ofType: "png")
+        return configuration
+    }
+    static var product: PADProduct? {
+        return PADProduct(productID: productID,
+                          productType: .product,
+                          configuration: productConfiguration)
+    }
 }
 
 /**
@@ -61,7 +86,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
          The decrypted data.
          */
         static func decrypt(data: Data, key: String) -> Data {
-            return Data(bytes: Rc4.decrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
+            return Data(Rc4.decrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
         }
         
         /**
@@ -74,7 +99,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
          The encrypted data.
          */
         static func encrypt(data: Data, key: String) -> Data {
-            return Data(bytes: Rc4.encrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
+            return Data(Rc4.encrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
         }
         
         /**
@@ -223,6 +248,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         ValueTransformer.setValueTransformer(SizeToDoubleTransformer(), forName: NSValueTransformerName("SizeToDoubleTransformer"))
         ValueTransformer.setValueTransformer(PointToStringValueTransformer(), forName: NSValueTransformerName("PointToStringValueTransformer"))
         ValueTransformer.setValueTransformer(BoolToVisibleStringValueTransformer(), forName: NSValueTransformerName("BoolToVisibleStringValueTransformer"))
+        ValueTransformer.setValueTransformer(ValueToPointTransformer(), forName: NSValueTransformerName("ValueToPointTransformer"))
+        ValueTransformer.setValueTransformer(DataToDictionaryTransformer(), forName: NSValueTransformerName("DataToDictionaryTransformer"))
+
         
         // fancy class instantiation seems to be a swift 3.1 thing
         //        [SizeToDoubleTransformer.self,
@@ -269,46 +297,84 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if !isCool {
             // check if we're already registered with paddle
             // Paddle implementation
-            let paddle = Paddle.sharedInstance()
-            paddle.setVendorId("29718")
-            paddle.setApiKey("08cc242b39fbbf5f31a6cff7f84b635c")
-            paddle.setProductId("525210")
+//            let productName = "Hide Folders Pro"
+//            let vendorName = "Altomac"
+//            let vendorID = "29718"
+//            let apiKey = "08cc242b39fbbf5f31a6cff7f84b635c"
+//            let productID = "525210"
+//
+//            let productConfiguration = PADProductConfiguration()
+//            productConfiguration.productName = productName
+//            productConfiguration.vendorName = vendorName
+//            productConfiguration.trialText = "Thanks for downloading \(appName) Pro"
+//            productConfiguration.currency = "USD"
+//            productConfiguration.price = 24.95
+//            productConfiguration.imagePath = Bundle.main.path(forResource: "AppIcon",
+//                                                              ofType: "png")
+//                "https://altomac.com/wp-content/uploads/2017/01/Hide_Folders-Icon90.png"
+            
+            _ = Paddle.sharedInstance(withVendorID: PaddleHelper.vendorID,
+                                               apiKey: PaddleHelper.apiKey,
+                                               productID: PaddleHelper.productID,
+                                               configuration: PaddleHelper.productConfiguration,
+                                               delegate: nil)
+//            paddle.setVendorId("29718")
+//            paddle.setApiKey("08cc242b39fbbf5f31a6cff7f84b635c")
+//            paddle.setProductId("525210")
             // crack safeguard
-            paddle.shouldRemoveAmbiguousLicenses = true
+//            paddle.shouldRemoveAmbiguousLicenses = true
 //            paddle.delegate = self
-            
-            paddle.setCustomProductHeading(NSLocalizedString("Upgrade to Hide Folders Pro", tableName: "Registration", comment: "Upgrade to Hide Folders Pro"))
-            paddle.setCustomProductTrialText(NSLocalizedString("Unlock Pro Features", tableName: "Registration", comment: "Unlock Pro Features"))
-            
-            PaddleAnalyticsKit.disableTracking()
 
-            let productInfo = [kPADCurrentPrice: "24.95",
-                               kPADDevName: "Altomac",
-                               kPADCurrency: "USD",
-                               kPADImage: "https://altomac.com/wp-content/uploads/2017/01/Hide_Folders-Icon90.png",
-                               kPADProductName: appName,
-                               kPADTrialText: "Thanks for downloading \(appName) Pro",
-                               kPADProductImage: "HideFoldersIcon"
-            ]
-            
-            paddle.startLicensingSilently(productInfo, timeTrial: false) //, with: nil)
-            
-            if paddle.productActivated() {
-                self.userName = paddle.activatedEmail() ?? ""
+            if let product = PaddleHelper.product,
+               product.activated {
+                self.userName = product.activationEmail ?? ""
                 self.isCool = true
-                paddle.verifyLicence { verified, error in
-                    if verified {
-                        print("Verified")
-                    } else {
-                        print("Not Verified")
-                    }
-                }
             } else {
                 // still not cool, make sure to disable pro feature
                 defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
-            // show the reminder 
+                // show the reminder
                 showSharewareReminder()
             }
+
+//            let checkoutOptions = PADCheckoutOptions()
+//            checkoutOptions.title = NSLocalizedString("Upgrade to Hide Folders Pro", tableName: "Registration", comment: "Upgrade to Hide Folders Pro")
+//            checkoutOptions.message = NSLocalizedString("Unlock Pro Features", tableName: "Registration", comment: "Unlock Pro Features")
+            
+            
+//            paddle.setCustomProductHeading(NSLocalizedString("Upgrade to Hide Folders Pro", tableName: "Registration", comment: "Upgrade to Hide Folders Pro"))
+//            paddle.setCustomProductTrialText(NSLocalizedString("Unlock Pro Features", tableName: "Registration", comment: "Unlock Pro Features"))
+            
+//            PaddleAnalyticsKit.disableTracking()
+            
+            
+            
+//            let productInfo = [kPADCurrentPrice: "24.95",
+//                               kPADDevName: "Altomac",
+//                               kPADCurrency: "USD",
+//                               kPADImage: "https://altomac.com/wp-content/uploads/2017/01/Hide_Folders-Icon90.png",
+//                               kPADProductName: appName,
+//                               kPADTrialText: "Thanks for downloading \(appName) Pro",
+//                               kPADProductImage: "HideFoldersIcon"
+//            ]
+            
+//            paddle.startLicensingSilently(productInfo, timeTrial: false) //, with: nil)
+//
+//            if paddle.productActivated() {
+//                self.userName = paddle.activatedEmail() ?? ""
+//                self.isCool = true
+//                paddle.verifyLicence { verified, error in
+//                    if verified {
+//                        print("Verified")
+//                    } else {
+//                        print("Not Verified")
+//                    }
+//                }
+//            } else {
+//                // still not cool, make sure to disable pro feature
+//                defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+//            // show the reminder
+//                showSharewareReminder()
+//            }
         }
         
         // version check prefs
@@ -587,8 +653,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 
             } else {
                 // all OK, let's quit
-                sender.reply(toApplicationShouldTerminate: true)
-                
+                DispatchQueue.main.async {
+                    sender.reply(toApplicationShouldTerminate: true)
+                }
             }
             
             
@@ -610,9 +677,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // disable make items visible at launch feature
         UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
 
-        Paddle.sharedInstance().deactivateLicence() {_,_ in
-            // do nothing
+        if let product = PaddleHelper.product {
+            product.deactivate(completion: nil)
         }
+        
+//        Paddle.sharedInstance().deactivateLicence() {_,_ in
+//            // do nothing
+//        }
     }
     
     /**
@@ -977,7 +1048,7 @@ struct LegacySupport {
      Returns the passed data decripted with RC4 algorythm using the passed key.
      */
     private func decrypt(data: Data, key: String) -> Data {
-        return Data(bytes: Rc4.decrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
+        return Data(Rc4.decrypt(Rc4.byteArr(data), key: Rc4.byteArr(key)))
     }
     
     /**

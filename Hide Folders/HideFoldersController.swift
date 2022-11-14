@@ -11,7 +11,7 @@ import Cocoa
 /**
  A protocol for a delegate of our controller.
  */
-protocol HideFoldersControllerDelegate: class {
+protocol HideFoldersControllerDelegate: AnyObject {
     /**
      Notify the delgate that the controller has fetched objects.
      - parameter controller
@@ -47,7 +47,7 @@ class HideFoldersController: NSArrayController {
             let itemsString = Pluralizable.item.countedLocalizedString(count: selectionCount, lowercased: true)
             let selectedString = Pluralizable.selected.countedLocalizedString(count: selectionCount, lowercased: true)
 
-            return [HideFolder.Key.listIcon: NSImage(named: NSImage.Name.multipleDocuments) as Any,
+            return [HideFolder.Key.listIcon: NSImage(named: NSImage.multipleDocumentsName) as Any,
                      HideFolder.Key.name: "\(selectionCount) \(itemsString) \(selectedString)",
                      HideFolder.Key.hidden: selection.value(forKey: HideFolder.Key.hidden) as Any] as [String: Any]
 

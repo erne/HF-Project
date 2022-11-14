@@ -25,8 +25,12 @@ class FadingCap: NSView {
         NSGraphicsContext.saveGraphicsState()
         
         // build the gradient
-        let capGradient = NSGradient(starting: NSColor.white.withAlphaComponent(bottomCap ? 1.0 : 0.0) ,
-                                     ending: NSColor.white.withAlphaComponent(bottomCap ? 0.0 : 1.0))
+        let backgroundColor = NSColor.textBackgroundColor
+        let capGradient = NSGradient(starting: backgroundColor.withAlphaComponent(bottomCap ? 1.0 : 0.0) ,
+                                     ending: backgroundColor.withAlphaComponent(bottomCap ? 0.0 : 1.0))
+
+        //        let capGradient = NSGradient(starting: NSColor.white.withAlphaComponent(bottomCap ? 1.0 : 0.0) ,
+//                                     ending: NSColor.white.withAlphaComponent(bottomCap ? 0.0 : 1.0))
         
         // apply it to the view
         capGradient?.draw(in: bounds, angle: 90.0)

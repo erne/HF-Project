@@ -180,7 +180,7 @@ class VerticalCenterTextFieldCell: NSTextFieldCell {
         guard let font = font else { return  rect }
         
         // get our text
-        let string = NSAttributedString(string: stringValue, attributes: [NSAttributedStringKey.font : font])
+        let string = NSAttributedString(string: stringValue, attributes: [.font : font])
         // get the size of the rendered text
         let size = string.size()
         // get the available bounds for drawing the text

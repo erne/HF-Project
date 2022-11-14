@@ -63,7 +63,7 @@ class VersionCheckWindowController: NSWindowController {
     private var kAutoCheckForUpdatesContext = 0
     
     override var windowNibName: NSNib.Name? {
-        return NSNib.Name(rawValue: "VersionCheckWindow")
+        return NSNib.Name("VersionCheckWindow")
     }
 
     override func windowDidLoad() {

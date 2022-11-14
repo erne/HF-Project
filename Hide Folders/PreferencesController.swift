@@ -392,11 +392,11 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
         return registrationTabIndex > 0 ? Localizable.unregisterTip.localizedString() : Localizable.registerTip.localizedString()
     }
     
-    override func controlTextDidChange(_ obj: Notification) {
-        // user typed something in the code or name field, trigger the registrationButtonEnabled observing to update the interface
-        willChangeValue(forKey: #keyPath(registrationButtonEnabled))
-        didChangeValue(forKey: #keyPath(registrationButtonEnabled))
-    }
+//    func controlTextDidChange(_ obj: Notification) {
+//        // user typed something in the code or name field, trigger the registrationButtonEnabled observing to update the interface
+//        willChangeValue(forKey: #keyPath(registrationButtonEnabled))
+//        didChangeValue(forKey: #keyPath(registrationButtonEnabled))
+//    }
     
     override func viewDidLoad() {
         // start with the appropriate pane
@@ -464,6 +464,16 @@ class RegistrationViewController: PreferencesTabViewItemViewController {
                 }
             #endif
         }
+    }
+
+}
+
+extension RegistrationViewController: NSTextFieldDelegate {
+    
+    func controlTextDidChange(_ obj: Notification) {
+        // user typed something in the code or name field, trigger the registrationButtonEnabled observing to update the interface
+        willChangeValue(forKey: #keyPath(registrationButtonEnabled))
+        didChangeValue(forKey: #keyPath(registrationButtonEnabled))
     }
 
 }

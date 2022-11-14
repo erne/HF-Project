@@ -89,9 +89,9 @@ class PasswordViewController: NSViewController {
      */
     private func lockIcon(_ value: Bool) {
         if value {
-            lockIconView.image = NSImage(named: NSImage.Name.lockLockedTemplate)
+            lockIconView.image = NSImage(named: NSImage.lockLockedTemplateName)
         } else {
-            lockIconView.image = NSImage(named: NSImage.Name.lockUnlockedTemplate)
+            lockIconView.image = NSImage(named: NSImage.lockUnlockedTemplateName)
         }
     }
     
@@ -107,13 +107,13 @@ class PasswordViewController: NSViewController {
         let rightFrame = NSRect(x: startFrame.origin.x + 10, y: startFrame.origin.y, width: startFrame.width, height: startFrame.height)
         
         // build vibrate animations dictionaries
-        let leftAnimation = [NSViewAnimation.Key.target: lockIconView,
+        let leftAnimation = [NSViewAnimation.Key.target: lockIconView!,
                              NSViewAnimation.Key.startFrame: startFrame,
                              NSViewAnimation.Key.endFrame: leftFrame] as [NSViewAnimation.Key : Any]
-        let rightAnimation = [NSViewAnimation.Key.target: lockIconView,
+        let rightAnimation = [NSViewAnimation.Key.target: lockIconView!,
                               NSViewAnimation.Key.startFrame: leftFrame,
                               NSViewAnimation.Key.endFrame: rightFrame] as [NSViewAnimation.Key : Any]
-        let endAnimation = [NSViewAnimation.Key.target: lockIconView,
+        let endAnimation = [NSViewAnimation.Key.target: lockIconView!,
                             NSViewAnimation.Key.startFrame: rightFrame,
                             NSViewAnimation.Key.endFrame: startFrame] as [NSViewAnimation.Key : Any]
         
@@ -205,9 +205,9 @@ class PasswordViewController: NSViewController {
      The password operation result.
      */
     func close(with response: NSApplication.ModalResponse) {
-        if let presenting = presenting {
+        if let presenting = presentingViewController {
             // some controller is presenting us, defer to it the dismissing task
-            presenting.dismissViewController(self)
+            presenting.dismiss(self)
         } else {
             // stop modal and pass the response
             self.view.window?.close()
@@ -255,7 +255,7 @@ class PasswordViewController: NSViewController {
         mode = .set
         
         // use the passed controller to present our view as a sheet
-        controller.presentViewControllerAsSheet(self)
+        controller.presentAsSheet(self)
         
     }
     

@@ -16,7 +16,7 @@ class ViewOptionsWindowController: NSWindowController {
     
     override func windowDidLoad() {
         // set here a name for saving the window frame.
-        windowFrameAutosaveName = NSWindow.FrameAutosaveName(rawValue: "ViewOptionsWindow")
+        windowFrameAutosaveName = NSWindow.FrameAutosaveName("ViewOptionsWindow")
     }
     
 }
@@ -42,7 +42,7 @@ class WindowController: NSWindowController, NSWindowDelegate {
      Namespace for segue identifiers.
      */
     struct SegueIdentifier {
-        static let viewOptionsPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsPopoverSegue")
+        static let viewOptionsPopoverSegue = NSStoryboardSegue.Identifier("ViewOptionsPopoverSegue")
     }
 
     /**

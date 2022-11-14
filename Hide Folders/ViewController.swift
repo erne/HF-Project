@@ -171,31 +171,6 @@ class ViewController: NSTabViewController {
         selectedTabViewItemIndex = index
     }
     
-    override func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
-        switch item.itemIdentifier {
-        case WindowController.ToolbarIdentifier.hideButton:
-            // activate when there is some visible object among selection
-            return !selectedObjects(hidden: false).isEmpty
-        case WindowController.ToolbarIdentifier.showButton:
-            // activate when there is some hidden object among selection
-            return !selectedObjects(hidden: true).isEmpty
-            // password checkbox moved away from toolbar.
-//        case WindowController.ToolbarIdentifier.passwordCheckButton:
-//            guard let item = item as? ControlToolbarItem,
-//                let checkBox = item.view as? NSButton else { return false }
-//            checkBox.state = appDelegate.passwordRequired ? NSOnState : NSOffState
-//            return true
-        case WindowController.ToolbarIdentifier.viewSegmentedControl:
-            // select the appropriate segment
-            guard let item = item as? ControlToolbarItem,
-                let segmentedControl = item.view as? NSSegmentedControl else { return false }
-            segmentedControl.selectedSegment = selectedTabViewItemIndex
-            return true
-        default:
-            return true
-        }
-    }
-    
     // MARK: - Objects handling
     
     /**
@@ -262,7 +237,7 @@ class ViewController: NSTabViewController {
      */
     func indexPathsFromObjects(_ objects: [HideFolder]) -> Set<IndexPath> {
         let indexPathsArray: [IndexPath] = objects.compactMap {
-            if let index = self.objects.index(of: $0) {
+            if let index = self.objects.firstIndex(of: $0) {
                 return IndexPath(item: index, section: 0)
             }
             return nil
@@ -966,10 +941,14 @@ class ViewController: NSTabViewController {
         setHidden(false, hideFolders: selectedObjects(hidden: true))
     }
 
+
+}
+
+extension ViewController: NSMenuItemValidation {
     
     // MARK: - Menus
     
-    override func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         guard let action = menuItem.action else { return true }
         
         switch action {
@@ -1002,6 +981,36 @@ class ViewController: NSTabViewController {
         
     }
 
+}
+
+extension ViewController: NSToolbarItemValidation {
+        
+    // MARK: - Toolbar
+
+        func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
+            switch item.itemIdentifier {
+            case WindowController.ToolbarIdentifier.hideButton:
+                // activate when there is some visible object among selection
+                return !selectedObjects(hidden: false).isEmpty
+            case WindowController.ToolbarIdentifier.showButton:
+                // activate when there is some hidden object among selection
+                return !selectedObjects(hidden: true).isEmpty
+                // password checkbox moved away from toolbar.
+    //        case WindowController.ToolbarIdentifier.passwordCheckButton:
+    //            guard let item = item as? ControlToolbarItem,
+    //                let checkBox = item.view as? NSButton else { return false }
+    //            checkBox.state = appDelegate.passwordRequired ? NSOnState : NSOffState
+    //            return true
+            case WindowController.ToolbarIdentifier.viewSegmentedControl:
+                // select the appropriate segment
+                guard let item = item as? ControlToolbarItem,
+                    let segmentedControl = item.view as? NSSegmentedControl else { return false }
+                segmentedControl.selectedSegment = selectedTabViewItemIndex
+                return true
+            default:
+                return true
+            }
+        }
 }
 
 extension ViewController: NSWindowDelegate {
@@ -1044,8 +1053,8 @@ class ContentViewController: NSViewController, DeleteDelegate {
      Constants for popover segues.
      */
     struct SegueIdentifier {
-        static let viewOptionsListPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsListPopoverSegue")
-        static let viewOptionsCollectionPopoverSegue = NSStoryboardSegue.Identifier(rawValue: "ViewOptionsCollectionPopoverSegue")
+        static let viewOptionsListPopoverSegue = NSStoryboardSegue.Identifier("ViewOptionsListPopoverSegue")
+        static let viewOptionsCollectionPopoverSegue = NSStoryboardSegue.Identifier("ViewOptionsCollectionPopoverSegue")
     }
     
     // the password check button
@@ -1149,7 +1158,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
      */
     private func setupBackgroundMessage() {
         if let backgroundMessageUrl = Bundle.main.url(forResource: "BackgroundMessage", withExtension: "rtf"),
-            let backgroundMessage = try? NSMutableAttributedString(url: backgroundMessageUrl, documentAttributes: nil) {
+            let backgroundMessage = try? NSMutableAttributedString(url: backgroundMessageUrl, options: [:], documentAttributes: nil) {
             messageText.attributedStringValue = backgroundMessage
         }
     }
@@ -1248,16 +1257,22 @@ class ContentViewController: NSViewController, DeleteDelegate {
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         
         if let context = context {
+//            let possibleContexts = [UnsafeMutableRawPointer(&hideFoldersControllerChangeContext),
+//                                    UnsafeMutableRawPointer(&hideFoldersControllerSelectionContext),
+//                                    UnsafeMutableRawPointer(&fetchedContext),
+//                                    UnsafeMutableRawPointer(&passwordRequiredChangeContext)
+//            ]
+            
             switch context {
                 // controller observing
-            case UnsafeMutableRawPointer(&hideFoldersControllerChangeContext):
+            case &hideFoldersControllerChangeContext: //possibleContexts[0]: // UnsafeMutableRawPointer(&hideFoldersControllerChangeContext):
                 // trigger hideMessage KVO
                 willChangeValue(forKey: #keyPath(hideMessage))
                 // trigger an event for objects change
                 objectsDidChange()
                 didChangeValue(forKey: #keyPath(hideMessage))
                 
-            case UnsafeMutableRawPointer(&hideFoldersControllerSelectionContext):
+            case &hideFoldersControllerSelectionContext: //possibleContexts[1]: //UnsafeMutableRawPointer(&hideFoldersControllerSelectionContext):
                 // trigger info KVO
                 willChangeValue(forKey: #keyPath(info))
                 // trigger an event for selection change
@@ -1265,7 +1280,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
                 didChangeValue(forKey: #keyPath(info))
                 
                 // view controller observing
-            case UnsafeMutableRawPointer(&fetchedContext):
+            case &fetchedContext: //possibleContexts[2]: //UnsafeMutableRawPointer(&fetchedContext):
                 // trigger hideMessage KVO
                 willChangeValue(forKey: #keyPath(hideMessage))
                 // controller ready to be observed, for not yet clear reason can't set up controller observation here.
@@ -1277,7 +1292,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
                 viewController.removeObserver(self, forKeyPath: ViewController.Key.fetched)
                 
                 // app delegate password observing
-            case UnsafeMutableRawPointer(&passwordRequiredChangeContext):
+            case &passwordRequiredChangeContext: //possibleContexts[3]: //UnsafeMutableRawPointer(&passwordRequiredChangeContext):
                 if let value = change?[.newKey] as? Bool {
                     updateLockButton(with: value)
                 }
@@ -1286,7 +1301,11 @@ class ContentViewController: NSViewController, DeleteDelegate {
                 // pass through
                 break
             }
+
+//            possibleContexts.forEach { $0.deallocate() }
         }
+        
+        
     }
     
     // MARK: - segues
@@ -1429,10 +1448,14 @@ class ContentViewController: NSViewController, DeleteDelegate {
     @IBAction internal func deleteSelection(_ sender: Any) {
         handleDelete()
     }
+
+}
+
+extension ContentViewController: NSMenuItemValidation, NSToolbarItemValidation {
     
     // MARK: - Menu
     
-    override func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         guard let action = menuItem.action else { return true }
         
         switch action {
@@ -1452,10 +1475,10 @@ class ContentViewController: NSViewController, DeleteDelegate {
         return true
         
     }
-    
+
     // MARK: - Toolbar
     
-    override func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
+    func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
         switch item.itemIdentifier {
         case WindowController.ToolbarIdentifier.hideButton,
              WindowController.ToolbarIdentifier.showButton:
@@ -1637,7 +1660,7 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
         switch newStyle {
         case let .ordered(key) where key != nil:
             // try to get the index of the sort descriptor whose key matches the wanted one.
-            if let index = sortDescriptors.index(where: {
+            if let index = sortDescriptors.firstIndex(where: {
                 $0.key == key
             }) {
                 // got it, just move it at the top of the array
@@ -1665,7 +1688,7 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
         collectionView.animator().performBatchUpdates({
             // animate the sort, don't know why doesn't work automatically :-(
             for (index, object) in newOrder.enumerated() {
-                if let oldIndex = objects.index(of: object),
+                if let oldIndex = objects.firstIndex(of: object),
                     oldIndex != index {
                     collectionView.moveItem(at: IndexPath(item: oldIndex, section: 0),
                                             to: IndexPath(item: index, section: 0))
@@ -1699,12 +1722,12 @@ class CollectionViewController: ContentViewController, CollectionViewManagerData
     internal func setHidden(_ value: Bool) {
         ignoreControllerChange = true
         ignoreSelection = true
-        viewController.setHidden(value, hideFolders: viewController.selectedObjects(hidden: !value)) { _ in
+        viewController.setHidden(value, hideFolders: viewController.selectedObjects(hidden: !value), completionHandler:  { _ in
             DispatchQueue.main.async {
                 self.ignoreControllerChange = false
                 self.ignoreSelection = false
             }
-        }
+        })
     }
     
     /**
@@ -1886,7 +1909,7 @@ extension CollectionViewController: NSCollectionViewDelegate {
         proposedDropIndexPath.pointee = IndexPath(item: 0, section: 0) as NSIndexPath
 
         // read the pasteboard
-        let pasteboard = draggingInfo.draggingPasteboard()
+        let pasteboard = draggingInfo.draggingPasteboard
         if pasteboard.canReadItem(withDataConformingToTypes: [IndexHolder.dataType.rawValue]) {
             // internal drag
             return [.move]
@@ -1947,7 +1970,7 @@ extension CollectionViewController: NSCollectionViewDelegate {
         var urls = [URL]()
         
         // the point in window where the drop occurred
-        let dropPoint = draggingInfo.draggingLocation()
+        let dropPoint = draggingInfo.draggingLocation
         
         // scan the dragging pasteboard for allowed classes
         draggingInfo.enumerateDraggingItems(options: .concurrent,
@@ -2419,7 +2442,7 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
     
     func tableView(_ tableView: NSTableView, validateDrop info: NSDraggingInfo, proposedRow row: Int, proposedDropOperation dropOperation: NSTableView.DropOperation) -> NSDragOperation {
         // read the pasteboard
-        let pasteboard = info.draggingPasteboard()
+        let pasteboard = info.draggingPasteboard
         if let _ = pasteboard.availableType(from: [.fileUrlType]) {
             tableView.setDropRow(-1, dropOperation: .on)
             // drag from Finder
