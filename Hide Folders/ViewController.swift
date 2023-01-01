@@ -2142,7 +2142,8 @@ class IndexHolder: NSObject, NSSecureCoding, NSPasteboardWriting, NSPasteboardRe
     }
     
     func pasteboardPropertyList(forType type: NSPasteboard.PasteboardType) -> Any? {
-        let data = NSKeyedArchiver.archivedData(withRootObject: self)
+        let data = try? NSKeyedArchiver.archivedData(withRootObject: self, requiringSecureCoding: true)
+//        archivedData(withRootObject: self)
         return data
     }
    

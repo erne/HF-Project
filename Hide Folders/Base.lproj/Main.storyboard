@@ -1801,13 +1801,13 @@ IA
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <scrollView autohidesScrollers="YES" horizontalLineScroll="47" horizontalPageScroll="10" verticalLineScroll="47" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="knP-bY-sPS">
-                                <rect key="frame" x="0.0" y="30" width="516" height="77"/>
+                                <rect key="frame" x="0.0" y="30" width="516" height="31"/>
                                 <clipView key="contentView" id="e8d-gl-Sld">
-                                    <rect key="frame" x="1" y="1" width="514" height="75"/>
+                                    <rect key="frame" x="1" y="1" width="514" height="29"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" columnReordering="NO" columnResizing="NO" autosaveColumns="NO" rowHeight="45" headerView="Mva-QM-dck" viewBased="YES" floatsGroupRows="NO" id="ul8-45-Dqn" customClass="TableView" customModule="Hide_Folders" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="0.0" width="514" height="52"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="514" height="6"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <size key="intercellSpacing" width="3" height="2"/>
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -1964,7 +1964,7 @@ IA
                                 </tableHeaderView>
                             </scrollView>
                             <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Gu2-2q-uUp" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
-                                <rect key="frame" x="81" y="-75" width="354" height="240"/>
+                                <rect key="frame" x="81" y="-95" width="354" height="240"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="350" id="6Ob-0T-jLf"/>
                                     <constraint firstAttribute="height" constant="240" id="RKU-l2-btf"/>

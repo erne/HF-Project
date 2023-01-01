@@ -153,7 +153,10 @@ class ListViewManager: NSObject {
         userDefaults.register(defaults: defaults)
         
         if let data = userDefaults.data(forKey: Key.listSortDescriptors),
-            let sortDescriptors = NSKeyedUnarchiver.unarchiveObject(with: data) as? [NSSortDescriptor] {
+           let sortDescriptors = try? NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, NSSortDescriptor.self],
+                                                                         from: data) as? [NSSortDescriptor] {
+//            unarchiveObject(with: data) as? [NSSortDescriptor] {
+            sortDescriptors.forEach { $0.allowEvaluation() } 
             self.sortDescriptors = sortDescriptors
         }
         
@@ -171,7 +174,12 @@ class ListViewManager: NSObject {
      */
     func savePrefs() {
         let userDefaults = UserDefaults.standard
-        userDefaults.set(NSKeyedArchiver.archivedData(withRootObject: sortDescriptors), forKey: Key.listSortDescriptors)
+        if let data = try? NSKeyedArchiver.archivedData(withRootObject: sortDescriptors, requiringSecureCoding: true) {
+            userDefaults.set(data,
+                             forKey: Key.listSortDescriptors)
+        }
+                         
+//                         archivedData(withRootObject: sortDescriptors), forKey: Key.listSortDescriptors)
         userDefaults.set(iconSize.rawValue, forKey: Key.listIconSize)
         userDefaults.set(Int(textSize), forKey: Key.listTextSize)
         userDefaults.set(alternateColorRows, forKey: Key.listAlternateColorRows)

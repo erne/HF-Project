@@ -143,13 +143,27 @@ class WindowController: NSWindowController, NSWindowDelegate {
     
     // MARK: Window delegate
     func windowShouldClose(_ sender: NSWindow) -> Bool {
-        let delay = 0.1
-        DispatchQueue.global().asyncAfter(deadline: .now() + delay) {
-            // scheduled on a global queue instead of main to avoid a deadlock conflict with managed object context performing save 
-            // why this happens is still a mistery to me.
-            NSApp.terminate(nil)
+        NSApp.windows.filter { $0 != sender }
+            .forEach { $0.close() }
+        if let delegate = NSApp.delegate as? AppDelegate,
+           delegate.handleHideOnQuit() {
+            // give it 1 second to update the UI, then save a & quit
+            let delay = 1.0
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                self.close()
+            }
+            return false
         }
-        return false
+        
+        return true
+        
+//        let delay = 0.1
+//        DispatchQueue.global().asyncAfter(deadline: .now() + delay) {
+//            // scheduled on a global queue instead of main to avoid a deadlock conflict with managed object context performing save
+//            // why this happens is still a mistery to me.
+//            NSApp.terminate(nil)
+//        }
+//        return false
     }
     
     func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {

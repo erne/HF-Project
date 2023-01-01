@@ -397,6 +397,30 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         controller.showWindow(nil)
     }
     
+    func handleHideOnQuit() -> Bool {
+        // handle hide on quit preference
+        if UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsInvisibleAtQuit),
+           // user wants to hide all items on quit
+           let controller = self.controller.contentViewController as? ViewController {
+            // extract only visible items
+            let objects = controller.objects.compactMap { return $0.hidden ? nil : $0 }
+            if !objects.isEmpty {
+                // some work to do
+                DispatchQueue.main.async {
+                    // hide all items in the main thread
+                    controller.setHidden(true, hideFolders: objects)
+//                    // give it 1 second to update the UI, then save a & quit
+//                    let delay = 1.0
+//                    DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+//                        self.saveAndQuit(sender)
+//                    }
+                }
+                // return here
+                return true
+            }
+        }
+        return false
+    }
     
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         
@@ -410,32 +434,43 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         
         // handle hide on quit preference
-        if UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsInvisibleAtQuit) {
-            // user wants to hide all items on quit
-            if let controller = self.controller.contentViewController as? ViewController {
-                // extract only visible items
-                let objects = controller.objects.compactMap { return $0.hidden ? nil : $0 }
-                if !objects.isEmpty {
-                    // some work to do
-                    DispatchQueue.main.async {
-                        // hide all items in the main thread
-                        controller.setHidden(true, hideFolders: objects)
-                        // give it 1 second to update the UI, then save a & quit
-                        let delay = 1.0
-                        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                            self.saveAndQuit(sender)
-                        }
-                    }
-                    // return here
-                    return .terminateLater
-                }
+        if handleHideOnQuit() {
+            // give it 1 second to update the UI, then save a & quit
+            let delay = 1.0
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                self.saveAndQuit(sender)
             }
+        } else {
+            // no delay needed, save & quit right away
+            saveAndQuit(sender)
         }
         
-        // no delay needed, save & quit right away
-        DispatchQueue.main.async {
-            self.saveAndQuit(sender)
-        }
+//        if UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsInvisibleAtQuit) {
+//            // user wants to hide all items on quit
+//            if let controller = self.controller.contentViewController as? ViewController {
+//                // extract only visible items
+//                let objects = controller.objects.compactMap { return $0.hidden ? nil : $0 }
+//                if !objects.isEmpty {
+//                    // some work to do
+//                    DispatchQueue.main.async {
+//                        // hide all items in the main thread
+//                        controller.setHidden(true, hideFolders: objects)
+//                        // give it 1 second to update the UI, then save a & quit
+//                        let delay = 1.0
+//                        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+//                            self.saveAndQuit(sender)
+//                        }
+//                    }
+//                    // return here
+//                    return .terminateLater
+//                }
+//            }
+//        }
+        
+//        // no delay needed, save & quit right away
+//        DispatchQueue.main.async {
+//            self.saveAndQuit(sender)
+//        }
         
         // give the app time to process the core data asynchronous save
         return .terminateLater
@@ -630,6 +665,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func windowWillReturnUndoManager(window: NSWindow) -> UndoManager? {
         // Returns the NSUndoManager for the application. In this case, the manager returned is that of the managed object context for the application.
         return managedObjectContext.undoManager
+    }
+    
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        true
     }
     
     /**
