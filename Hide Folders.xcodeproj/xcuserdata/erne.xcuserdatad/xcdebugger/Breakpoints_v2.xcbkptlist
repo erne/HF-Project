@@ -15,8 +15,8 @@
             timestampString = "549130661.597682"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "255"
-            endingLineNumber = "255"
+            startingLineNumber = "283"
+            endingLineNumber = "283"
             landmarkName = "mouseEntered()"
             landmarkType = "7">
             <Locations>
@@ -98,23 +98,6 @@
             endingLineNumber = "196"
             landmarkName = "representedObject"
             landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "7E6D64C4-9CDF-4B90-9739-52BDA3C94A85"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Hide Folders/ViewController.swift"
-            timestampString = "572207278.436964"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "2531"
-            endingLineNumber = "2531"
-            landmarkName = "unknown"
-            landmarkType = "0">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -211,8 +194,8 @@
             timestampString = "550827646.887154"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "814"
-            endingLineNumber = "814"
+            startingLineNumber = "821"
+            endingLineNumber = "821"
             landmarkName = "licenceDeactivated(_:message:productId:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -347,54 +330,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "1148DFF6-C4A3-452B-AC45-7D31CD830712"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Hide Folders/AppDelegate.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "680"
-            endingLineNumber = "680"
-            landmarkName = "saveAndQuit(_:)"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "1148DFF6-C4A3-452B-AC45-7D31CD830712 - a7ad3b01bb799ba4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Hide_Folders.AppDelegate.saveAndQuit(__C.NSApplication) -&gt; ()"
-                  moduleName = "Hide Folders"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/erne/My%20Box/Cocoa%20box/%E2%80%A2Swift/Hide%20Folders/HF%20Project/Hide%20Folders/AppDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "645"
-                  endingLineNumber = "645"
-                  offsetFromSymbolStart = "38">
-               </Location>
-               <Location
-                  uuid = "1148DFF6-C4A3-452B-AC45-7D31CD830712 - acd2e3ec7a4e342c"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;__C.NSError&gt;) -&gt; () in Hide_Folders.AppDelegate.saveAndQuit(__C.NSApplication) -&gt; ()"
-                  moduleName = "Hide Folders"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/erne/My%20Box/Cocoa%20box/%E2%80%A2Swift/Hide%20Folders/HF%20Project/Hide%20Folders/AppDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "647"
-                  endingLineNumber = "647"
-                  offsetFromSymbolStart = "199">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "EF4A0C15-B6D1-42C0-A9EB-C83ACED9FE29"
             shouldBeEnabled = "No"
             ignoreCount = "0"
@@ -406,6 +341,22 @@
             endingLineNumber = "213"
             landmarkName = "save(completionHandler:)"
             landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "37808C25-8508-427B-B69A-18F2C14A3357"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Hide Folders/SecretFolder+Utilities.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "1004"
+            endingLineNumber = "1004"
+            landmarkName = "couldBeDeleted"
+            landmarkType = "24">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

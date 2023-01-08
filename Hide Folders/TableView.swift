@@ -160,8 +160,20 @@ extension HideFolderTableCellView: DimmableViewHolder {
 
 class SizableTextTableRowView: NSTableRowView {
     
+    static let rowIdentifier = NSUserInterfaceItemIdentifier(rawValue: "SizableTextTableRowView")
+
     var textSize = CGFloat(12.0)
-    
+
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        
+        // set the row identifier
+        identifier = Self.rowIdentifier
+        
+        // set up the row
+        setupRow()
+    }
+
     func setupRow() {
         (0..<numberOfColumns).forEach { (i) in
             if let view = view(atColumn: i) as? NSTableCellView,
@@ -242,24 +254,40 @@ class InvisibleButtonTableCellView: NSTableCellView {
         guard let hideFolder = objectValue as? HideFolder else { return }
 
         invisibleButtons?.forEach { button in
-            var hide = hideFolder.hidden
-            let resolved = hideFolder.resolved
-            // avoid inspecting the binding info to retrieve the button action bound to the cell's object value
-            // use tag 0 that stands for @selector(deleteSelection)
-            if (hide && button.tag == 0) {
-                hide = resolved
-            }
-            // use tag 1 that stands for @selector(revealFile)
-            if button.tag == 1 {
-                hide = !resolved ||
-                    (hideFolder.hidden &&
-                        !UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
-            }
-            // act only if needed
+            let hide = {
+                switch button.tag {
+                case 0: // use tag 0 that stands for @selector(deleteSelection)
+                    return !hideFolder.couldBeDeleted
+                case 1: // use tag 1 that stands for @selector(revealFile)
+                    return !hideFolder.couldBeRevealed
+                default:
+                    return false
+                }
+            }()
             if hide != button.isHidden {
                 button.isHidden = hide
             }
         }
+
+            
+//            var hide = hideFolder.hidden
+//            let resolved = hideFolder.resolved
+//            // avoid inspecting the binding info to retrieve the button action bound to the cell's object value
+//            // use tag 0 that stands for @selector(deleteSelection)
+//            if (hide && button.tag == 0) {
+//                hide = resolved
+//            }
+//            // use tag 1 that stands for @selector(revealFile)
+//            if button.tag == 1 {
+//                hide = !resolved ||
+//                    (hideFolder.hidden &&
+//                        !UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
+//            }
+//            // act only if needed
+//            if hide != button.isHidden {
+//                button.isHidden = hide
+//            }
+//        }
         
     }
     

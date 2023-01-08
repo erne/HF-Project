@@ -71,7 +71,7 @@ class VersionCheckWindowController: NSWindowController {
         // Do window setup here.
         // get the automatic version check preference
         let defaults = UserDefaults.standard
-        let autoCheckEnabled = defaults.bool(forKey: Preferences.Key.autoCheckForUpdates)
+        let autoCheckEnabled = Preferences.autoCheckForUpdates  //defaults.bool(forKey: Preferences.Key.autoCheckForUpdates)
         setupCheckButton(autoCheckEnabled)
         
         // observe the automatic version check preference
@@ -128,9 +128,10 @@ class VersionCheckWindowController: NSWindowController {
     // MARK: - actions
     
     @IBAction func toggleVersionCheck(_ sender: NSButton) {
-        let defaults = UserDefaults.standard
-        let autoCheckEnabled = defaults.bool(forKey: Preferences.Key.autoCheckForUpdates)
-        UserDefaults.standard.set(!autoCheckEnabled, forKey: Preferences.Key.autoCheckForUpdates)
+        Preferences.autoCheckForUpdates = !Preferences.autoCheckForUpdates
+//        let defaults = UserDefaults.standard
+//        let autoCheckEnabled = defaults.bool(forKey: Preferences.Key.autoCheckForUpdates)
+//        UserDefaults.standard.set(!autoCheckEnabled, forKey: Preferences.Key.autoCheckForUpdates)
     }
     
     @IBAction func laterAction(_ sender: NSButton) {

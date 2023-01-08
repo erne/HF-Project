@@ -807,7 +807,7 @@ class ViewController: NSTabViewController {
      Open the selected items using user default preference to make visible any hidden one.
      */
     func openSelectedObjects() {
-        open(selectedObjects(), showHidden: UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
+        open(selectedObjects(), showHidden: Preferences.makeItemsVisibleAtDoubleClick) //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
     }
     
     // MARK: - Reveal
@@ -834,7 +834,7 @@ class ViewController: NSTabViewController {
      Reveal the selected items using user default preference to make visible any hidden one.
      */
     func revealSelectedObjects() {
-        reveal(selectedObjects(), showHidden: UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
+        reveal(selectedObjects(), showHidden: Preferences.makeItemsVisibleAtDoubleClick) //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
     }
     
     // MARK: - Actions
@@ -966,7 +966,7 @@ extension ViewController: NSMenuItemValidation {
              #selector(revealSelection):
             
             // User preference to show hidden items when processing them
-            let showHidden = UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick)
+            let showHidden = Preferences.makeItemsVisibleAtDoubleClick //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick)
             
             let selected = showHidden ? selectedObjects() : selectedObjects(hidden: false)
             return MenuManager.validateMenuItem(menuItem, forCountedAction: action, count: selected.count)
@@ -1032,7 +1032,7 @@ extension ViewController: HideFoldersControllerDelegate {
         // one shot only
         fetched = true
         
-        guard UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtLaunch),
+        guard Preferences.makeItemsVisibleAtLaunch,  //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtLaunch),
             let objects = (objects as? [HideFolder])?.compactMap({ hideFolder -> HideFolder? in
                 return hideFolder.hidden ? hideFolder : nil
             })
@@ -1141,7 +1141,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
      Utility var for the make visible at double click option.
      */
     fileprivate var showHidden: Bool {
-        return UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick)
+        return Preferences.makeItemsVisibleAtDoubleClick //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick)
     }
 
     // MARK: - utility functions
@@ -1396,7 +1396,7 @@ class ContentViewController: NSViewController, DeleteDelegate {
     func hide(_ hideFolder: HideFolder) {
         viewController.setHidden(true, hideFolders: [hideFolder])
     }
-    
+
     // MARK: - show
  
     /**
@@ -2260,6 +2260,7 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        tableView.translatesAutoresizingMaskIntoConstraints = false
         // register for URL drops
         tableView.registerForDraggedTypes([.fileUrlType])
 //        if #available(OSX 10.13, *) {
@@ -2414,7 +2415,7 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
             if let row = clickedRow,
                 !indexInSelection(row) {
                 // we need visible objects if make items visible option is not set
-                let showAnyway = UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick)
+                let showAnyway = Preferences.makeItemsVisibleAtDoubleClick //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick)
                 
                 let count = showAnyway ? 1 : (objects[row].hidden ? 0 : 1)
                 return MenuManager.validateMenuItem(menuItem, forCountedAction: action, count: count)
@@ -2521,6 +2522,64 @@ extension ListViewController: TableViewDelegate {
     func tableView(_ tableView: TableView, willChangeSortDescriptors newSortDescriptors: [NSSortDescriptor]) {
         // sync table sort with the controller
         hideFoldersController.sortDescriptors = newSortDescriptors
+    }
+    
+    func tableView(_ tableView: NSTableView, rowActionsForRow row: Int, edge: NSTableView.RowActionEdge) -> [NSTableViewRowAction] {
+        let hideFolder = objects[row]
+        switch edge {
+        case .trailing:
+            let removeRowAction = NSTableViewRowAction(style: .destructive,
+                                                       title: NSLocalizedString("Remove", comment: "Remove")) { action, row in
+                self.remove(self.objects[row])
+            }
+            removeRowAction.image = #imageLiteral(resourceName: "xMark")  // NSImage(named: NSImage.stopProgressTemplateName) //removeTemplateName)
+            return hideFolder.couldBeDeleted ? [removeRowAction] : []
+        case .leading:
+            var actions: [NSTableViewRowAction] = []
+            guard hideFolder.resolved else { return actions }
+            
+            let hideOrShowRowAction = NSTableViewRowAction(style: .regular,
+                                                          title: NSLocalizedString("Hide", comment: "Hide")) { action, row in
+                if hideFolder.hidden {
+                    self.show(self.objects[row])
+                } else {
+                    self.hide(self.objects[row])
+                }
+                tableView.rowActionsVisible = false
+            }
+            hideOrShowRowAction.image = hideFolder.hidden ? #imageLiteral(resourceName: "eye") : #imageLiteral(resourceName: "eyeSlash")
+//            NSImage(named: NSImage.homeTemplateName) :
+//            NSImage(named: NSImage.infoName)
+
+            actions.append(hideOrShowRowAction)
+            
+            if hideFolder.couldBeRevealed {
+                let revealRowAction = NSTableViewRowAction(style: .regular,
+                                                                title: NSLocalizedString("Reveal", comment: "Reveal")) { action, row in
+                    self.reveal(self.objects[row])
+                    tableView.rowActionsVisible = false
+                }
+                revealRowAction.image = #imageLiteral(resourceName: "magnifyingGlass") // NSImage(named: NSImage.revealFreestandingTemplateName)
+//                revealRowAction.image?.size = CGSize(width: 64, height: 64)
+                revealRowAction.backgroundColor = .systemTeal
+                actions.append(revealRowAction)
+            }
+            
+            return actions
+            
+//            let hideRowAction = NSTableViewRowAction(style: .regular,
+//                                                          title: NSLocalizedString("Hide", comment: "Hide")) { action, row in
+//                self.hide(self.objects[row])
+//            }
+//            let showRowAction = NSTableViewRowAction(style: .regular,
+//                                                          title: NSLocalizedString("Show", comment: "Show")) { action, row in
+//                self.show(self.objects[row])
+//            }
+//            return hideFolder.couldBeRevealed ? [hideOrShowRowAction,
+//                                                 revealRowAction] : []
+        @unknown default:
+            return []
+        }
     }
     
 }

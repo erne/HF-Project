@@ -60,7 +60,38 @@ struct Preferences {
         static let selectedPane = "SelectedPreferencesPane"
         
     }
+    
+    static func registerDefaults() {
+        let defaults = [Preferences.Key.checkedForLegacyData: false,
+                        Preferences.Key.autoCheckForUpdates: false,
+                        Preferences.Key.makeItemsVisibleAtLaunch: false,
+                        Preferences.Key.makeItemsInvisibleAtQuit: false,
+                        Preferences.Key.makeItemsVisibleAtDoubleClick: false] as [String : Any]
+        
+        UserDefaults.standard.register(defaults: defaults)
+    }
 
+    static var checkedForLegacyData: Bool {
+        get { UserDefaults.standard.bool(forKey: Key.checkedForLegacyData) }
+        set { UserDefaults.standard.set(newValue, forKey: Key.checkedForLegacyData) }
+    }
+    static var autoCheckForUpdates: Bool {
+        get { UserDefaults.standard.bool(forKey: Key.autoCheckForUpdates) }
+        set { UserDefaults.standard.set(newValue, forKey: Key.autoCheckForUpdates) }
+    }
+    static var makeItemsVisibleAtLaunch: Bool {
+        get { UserDefaults.standard.bool(forKey: Key.makeItemsVisibleAtLaunch) }
+        set { UserDefaults.standard.set(newValue, forKey: Key.makeItemsVisibleAtLaunch) }
+    }
+    static var makeItemsInvisibleAtQuit: Bool {
+        get { UserDefaults.standard.bool(forKey: Key.makeItemsInvisibleAtQuit) }
+        set {UserDefaults.standard.set(newValue, forKey: Key.makeItemsInvisibleAtQuit) }
+    }
+    static var makeItemsVisibleAtDoubleClick: Bool {
+        get { UserDefaults.standard.bool(forKey: Key.makeItemsVisibleAtDoubleClick) }
+        set {UserDefaults.standard.set(newValue, forKey: Key.makeItemsVisibleAtDoubleClick) }
+    }
+    
 }
 
 // MARK: - Extend the Tab View controller.
@@ -226,7 +257,8 @@ class GeneralViewController: PreferencesTabViewItemViewController {
             AlertManager.showAlert(for: .proFeature(.makeVisibleItemsAtLaunch),
                                    in: view.window,
                                    completionHandler: Registration.proFeatureHandler)
-            UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+            Preferences.makeItemsVisibleAtLaunch = false
+//            UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
         }
     }
 }

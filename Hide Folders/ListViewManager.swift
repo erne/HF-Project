@@ -61,7 +61,7 @@ class ListViewManager: NSObject {
     }
     
     /**
-     The Collection View we're entitled to manage.
+     The Table View we're entitled to manage.
      */
     let tableView: TableView
     
@@ -89,12 +89,17 @@ class ListViewManager: NSObject {
     /**
      The custom row for our Table View is a subclass of InvisibleButtonsTableRowView.
      */
-    var rowView: InvisibleButtonsTableRowView {
-        let rowView = tableView.makeView(withIdentifier: Identifier.invisibleButtonsRow, owner: self) as? InvisibleButtonsTableRowView ??
-            InvisibleButtonsTableRowView()
+    var rowView: SizableTextTableRowView {
+        let rowView = tableView.makeView(withIdentifier: SizableTextTableRowView.rowIdentifier, owner: self) as? SizableTextTableRowView ?? SizableTextTableRowView()
         rowView.textSize = textSize
         return rowView
     }
+//    var rowView: InvisibleButtonsTableRowView {
+//        let rowView = tableView.makeView(withIdentifier: Identifier.invisibleButtonsRow, owner: self) as? InvisibleButtonsTableRowView ??
+//            InvisibleButtonsTableRowView()
+//        rowView.textSize = textSize
+//        return rowView
+//    }
     
     /**
      Size of item label text font.

@@ -1796,24 +1796,90 @@ IA
         <scene sceneID="p0Z-jY-F3T">
             <objects>
                 <viewController title="Table" storyboardIdentifier="ListViewController" id="EM4-Wk-Q0U" userLabel="List View Controller" customClass="ListViewController" customModule="Hide_Folders" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" misplaced="YES" id="Pa4-XW-QYU">
-                        <rect key="frame" x="0.0" y="0.0" width="487" height="383"/>
-                        <autoresizingMask key="autoresizingMask"/>
+                    <view key="view" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Pa4-XW-QYU">
+                        <rect key="frame" x="0.0" y="0.0" width="487" height="406"/>
                         <subviews>
-                            <scrollView autohidesScrollers="YES" horizontalLineScroll="47" horizontalPageScroll="10" verticalLineScroll="47" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="knP-bY-sPS">
-                                <rect key="frame" x="0.0" y="30" width="516" height="31"/>
+                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Gu2-2q-uUp" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
+                                <rect key="frame" x="57" y="40" width="354" height="240"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="350" id="6Ob-0T-jLf"/>
+                                    <constraint firstAttribute="height" constant="240" id="RKU-l2-btf"/>
+                                </constraints>
+                                <textFieldCell key="cell" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Drag Here the Files or Folders You Want to Hide" id="SAq-Ux-HAv">
+                                    <font key="font" metaFont="systemBold" size="25"/>
+                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                                <connections>
+                                    <binding destination="EM4-Wk-Q0U" name="hidden" keyPath="hideMessage" id="f8y-lF-Tlh"/>
+                                </connections>
+                            </textField>
+                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="0xx-fC-TO0">
+                                <rect key="frame" x="0.0" y="0.0" width="467" height="30"/>
+                                <subviews>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RI6-Y3-iCE">
+                                        <rect key="frame" x="203" y="7" width="41" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Label" id="nCL-k0-Hgg">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="EM4-Wk-Q0U" name="value" keyPath="info" id="tCR-PT-xSb"/>
+                                        </connections>
+                                    </textField>
+                                    <button translatesAutoresizingMaskIntoConstraints="NO" id="i2t-g8-wok">
+                                        <rect key="frame" x="18" y="6" width="134" height="18"/>
+                                        <buttonCell key="cell" type="check" title="Require password" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="adp-KV-0d1">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <action selector="toggleLock:" target="O8m-zU-vTf" id="MwH-zc-eNS"/>
+                                        </connections>
+                                    </button>
+                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="xHP-5h-bIP">
+                                        <rect key="frame" x="401" y="2" width="26" height="26"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="26" id="8mZ-a7-7cV"/>
+                                            <constraint firstAttribute="height" constant="26" id="E2T-VP-IVM"/>
+                                            <constraint firstAttribute="width" constant="26" id="ic7-a9-Rri"/>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="26" id="j7U-KF-18U"/>
+                                        </constraints>
+                                        <buttonCell key="cell" type="bevel" bezelStyle="rounded" image="GridSmallTemplate" imagePosition="only" alignment="center" inset="2" id="rk5-X2-f0U">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <segue destination="JNc-AS-7MU" kind="popover" identifier="ViewOptionsListPopoverSegue" popoverAnchorView="xHP-5h-bIP" popoverBehavior="t" preferredEdge="maxY" id="kNN-pZ-VHX"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="i2t-g8-wok" secondAttribute="trailing" constant="20" symbolic="YES" id="0AG-SD-LtX"/>
+                                    <constraint firstItem="RI6-Y3-iCE" firstAttribute="baseline" secondItem="i2t-g8-wok" secondAttribute="baseline" id="4GQ-wK-aV2"/>
+                                    <constraint firstAttribute="height" constant="30" id="HIH-sO-CBM"/>
+                                    <constraint firstItem="xHP-5h-bIP" firstAttribute="centerY" secondItem="0xx-fC-TO0" secondAttribute="centerY" id="LPT-4K-oaT"/>
+                                    <constraint firstItem="RI6-Y3-iCE" firstAttribute="centerX" secondItem="0xx-fC-TO0" secondAttribute="centerX" id="N5X-WE-gPq"/>
+                                    <constraint firstItem="i2t-g8-wok" firstAttribute="leading" secondItem="0xx-fC-TO0" secondAttribute="leading" constant="20" symbolic="YES" id="RiD-47-ChL"/>
+                                    <constraint firstAttribute="trailing" secondItem="xHP-5h-bIP" secondAttribute="trailing" constant="20" symbolic="YES" id="YgN-Oz-qid"/>
+                                    <constraint firstItem="RI6-Y3-iCE" firstAttribute="centerY" secondItem="0xx-fC-TO0" secondAttribute="centerY" id="ohx-s8-n8g"/>
+                                </constraints>
+                            </customView>
+                            <scrollView misplaced="YES" autohidesScrollers="YES" horizontalLineScroll="47" horizontalPageScroll="10" verticalLineScroll="47" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" horizontalScrollElasticity="none" translatesAutoresizingMaskIntoConstraints="NO" id="knP-bY-sPS">
+                                <rect key="frame" x="1" y="30" width="487" height="376"/>
                                 <clipView key="contentView" id="e8d-gl-Sld">
-                                    <rect key="frame" x="1" y="1" width="514" height="29"/>
+                                    <rect key="frame" x="1" y="1" width="485" height="374"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" columnReordering="NO" columnResizing="NO" autosaveColumns="NO" rowHeight="45" headerView="Mva-QM-dck" viewBased="YES" floatsGroupRows="NO" id="ul8-45-Dqn" customClass="TableView" customModule="Hide_Folders" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="0.0" width="514" height="6"/>
+                                        <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" columnReordering="NO" autosaveName="" rowHeight="45" headerView="Mva-QM-dck" viewBased="YES" floatsGroupRows="NO" id="ul8-45-Dqn" customClass="TableView" customModule="Hide_Folders" customModuleProvider="target">
+                                            <rect key="frame" x="0.0" y="0.0" width="485" height="351"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <size key="intercellSpacing" width="3" height="2"/>
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn width="321" minWidth="10" maxWidth="3.4028234663852886e+38" id="qI8-NG-2Ud">
+                                                <tableColumn width="390" minWidth="390" maxWidth="3.4028234663852886e+38" id="qI8-NG-2Ud">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Item">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1824,10 +1890,10 @@ IA
                                                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                     </textFieldCell>
                                                     <sortDescriptor key="sortDescriptorPrototype" selector="localizedCaseInsensitiveCompare" sortKey="name"/>
-                                                    <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                                    <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                                     <prototypeCellViews>
                                                         <tableCellView id="C9f-fE-CEH" customClass="HideFolderTableCellView" customModule="Hide_Folders" customModuleProvider="target">
-                                                            <rect key="frame" x="1" y="1" width="326" height="45"/>
+                                                            <rect key="frame" x="1" y="1" width="395" height="45"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
                                                                 <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="naq-4F-Zvy">
@@ -1841,7 +1907,7 @@ IA
                                                                     </connections>
                                                                 </imageView>
                                                                 <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" placeholderIntrinsicWidth="272" placeholderIntrinsicHeight="39" allowsExpansionToolTips="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZeO-23-I8n">
-                                                                    <rect key="frame" x="48" y="3" width="277" height="39"/>
+                                                                    <rect key="frame" x="48" y="3" width="346" height="39"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="hWM-Rw-Mbd" customClass="VerticalCenterTextFieldCell" customModule="Hide_Folders" customModuleProvider="target">
                                                                         <font key="font" metaFont="system"/>
                                                                         <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -1868,7 +1934,7 @@ IA
                                                         </tableCellView>
                                                     </prototypeCellViews>
                                                 </tableColumn>
-                                                <tableColumn editable="NO" width="120" minWidth="10" maxWidth="120" id="J7f-sJ-9ak">
+                                                <tableColumn editable="NO" width="80" minWidth="80" maxWidth="80" id="J7f-sJ-9ak">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Status">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1879,10 +1945,9 @@ IA
                                                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                     </textFieldCell>
                                                     <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="hidden" ascending="NO"/>
-                                                    <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                                     <prototypeCellViews>
                                                         <tableCellView id="s6g-Ht-KjP" customClass="InvisibleButtonTableCellView" customModule="Hide_Folders" customModuleProvider="target">
-                                                            <rect key="frame" x="330" y="1" width="124" height="45"/>
+                                                            <rect key="frame" x="399" y="1" width="84" height="45"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
                                                                 <textField identifier="Status" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="asM-pm-o7s">
@@ -1901,7 +1966,7 @@ IA
                                                                     </connections>
                                                                 </textField>
                                                                 <button hidden="YES" toolTip="Reveal in Finder" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="eBH-W1-8xl" userLabel="Reveal Button" customClass="InvisibleButton" customModule="Hide_Folders" customModuleProvider="target">
-                                                                    <rect key="frame" x="105" y="24" width="15" height="17"/>
+                                                                    <rect key="frame" x="65" y="24" width="15" height="17"/>
                                                                     <buttonCell key="cell" type="bevel" bezelStyle="regularSquare" image="RevealTemplate" imagePosition="only" alignment="center" alternateImage="NSRevealFreestandingTemplate" state="on" imageScaling="proportionallyDown" inset="2" id="uZN-vP-Cpd">
                                                                         <behavior key="behavior" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -1911,7 +1976,7 @@ IA
                                                                     </connections>
                                                                 </button>
                                                                 <button hidden="YES" toolTip="Remove from list" translatesAutoresizingMaskIntoConstraints="NO" id="gBz-bQ-yLG" userLabel="Delete Button" customClass="InvisibleButton" customModule="Hide_Folders" customModuleProvider="target">
-                                                                    <rect key="frame" x="105" y="1" width="15" height="17"/>
+                                                                    <rect key="frame" x="65" y="1" width="15" height="17"/>
                                                                     <buttonCell key="cell" type="bevel" bezelStyle="regularSquare" image="RemoveTemplate" imagePosition="only" alignment="center" alternateImage="NSStopProgressFreestandingTemplate" state="on" imageScaling="proportionallyDown" inset="2" id="hLV-EK-Wy6">
                                                                         <behavior key="behavior" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -1951,85 +2016,18 @@ IA
                                     </subviews>
                                 </clipView>
                                 <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="aka-M0-rdP">
-                                    <rect key="frame" x="1" y="256" width="448" height="16"/>
+                                    <rect key="frame" x="-100" y="-100" width="485" height="16"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
-                                <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="gpN-Sf-cEJ">
-                                    <rect key="frame" x="224" y="17" width="15" height="102"/>
+                                <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="gpN-Sf-cEJ">
+                                    <rect key="frame" x="499" y="24" width="16" height="6"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                                 <tableHeaderView key="headerView" wantsLayer="YES" id="Mva-QM-dck">
-                                    <rect key="frame" x="0.0" y="0.0" width="514" height="23"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="485" height="23"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableHeaderView>
                             </scrollView>
-                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Gu2-2q-uUp" customClass="MessageText" customModule="Hide_Folders" customModuleProvider="target">
-                                <rect key="frame" x="81" y="-95" width="354" height="240"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="350" id="6Ob-0T-jLf"/>
-                                    <constraint firstAttribute="height" constant="240" id="RKU-l2-btf"/>
-                                </constraints>
-                                <textFieldCell key="cell" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Drag Here the Files or Folders You Want to Hide" id="SAq-Ux-HAv">
-                                    <font key="font" metaFont="systemBold" size="25"/>
-                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                </textFieldCell>
-                                <connections>
-                                    <binding destination="EM4-Wk-Q0U" name="hidden" keyPath="hideMessage" id="f8y-lF-Tlh"/>
-                                </connections>
-                            </textField>
-                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="0xx-fC-TO0">
-                                <rect key="frame" x="0.0" y="0.0" width="516" height="30"/>
-                                <subviews>
-                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RI6-Y3-iCE">
-                                        <rect key="frame" x="238" y="7" width="41" height="16"/>
-                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Label" id="nCL-k0-Hgg">
-                                            <font key="font" metaFont="system"/>
-                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        </textFieldCell>
-                                        <connections>
-                                            <binding destination="EM4-Wk-Q0U" name="value" keyPath="info" id="tCR-PT-xSb"/>
-                                        </connections>
-                                    </textField>
-                                    <button translatesAutoresizingMaskIntoConstraints="NO" id="i2t-g8-wok">
-                                        <rect key="frame" x="18" y="6" width="134" height="18"/>
-                                        <buttonCell key="cell" type="check" title="Require password" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="adp-KV-0d1">
-                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <connections>
-                                            <action selector="toggleLock:" target="O8m-zU-vTf" id="MwH-zc-eNS"/>
-                                        </connections>
-                                    </button>
-                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="xHP-5h-bIP">
-                                        <rect key="frame" x="470" y="2" width="26" height="26"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="26" id="8mZ-a7-7cV"/>
-                                            <constraint firstAttribute="height" constant="26" id="E2T-VP-IVM"/>
-                                            <constraint firstAttribute="width" constant="26" id="ic7-a9-Rri"/>
-                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="26" id="j7U-KF-18U"/>
-                                        </constraints>
-                                        <buttonCell key="cell" type="bevel" bezelStyle="rounded" image="GridSmallTemplate" imagePosition="only" alignment="center" inset="2" id="rk5-X2-f0U">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <connections>
-                                            <segue destination="JNc-AS-7MU" kind="popover" identifier="ViewOptionsListPopoverSegue" popoverAnchorView="xHP-5h-bIP" popoverBehavior="t" preferredEdge="maxY" id="kNN-pZ-VHX"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <constraints>
-                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="i2t-g8-wok" secondAttribute="trailing" constant="20" symbolic="YES" id="0AG-SD-LtX"/>
-                                    <constraint firstItem="RI6-Y3-iCE" firstAttribute="baseline" secondItem="i2t-g8-wok" secondAttribute="baseline" id="4GQ-wK-aV2"/>
-                                    <constraint firstAttribute="height" constant="30" id="HIH-sO-CBM"/>
-                                    <constraint firstItem="xHP-5h-bIP" firstAttribute="centerY" secondItem="0xx-fC-TO0" secondAttribute="centerY" id="LPT-4K-oaT"/>
-                                    <constraint firstItem="RI6-Y3-iCE" firstAttribute="centerX" secondItem="0xx-fC-TO0" secondAttribute="centerX" id="N5X-WE-gPq"/>
-                                    <constraint firstItem="i2t-g8-wok" firstAttribute="leading" secondItem="0xx-fC-TO0" secondAttribute="leading" constant="20" symbolic="YES" id="RiD-47-ChL"/>
-                                    <constraint firstAttribute="trailing" secondItem="xHP-5h-bIP" secondAttribute="trailing" constant="20" symbolic="YES" id="YgN-Oz-qid"/>
-                                    <constraint firstItem="RI6-Y3-iCE" firstAttribute="centerY" secondItem="0xx-fC-TO0" secondAttribute="centerY" id="ohx-s8-n8g"/>
-                                </constraints>
-                            </customView>
                         </subviews>
                         <constraints>
                             <constraint firstItem="knP-bY-sPS" firstAttribute="top" secondItem="Pa4-XW-QYU" secondAttribute="top" id="4p8-ca-fWS"/>
@@ -2117,7 +2115,7 @@ IA
                     </items>
                 </menu>
             </objects>
-            <point key="canvasLocation" x="330.5" y="1202"/>
+            <point key="canvasLocation" x="295.5" y="1202"/>
         </scene>
         <!--Window Controller-->
         <scene sceneID="cz1-jN-rn6">

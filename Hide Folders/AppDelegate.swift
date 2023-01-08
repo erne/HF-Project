@@ -236,13 +236,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         super.init()
         
         // register defaults
-        let defaults = [Preferences.Key.checkedForLegacyData: false,
-                        Preferences.Key.autoCheckForUpdates: false,
-                        Preferences.Key.makeItemsVisibleAtLaunch: false,
-                        Preferences.Key.makeItemsInvisibleAtQuit: false,
-                        Preferences.Key.makeItemsVisibleAtDoubleClick: false] as [String : Any]
-        
-        UserDefaults.standard.register(defaults: defaults)
+        Preferences.registerDefaults()
+
+//        let defaults = [Preferences.Key.checkedForLegacyData: false,
+//                        Preferences.Key.autoCheckForUpdates: false,
+//                        Preferences.Key.makeItemsVisibleAtLaunch: false,
+//                        Preferences.Key.makeItemsInvisibleAtQuit: false,
+//                        Preferences.Key.makeItemsVisibleAtDoubleClick: false] as [String : Any]
+//
+//        UserDefaults.standard.register(defaults: Preferences.defaults)
         
         // register value transformers
         ValueTransformer.setValueTransformer(SizeToDoubleTransformer(), forName: NSValueTransformerName("SizeToDoubleTransformer"))
@@ -287,9 +289,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         // then check for legacy data, this could overwrite the isCool var
         //        defaults.set(false, forKey: Preferences.Key.checkedForLegacyData) // TEST!
-        if !defaults.bool(forKey: Preferences.Key.checkedForLegacyData) {
+        if !Preferences.checkedForLegacyData { //defaults.bool(forKey: Preferences.Key.checkedForLegacyData) {
             // this is a one time check so set the flag
-            defaults.set(true, forKey: Preferences.Key.checkedForLegacyData)
+            Preferences.checkedForLegacyData = true
+//            defaults.set(true, forKey: Preferences.Key.checkedForLegacyData)
             // do the check, this could register the app with legacy user registration data
             checkForLegacyData()
         }
@@ -331,7 +334,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.isCool = true
             } else {
                 // still not cool, make sure to disable pro feature
-                defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+                Preferences.makeItemsVisibleAtLaunch = false
+//                defaults.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
                 // show the reminder
                 showSharewareReminder()
             }
@@ -379,7 +383,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         // version check prefs
         
-        if defaults.bool(forKey: Preferences.Key.autoCheckForUpdates) {
+        if Preferences.autoCheckForUpdates { // defaults.bool(forKey: Preferences.Key.autoCheckForUpdates) {
             // set check timer
             setCheckTimer(true)
         }
@@ -399,7 +403,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     func handleHideOnQuit() -> Bool {
         // handle hide on quit preference
-        if UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsInvisibleAtQuit),
+        if Preferences.makeItemsInvisibleAtQuit,  //UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsInvisibleAtQuit),
            // user wants to hide all items on quit
            let controller = self.controller.contentViewController as? ViewController {
             // extract only visible items
@@ -407,6 +411,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             if !objects.isEmpty {
                 // some work to do
                 DispatchQueue.main.async {
+                    // make sure any open rowaction gets closed
+                    controller.listViewController.tableView.rowActionsVisible = false
                     // hide all items in the main thread
                     controller.setHidden(true, hideFolders: objects)
 //                    // give it 1 second to update the UI, then save a & quit
@@ -435,7 +441,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         // handle hide on quit preference
         if handleHideOnQuit() {
-            // give it 1 second to update the UI, then save a & quit
+            // give it 1 second to update the UI, then save & quit
             let delay = 1.0
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                 self.saveAndQuit(sender)
@@ -714,7 +720,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // disable lock features
         requirePassword = false
         // disable make items visible at launch feature
-        UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
+        Preferences.makeItemsVisibleAtLaunch = false
+//        UserDefaults.standard.set(false, forKey: Preferences.Key.makeItemsVisibleAtLaunch)
 
         if let product = PaddleHelper.product {
             product.deactivate(completion: nil)
