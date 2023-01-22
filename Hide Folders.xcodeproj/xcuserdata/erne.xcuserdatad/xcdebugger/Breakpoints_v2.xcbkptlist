@@ -5,57 +5,6 @@
    version = "2.0">
    <Breakpoints>
       <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "E6619030-7DB5-412A-8F75-04E363E8D61F"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Hide Folders/TableView.swift"
-            timestampString = "549130661.597682"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "283"
-            endingLineNumber = "283"
-            landmarkName = "mouseEntered()"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "E6619030-7DB5-412A-8F75-04E363E8D61F - cb5a97455524454b"
-                  shouldBeEnabled = "No"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Hide_Folders.InvisibleButtonsTableRowView.mouseEntered (with : __ObjC.NSEvent) -&gt; ()"
-                  moduleName = "Hide Folders"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/erne/My%20Box/Cocoa%20box/Swift/Hide%20Folders/Hide%20Folders/TableView.swift"
-                  timestampString = "514025626.556795"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "220"
-                  endingLineNumber = "220"
-                  offsetFromSymbolStart = "65">
-               </Location>
-               <Location
-                  uuid = "E6619030-7DB5-412A-8F75-04E363E8D61F - e6b49795f8fbbf29"
-                  shouldBeEnabled = "No"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "Hide_Folders.InvisibleButtonsTableRowView.(mouseEntered (with : __ObjC.NSEvent) -&gt; ()).(closure #1)"
-                  moduleName = "Hide Folders"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/erne/My%20Box/Cocoa%20box/Swift/Hide%20Folders/Hide%20Folders/TableView.swift"
-                  timestampString = "514025626.559532"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "220"
-                  endingLineNumber = "220"
-                  offsetFromSymbolStart = "19">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.ExceptionBreakpoint">
          <BreakpointContent
             uuid = "F8ECBDC3-3A92-4BB6-B931-92C509596697"
@@ -298,22 +247,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "46F0B996-4014-4CF7-9F59-DBDBC8D947F0"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Hide Folders/ViewController.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "748"
-            endingLineNumber = "748"
-            landmarkName = "setHidden(_:hideFolders:errorHandler:completionHandler:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "764F3C60-69C0-4452-A7D0-1F4175A5DA9B"
             shouldBeEnabled = "No"
             ignoreCount = "0"
@@ -357,6 +290,22 @@
             endingLineNumber = "1004"
             landmarkName = "couldBeDeleted"
             landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "C8073EC4-B95C-47ED-9363-415D703B1643"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Hide Folders/TableView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "361"
+            endingLineNumber = "361"
+            landmarkName = "updateTrackingAreas()"
+            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

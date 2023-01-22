@@ -135,6 +135,7 @@ class HideFolderTableCellView: NSTableCellView {
                 // set up an observer, make sure we pass a weak self to avoid retain cycles
                 hiddenObserver = HiddenObserver(hideFolder) { [weak self] hidden in
                     self?.updateViewAlpha(hidden, animate: true)
+                    self?.superview?.updateTrackingAreas()
                 }
             } else {
                 // destroy the observer thus clearing any previous observation
@@ -159,8 +160,12 @@ extension HideFolderTableCellView: DimmableViewHolder {
 }
 
 class SizableTextTableRowView: NSTableRowView {
-    
-    static let rowIdentifier = NSUserInterfaceItemIdentifier(rawValue: "SizableTextTableRowView")
+    /**
+     Name space for identifier constants
+     */
+    struct Identifier {
+        static let row = NSUserInterfaceItemIdentifier(rawValue: "SizableTextTableRowView")
+    }
 
     var textSize = CGFloat(12.0)
 
@@ -168,7 +173,7 @@ class SizableTextTableRowView: NSTableRowView {
         super.awakeFromNib()
         
         // set the row identifier
-        identifier = Self.rowIdentifier
+//        identifier = Self.Identifier.row
         
         // set up the row
         setupRow()
@@ -224,10 +229,7 @@ class InvisibleButtonTableCellView: NSTableCellView {
      Store a set of invisible buttons.
      */
     var invisibleButtons: Set<InvisibleButton>?
-    /**
      
-     */
-//    var trackingArea: NSTrackingArea?
     /**
      Keep track of mouse inside state.
      */
@@ -268,26 +270,6 @@ class InvisibleButtonTableCellView: NSTableCellView {
                 button.isHidden = hide
             }
         }
-
-            
-//            var hide = hideFolder.hidden
-//            let resolved = hideFolder.resolved
-//            // avoid inspecting the binding info to retrieve the button action bound to the cell's object value
-//            // use tag 0 that stands for @selector(deleteSelection)
-//            if (hide && button.tag == 0) {
-//                hide = resolved
-//            }
-//            // use tag 1 that stands for @selector(revealFile)
-//            if button.tag == 1 {
-//                hide = !resolved ||
-//                    (hideFolder.hidden &&
-//                        !UserDefaults.standard.bool(forKey: Preferences.Key.makeItemsVisibleAtDoubleClick))
-//            }
-//            // act only if needed
-//            if hide != button.isHidden {
-//                button.isHidden = hide
-//            }
-//        }
         
     }
     
@@ -334,16 +316,6 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
      */
     var mouseInside = false
     
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        
-        // set the row identifier
-        identifier = Identifier.row
-        
-        // set up the row
-        setupRow()
-    }
-    
     override func setupRow() {
         super.setupRow()
         
@@ -387,6 +359,7 @@ class InvisibleButtonsTableRowView: SizableTextTableRowView {
         if mouseInside {
             // we know mouse is already inside, add this info to the options
             options.insert(.assumeInside)
+            invisibleButtonsCells?.forEach { $0.mouseEntered() }
         }
         
         // add the new tracking area

@@ -1879,7 +1879,7 @@ IA
                                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
-                                                <tableColumn width="390" minWidth="390" maxWidth="3.4028234663852886e+38" id="qI8-NG-2Ud">
+                                                <tableColumn width="370" minWidth="370" maxWidth="3.4028234663852886e+38" id="qI8-NG-2Ud">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Item">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1893,7 +1893,7 @@ IA
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                                     <prototypeCellViews>
                                                         <tableCellView id="C9f-fE-CEH" customClass="HideFolderTableCellView" customModule="Hide_Folders" customModuleProvider="target">
-                                                            <rect key="frame" x="1" y="1" width="395" height="45"/>
+                                                            <rect key="frame" x="1" y="1" width="375" height="45"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
                                                                 <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="naq-4F-Zvy">
@@ -1907,7 +1907,7 @@ IA
                                                                     </connections>
                                                                 </imageView>
                                                                 <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" placeholderIntrinsicWidth="272" placeholderIntrinsicHeight="39" allowsExpansionToolTips="YES" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZeO-23-I8n">
-                                                                    <rect key="frame" x="48" y="3" width="346" height="39"/>
+                                                                    <rect key="frame" x="48" y="3" width="326" height="39"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="hWM-Rw-Mbd" customClass="VerticalCenterTextFieldCell" customModule="Hide_Folders" customModuleProvider="target">
                                                                         <font key="font" metaFont="system"/>
                                                                         <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -1934,7 +1934,7 @@ IA
                                                         </tableCellView>
                                                     </prototypeCellViews>
                                                 </tableColumn>
-                                                <tableColumn editable="NO" width="80" minWidth="80" maxWidth="80" id="J7f-sJ-9ak">
+                                                <tableColumn editable="NO" width="100" minWidth="100" maxWidth="100" id="J7f-sJ-9ak">
                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Status">
                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1947,7 +1947,7 @@ IA
                                                     <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="hidden" ascending="NO"/>
                                                     <prototypeCellViews>
                                                         <tableCellView id="s6g-Ht-KjP" customClass="InvisibleButtonTableCellView" customModule="Hide_Folders" customModuleProvider="target">
-                                                            <rect key="frame" x="399" y="1" width="84" height="45"/>
+                                                            <rect key="frame" x="379" y="1" width="104" height="45"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
                                                                 <textField identifier="Status" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="asM-pm-o7s">
@@ -1966,7 +1966,7 @@ IA
                                                                     </connections>
                                                                 </textField>
                                                                 <button hidden="YES" toolTip="Reveal in Finder" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="eBH-W1-8xl" userLabel="Reveal Button" customClass="InvisibleButton" customModule="Hide_Folders" customModuleProvider="target">
-                                                                    <rect key="frame" x="65" y="24" width="15" height="17"/>
+                                                                    <rect key="frame" x="85" y="24" width="15" height="17"/>
                                                                     <buttonCell key="cell" type="bevel" bezelStyle="regularSquare" image="RevealTemplate" imagePosition="only" alignment="center" alternateImage="NSRevealFreestandingTemplate" state="on" imageScaling="proportionallyDown" inset="2" id="uZN-vP-Cpd">
                                                                         <behavior key="behavior" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>
@@ -1976,7 +1976,7 @@ IA
                                                                     </connections>
                                                                 </button>
                                                                 <button hidden="YES" toolTip="Remove from list" translatesAutoresizingMaskIntoConstraints="NO" id="gBz-bQ-yLG" userLabel="Delete Button" customClass="InvisibleButton" customModule="Hide_Folders" customModuleProvider="target">
-                                                                    <rect key="frame" x="65" y="1" width="15" height="17"/>
+                                                                    <rect key="frame" x="85" y="1" width="15" height="17"/>
                                                                     <buttonCell key="cell" type="bevel" bezelStyle="regularSquare" image="RemoveTemplate" imagePosition="only" alignment="center" alternateImage="NSStopProgressFreestandingTemplate" state="on" imageScaling="proportionallyDown" inset="2" id="hLV-EK-Wy6">
                                                                         <behavior key="behavior" lightByContents="YES"/>
                                                                         <font key="font" metaFont="system"/>

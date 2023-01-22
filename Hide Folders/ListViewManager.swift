@@ -57,7 +57,9 @@ class ListViewManager: NSObject {
      */
     struct Identifier {
         // the table View invisible buttons row identifier
-        static let invisibleButtonsRow = NSUserInterfaceItemIdentifier(rawValue: "InvisibleButtonsRowView")
+        static let invisibleButtonsRow = InvisibleButtonsTableRowView.Identifier.row
+        // the table View invisible buttons row identifier
+        static let sizableTextTableRowView = SizableTextTableRowView.Identifier.row
     }
     
     /**
@@ -86,21 +88,22 @@ class ListViewManager: NSObject {
         }
     }
     
+    let useInvisibleButtonsTableRow = true
+    
     /**
      The custom row for our Table View is a subclass of InvisibleButtonsTableRowView.
      */
-    var rowView: SizableTextTableRowView {
-        let rowView = tableView.makeView(withIdentifier: SizableTextTableRowView.rowIdentifier, owner: self) as? SizableTextTableRowView ?? SizableTextTableRowView()
+    var rowView: NSTableRowView {
+        // implementation trying to use recommended tableView.makeView method, but it always fails for row views.
+        let rowView = (useInvisibleButtonsTableRow ?
+                       tableView.makeView(withIdentifier: Identifier.invisibleButtonsRow, owner: self) as? InvisibleButtonsTableRowView ??
+                       {let rowView = InvisibleButtonsTableRowView(); rowView.identifier = Identifier.invisibleButtonsRow; return rowView}() :
+                        tableView.makeView(withIdentifier: Identifier.sizableTextTableRowView, owner: self) as? SizableTextTableRowView ??
+                       {let rowView = SizableTextTableRowView(); rowView.identifier = Identifier.sizableTextTableRowView; return rowView}())
         rowView.textSize = textSize
         return rowView
     }
-//    var rowView: InvisibleButtonsTableRowView {
-//        let rowView = tableView.makeView(withIdentifier: Identifier.invisibleButtonsRow, owner: self) as? InvisibleButtonsTableRowView ??
-//            InvisibleButtonsTableRowView()
-//        rowView.textSize = textSize
-//        return rowView
-//    }
-    
+
     /**
      Size of item label text font.
      */

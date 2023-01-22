@@ -734,7 +734,7 @@ class ViewController: NSTabViewController {
     /**
      Fulfill the purpose of the app hiding or showing the passed items.
      - parameter value
-     If true the passed items will hidden, else will be shown.
+     If true the passed items will be hidden, else will be shown.
      - parameter hideFolders
      The array of items to hide or show.
      - parameter completionHandler
