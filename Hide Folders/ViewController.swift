@@ -1074,7 +1074,16 @@ class ContentViewController: NSViewController, DeleteDelegate {
     }
     
     // MARK: - utility vars
-    
+
+    /**
+     Flag to disable controller selection observation.
+     */
+    fileprivate var ignoreSelection = false
+    /**
+     Flag to disable controller objects change observation.
+     */
+    fileprivate var ignoreControllerChange = false
+
     /**
      The root view controller.
      */
@@ -1526,15 +1535,6 @@ extension CollectionView {
  The controller for the Collection view.
  */
 class CollectionViewController: ContentViewController, CollectionViewManagerDataSource {
-
-    /**
-     Flag to disable controller selection observation.
-     */
-    fileprivate var ignoreSelection = false
-    /**
-     Flag to disable controller objects change observation.
-     */
-    fileprivate var ignoreControllerChange = false
 
     /**
      Hook to our Collection view.
@@ -2255,6 +2255,20 @@ class ListViewController: ContentViewController, NSTableViewDataSource {
         }
     }
     
+    // MARK: - events
+    
+    /**
+     The controller objects did change.
+     */
+    override func objectsDidChange() {
+        // let super do its thing
+        super.objectsDidChange()
+        if !ignoreControllerChange {
+            // reload the collection view
+            tableView.reloadData()
+        }
+    }
+
     // MARK: - lifecycle
     
     override func viewDidLoad() {
@@ -2539,7 +2553,7 @@ extension ListViewController: TableViewDelegate {
             guard hideFolder.resolved else { return actions }
             
             let hideOrShowRowAction = NSTableViewRowAction(style: .regular,
-                                                          title: NSLocalizedString("Hide", comment: "Hide")) { action, row in
+                                                           title: hideFolder.hidden ? NSLocalizedString("Show", comment: "Show") : NSLocalizedString("Hide", comment: "Hide")) { action, row in
                 if hideFolder.hidden {
                     self.show(self.objects[row])
                 } else {

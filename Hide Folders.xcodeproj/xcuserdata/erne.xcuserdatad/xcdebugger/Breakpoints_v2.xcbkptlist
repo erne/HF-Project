@@ -175,9 +175,9 @@
             filePath = "Hide Folders/ViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1482"
-            endingLineNumber = "1482"
-            landmarkName = "validateToolbarItem(_:)"
+            startingLineNumber = "1491"
+            endingLineNumber = "1491"
+            landmarkName = "validateMenuItem(_:)"
             landmarkType = "7">
             <Locations>
                <Location
@@ -254,8 +254,8 @@
             filePath = "Hide Folders/ViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1266"
-            endingLineNumber = "1266"
+            startingLineNumber = "1275"
+            endingLineNumber = "1275"
             landmarkName = "observeValue(forKeyPath:of:change:context:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -305,6 +305,22 @@
             startingLineNumber = "361"
             endingLineNumber = "361"
             landmarkName = "updateTrackingAreas()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D5ADAB21-2724-4A88-8B8E-51E678920AF8"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Hide Folders/ViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "1604"
+            endingLineNumber = "1604"
+            landmarkName = "objectsDidChange()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
