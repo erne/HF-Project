@@ -209,9 +209,9 @@ class ObjectItem: NSCollectionViewItem {
             let font = textField.font,
             let collectionView = collectionView as? CollectionView else { return nil }
 
-        let whiteBackground = (collectionView.backgroundStyle == .white)
+        let whiteBackground = (collectionView.backgroundStyle == .defaultStyle)
         
-        var attributes: [NSAttributedStringKey: Any] = [.font: font,
+        var attributes: [NSAttributedString.Key: Any] = [.font: font,
                                                         .paragraphStyle: paragraphStyle]
         
         if whiteBackground {
@@ -289,7 +289,7 @@ class ObjectItemView: NSView {
      Name space for useful keys.
      */
     struct Key {
-        static let name = NSNib.Name(rawValue: "ObjectView")
+        static let name = NSNib.Name("ObjectView")
     }
 
     /**

@@ -83,6 +83,9 @@ extension CollectionView.LayoutStyle: Hashable {
     /**
      Conform to Hashable
      */
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(integerRepresentation)
+    }
     var hashValue: Int {
         return integerRepresentation.hashValue
     }
@@ -108,7 +111,7 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
      Enum to represent the background style.
      */
     enum CollectionBackgroundStyle: Int {
-        case white
+        case defaultStyle
         case color
         case image
         case colorImage
@@ -187,13 +190,13 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
     /**
      The background style.
      */
-    var backgroundStyle = CollectionBackgroundStyle.white {
+    var backgroundStyle = CollectionBackgroundStyle.defaultStyle {
         didSet {
             guard let collectionBackgroundView = collectionBackgroundView else { return }
             switch backgroundStyle {
-            case .white:
-                backgroundColors = [.white]
-                collectionBackgroundView.color = .white
+            case .defaultStyle:
+                backgroundColors = [.controlBackgroundColor]
+                collectionBackgroundView.color = .controlBackgroundColor
                 collectionBackgroundView.image = nil
             case .color:
                 backgroundColors = [backgroundColor]
@@ -201,15 +204,15 @@ class CollectionView: NSCollectionView, KeydownDeleteHandler {
                 collectionBackgroundView.image = nil
             case .image:
                 backgroundColors = [.white]
-                collectionBackgroundView.color = .white
+                collectionBackgroundView.color = .controlBackgroundColor
                 collectionBackgroundView.image = backgroundImage
             case .colorImage:
                 backgroundColors = [backgroundColor]
                 collectionBackgroundView.color = backgroundColor
                 collectionBackgroundView.image = backgroundImage
             }
-            if oldValue == .white ||
-                backgroundStyle == .white {
+            if oldValue == .defaultStyle ||
+                backgroundStyle == .defaultStyle {
                 visibleItems().forEach {
                     guard let objectItem = $0 as? ObjectItem else { return }
                     objectItem.updateLabel()
@@ -422,7 +425,7 @@ protocol CollectionViewLayoutDelegate {
 /**
  Defining requirements for an items container.
  */
-protocol ItemsHolder: class {
+protocol ItemsHolder: AnyObject {
     var iconSize: NSSize { get set }
     var itemSize: NSSize { get set }
     var textSize: CGFloat { get set }
@@ -805,6 +808,14 @@ class CollectionBackgroundView: NSView {
         }
     }
     
+    override var mouseDownCanMoveWindow: Bool {
+        false
+    }
+    
+//    override func mouseDownCanMoveWindow() -> Bool {
+//        false
+//    }
+    
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
         if let color = color {
@@ -856,13 +867,13 @@ class MessageText: NSTextField {
         
         // store here string ranges for the links
         var linkRanges = [(range: NSRange, link: URL)]()
-        attributedStringValue.enumerateAttribute(NSAttributedStringKey.link,
-                                            in: NSMakeRange(0, attributedStringValue.length),
-                                            options: []) { (value, range, stop) in
-                                                if let link = value as? URL {
-                                                    // link detected, add it to array
-                                                    linkRanges.append((range, link))
-                                                }
+        attributedStringValue.enumerateAttribute(.link,
+                                                 in: NSMakeRange(0, attributedStringValue.length),
+                                                 options: []) { (value, range, stop) in
+                                                    if let link = value as? URL {
+                                                        // link detected, add it to array
+                                                        linkRanges.append((range, link))
+                                                    }
         }
         
         if linkRanges.isEmpty {

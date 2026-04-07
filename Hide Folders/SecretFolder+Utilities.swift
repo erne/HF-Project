@@ -148,7 +148,7 @@ extension SecretFolder {
     
     // MARK: - class constants
     
-    static fileprivate let missingFileIcon = NSImage(named: NSImage.Name(rawValue: "MissingFile"))
+    static fileprivate let missingFileIcon = NSImage(named: NSImage.Name("MissingFile"))
     static let invisibleAlpha = CGFloat(0.50)
     
     public typealias Info = [URLResourceKey : Any]
@@ -338,9 +338,11 @@ extension SecretFolder {
      A fully formed Secret Folder object or throws a Secret Folder Error if creation fails.
      */
     convenience init(entity: NSEntityDescription, with url: URL, insertInto context: NSManagedObjectContext, validate: Bool = false, preventDuplicates: Bool = false) throws {
+//        let urlResources = try? url.resourceValues(forKeys: [.volumeSupportsPersistentIDsKey, .volumeNameKey])
+//        guard (urlResources?.volumeSupportsPersistentIDs ?? false),
         guard let data = url.secretFolderBookmarkData,
             let fileInfo = url.secretFolderInfo else
-        { throw SecretFolder.ItemError.cantBeResolved(itemName: url.lastPathComponent, volumeName: nil) }
+        { throw SecretFolder.ItemError.unsupportedVolume(itemName: url.lastPathComponent, volumeName: nil) } //urlResources?.volumeName) }
 
         if validate {
             try type(of: self).validateUrl(url, in: context, preventDuplicates: preventDuplicates)
@@ -602,6 +604,9 @@ extension SecretFolder {
         // update var
         hidden = value
         
+        // refresh the bookmark
+        fileBookmark = dottedUrl.secretFolderBookmarkData
+        
         // always refresh info on main thread
         DispatchQueue.main.async {
             self.refreshUrlInfo()
@@ -624,19 +629,18 @@ extension SecretFolder {
 
         do {
             var stale = false
-            if let fileUrl = try URL(resolvingBookmarkData: fileBookmark, bookmarkDataIsStale: &stale) {
-                // make sure resolved is up to date
-                setItemResolved(true)
-                if stale,
-                    !ignoreStale {
-                    // make sure to set info on the main thread
-                    DispatchQueue.main.async {
-                        // update all object data
-                        self.setInfo(for: fileUrl)
-                    }
+            let fileUrl = try URL(resolvingBookmarkData: fileBookmark, bookmarkDataIsStale: &stale)
+            // make sure resolved is up to date
+            setItemResolved(true)
+            if stale,
+                !ignoreStale {
+                // make sure to set info on the main thread
+                DispatchQueue.main.async {
+                    // update all object data
+                    self.setInfo(for: fileUrl)
                 }
-                return fileUrl
             }
+            return fileUrl
         } catch {
             // print("can't get file URL: \(error)")
         }
@@ -869,13 +873,13 @@ extension SecretFolder {
             
             // set the label font attributes dictionary
             let labelFont = NSFont.boldSystemFont(ofSize: NSFont.smallSystemFontSize)
-            let labelAttributes = [NSAttributedStringKey.font: labelFont,
-                                   NSAttributedStringKey.foregroundColor: NSColor.controlTextColor]
+            let labelAttributes = [NSAttributedString.Key.font: labelFont,
+                                   NSAttributedString.Key.foregroundColor: NSColor.controlTextColor]
             
             // set the info font attributes dictionary
             let infoFont = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize)
-            let infoAttributes = [NSAttributedStringKey.font: infoFont,
-                                  NSAttributedStringKey.foregroundColor: NSColor.controlTextColor]
+            let infoAttributes = [NSAttributedString.Key.font: infoFont,
+                                  NSAttributedString.Key.foregroundColor: NSColor.controlTextColor]
             
             // create the attributed string for description
             // set up a date formatter
@@ -960,7 +964,7 @@ extension SecretFolder {
             infoParagraphStyle.headIndent = secondTabLocation
             
             // set attributes for the info text
-            infoString.addAttribute(NSAttributedStringKey.paragraphStyle, value: infoParagraphStyle, range: NSMakeRange(0, infoString.length))
+            infoString.addAttribute(.paragraphStyle, value: infoParagraphStyle, range: NSMakeRange(0, infoString.length))
             
             // cache the attributesd info
             cachedInfoString = NSAttributedString(attributedString: infoString)
@@ -994,6 +998,16 @@ extension SecretFolder {
 //        }
 //        
 //        return countString;
+    }
+    
+    var couldBeDeleted: Bool {
+       !hidden || !resolved
+    }
+    
+    var couldBeRevealed: Bool {
+        resolved &&
+            !(hidden &&
+             !Preferences.makeItemsVisibleAtDoubleClick)
     }
     
     // MARK: methods
@@ -1148,6 +1162,7 @@ extension SecretFolder {
         case containsApp (String)
         case cantBeCreated (String)
         case cantBeResolved (itemName: String, volumeName: String?)
+        case unsupportedVolume (itemName: String, volumeName: String?)
         case cantBeAccessed (String)
         case hiddenGuard (String)
         case unresolvedHiddenGuard (itemName: String, volumeName: String?)
@@ -1182,7 +1197,8 @@ extension SecretFolder {
                 return String.localizedStringWithFormat(NSLocalizedString("The folder “%@” contains the “%@” application", comment: "Item contains App Message"), itemName, appName)
             case let .cantBeCreated(itemName):
                 return String.localizedStringWithFormat(NSLocalizedString("The item “%@” can't be created", comment: "Item can't be created"), itemName)
-            case let .cantBeResolved(itemName, volumeName):
+            case let .cantBeResolved(itemName, volumeName),
+                 let .unsupportedVolume(itemName, volumeName):
                 if let _ = volumeName {
                     return String.localizedStringWithFormat(NSLocalizedString("The item “%@” can't be accessed", comment: "Item can't be accessed"), itemName)
                 } else {
@@ -1213,6 +1229,8 @@ extension SecretFolder {
                 } else {
                     return NSLocalizedString("it may not be available anymore", comment: "item maybe deleted")
                 }
+            case let .unsupportedVolume(_, volumeName):
+                return String.localizedStringWithFormat(NSLocalizedString("the “%@” volume format is not supported", comment: "volume format is not supported"), volumeName ?? "<unknown>")
             case .cantBeAccessed:
                 return NSLocalizedString("it may be locked", comment: "may be locked")
             case .hiddenGuard:

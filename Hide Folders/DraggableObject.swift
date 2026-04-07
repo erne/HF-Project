@@ -21,7 +21,7 @@ protocol Draggable {
 /**
  Class version of draggable protocol.
  */
-protocol DraggableClass: class, Draggable {
+protocol DraggableClass: AnyObject, Draggable {
     // re-declare vars necessary to acquire class behaviour, likely due to a bug in Swift 3 compiler.
     var origin: NSPoint { get set }
     var name: String { get }
