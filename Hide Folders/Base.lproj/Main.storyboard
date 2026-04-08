@@ -655,7 +655,7 @@ IA
                                 <rect key="frame" x="30" y="25" width="480" height="200"/>
                                 <subviews>
                                     <stackView distribution="fill" orientation="vertical" alignment="centerX" spacing="15" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8Ay-ki-wwG">
-                                        <rect key="frame" x="0.0" y="5" width="152" height="164"/>
+                                        <rect key="frame" x="0.0" y="18" width="152" height="164"/>
                                         <subviews>
                                             <imageView translatesAutoresizingMaskIntoConstraints="NO" id="5nx-FJ-FaE">
                                                 <rect key="frame" x="12" y="36" width="129" height="128"/>
@@ -853,7 +853,7 @@ IA
                                     </stackView>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="bottom" secondItem="8Ay-ki-wwG" secondAttribute="bottom" constant="5" id="N9C-XY-TbL"/>
+                                    <constraint firstItem="8Ay-ki-wwG" firstAttribute="centerY" secondItem="Mbw-aN-B5R" secondAttribute="centerY" id="eh6-sM-QmE"/>
                                 </constraints>
                                 <visibilityPriorities>
                                     <integer value="1000"/>
